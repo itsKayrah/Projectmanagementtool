@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>ProjectKit</title>
 <meta name="application-name" content="ProjectKit">
-<meta name="application-version" content="1.3.1">
 <meta name="theme-color" content="#2f5bd3">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD40lEQVR4XrWXT2wbVRDGv3nveTeuHQckoqSgIHqhoJY2SCgHTiDUHntAsijKASTECYQo4lpRxAVx4dJbxQEQHJpTqUBCAi5cEKQtobThwD+VVlSQFIc2idfeN4NmbZPGuzZex/wkX7xv3zczb2beDkF5TQxeJ95/9LspVyi8Apgjws29gFDyfEcQBBIbsufJBGd57beTS2cer1WrYhcWyFNH/OD8hcNki6eMCe9lH0G4uSPZbowNQTYE+2i5Wa89c+n03DdqROLhQ/NLTxSCic84jsAceQIMQCPw/jYELBB2QdmJj2tA/dCF9w8s0mz1/CSHwbfGFHazj5hAdqSudyHC3hZKluPN697LrOHAvepc+W729f9dXCEy1jc3YhuMT1tHzxsSqrKvC4kZbcj7oEfMcSTCmHcg2pMkHOn/2xkkC0SGODAiIxzBGPuAQ2uLlLjGI/YAiyQPu3U6/zlLiaH5DSGIeHFZ4rrhRsSYKDuEBV2YsUpadXJzw6PRFASddbkgUgO2oZ5vRoKH95bw1oszKBe1ItMnJGoVEX66WsfLb1/B2q04iUbeSKQNMISNyOPQXAUzU8F/+vPIgyXs2zOGzxdvolIyLcNykDLAs6Cyy+C9T1Zwz2SAO8ZtkgDUlZGaG4YIl3/ZxFeX1pNIMecTT8ry4PzF1Fuq1Ywl+WlE+iEsKI6ZxJhe8v0MS0VA0ShqUnnGQF7d2uDeNhJQGjM9n2caoBHYrHOSiBra/IHdghlYXF5P9sgKZsoAawhr6x5PPnYn3nxhBqa38QPzwaerOHHqGsZ3aZ50VV1W9/NesPuuwkjElfumw8GPIPaCStni3Y9XEDUkqYJ2yedG39MEXPjixlZD6yI7B9qL3vnoz3bD2erFmpiD5kRnn1LRoOCym1SmAZkkuxEmyqbV8bJ6eAa6TqPQqz9ll2F78+eOTP57BEonnCu1uKdHeUkZoN6trsV46akpHHt6OrXf7P0lPPvGz0NePmlSVaChspbw+0ozVTLKr9ejvE72JfMu0Ho9++VfuPpHo9WI2mfSaSrFMF3Pw9KzFY+FBud+WN8ehXZb7X875MMJxGd9CavXWj7dH0vD3Hi9UG0DoSVjQ62T1I2iIVfB238jQYRbmrRkQHSGbEg6NIxk8wFQLdVUbRM3cDJu/P2jC8adDg0DvL8jRDhWLdVUbXN5Yf8NETmq45JOLCIS5/6uGgQdzUQScdVSTdU2OiBe/PDAuUZUOyzCV1xYcWSDUSZ6gnGhceGEY46XVUs1VdvoiFytnrY6rcaN1Tnx0XGw/x5kZJiv/TTJvRELx1+Lbx6XtWuPdiZj1f4HkanuOIv6v0sAAAAASUVORK5CYII=">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -234,6 +233,71 @@ textarea.sv-in{font-family:var(--mono);font-size:.8rem;resize:vertical}
 .sv-row .sv-in{min-width:10rem}
 .sempty{color:var(--muted);padding:2rem .9rem}
 @media (max-width:720px){.set-nav{display:none}.set-body{padding:.3rem .8rem 2rem}.sv-in{min-width:0;max-width:100%}}
+.ovrow{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.fitrow{flex-wrap:wrap;row-gap:.3rem}
+.fitctl{flex-basis:100%;display:flex;gap:.6rem;align-items:center;justify-content:flex-end}
+.fitctl select{border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:.2rem .35rem;font-size:.8rem}
+.fitctl input[type=range]{width:9rem;accent-color:var(--accent)}
+.fitctl output{font-family:var(--mono);font-size:.78rem;min-width:3.4rem}
+.warnc{color:var(--warn,#b45309)}
+.exp-sum .fitctl{border:0;padding:0;justify-content:flex-end}
+/* ---------- Zusammenführen ---------- */
+.modal.merge{width:min(100%,52rem)}
+.mgsum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.6rem}
+.mgsum div{border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;display:grid;gap:.1rem;background:var(--panel-2)}
+.mgsum b{font-size:1.4rem;font-family:var(--mono)}
+.mgsum span{font-size:.78rem;color:var(--muted)}
+.mgsum .warn b{color:var(--crit)}
+.note.warn{color:var(--fg);border-left:3px solid var(--crit);padding-left:.6rem}
+.mgbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1rem 0 .5rem}
+.mgbar h3{margin:0;font-size:.95rem}
+.mgbar h3 small{font-weight:500;color:var(--crit);margin-left:.4rem}
+.mgbar div{display:flex;gap:.4rem}
+.mglist{display:grid;gap:.6rem}
+.mgc{border:1px solid var(--line);border-left:3px solid var(--crit);border-radius:8px;padding:.6rem .7rem;display:grid;gap:.45rem}
+.mgc.done{border-left-color:var(--ok)}
+.mgh{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;font-size:.86rem}
+.mgh span{color:var(--muted);font-size:.8rem}
+.mgopts{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.mgo{border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:left;padding:.45rem .6rem;display:grid;gap:.2rem;cursor:pointer;font:inherit;color:var(--fg);min-width:0}
+.mgo small{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mgo span{font-size:.85rem;overflow-wrap:anywhere}
+.mgo code{font-size:.74rem}
+.mgo:hover{border-color:var(--line-strong)}
+.mgo.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.mgfrom{margin-top:1rem;font-size:.84rem}
+.mgfrom summary{cursor:pointer;font-weight:600}
+.mgfrom ul{margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.2rem;max-height:16rem;overflow:auto}
+@media (max-width:640px){.mgopts{grid-template-columns:1fr}.mgsum{grid-template-columns:1fr 1fr 1fr}}
+/* ---------- Arbeitstage ---------- */
+.wdchips{display:flex;flex-wrap:wrap;gap:.25rem}
+.wdchip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:2.3rem;padding:.3rem .45rem;border:1px solid var(--line-strong);border-radius:6px;font-size:.8rem;cursor:pointer;user-select:none;background:var(--panel)}
+.wdchip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wdchip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.wdchip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.modal.workcal{width:min(100%,64rem)}
+.calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.cal-l{display:block;font-size:.74rem;color:var(--muted);margin-bottom:.3rem}
+.cal-legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.cal-legend span{display:inline-flex;align-items:center;gap:.3rem}
+.lg{width:.85rem;height:.85rem;border-radius:3px;display:inline-block;border:1px solid var(--line-strong)}
+.calgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1rem;margin-top:.4rem}
+.calm-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem;font-size:.86rem}
+.calm-h span{font-size:.72rem;color:var(--muted)}
+.calw{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;user-select:none;touch-action:none}
+.calwd{border:0;background:none;font-size:.68rem;color:var(--muted);padding:.2rem 0;cursor:pointer;border-radius:4px}
+.calwd:hover{background:var(--hover);color:var(--fg)}
+.cald{border:1px solid transparent;border-radius:5px;font-size:.78rem;padding:.32rem 0;cursor:pointer;font-family:var(--mono);color:var(--fg)}
+.cald.work,.lg.work{background:color-mix(in srgb,var(--accent) 22%,var(--panel));border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.cald.extra,.lg.extra{background:color-mix(in srgb,var(--ok) 28%,var(--panel));border-color:var(--ok)}
+.cald.off,.lg.off{background:repeating-linear-gradient(135deg,var(--panel-2) 0 3px,var(--hover) 3px 6px);border-color:var(--line-strong);color:var(--muted);text-decoration:line-through}
+.cald.free,.lg.free{background:var(--panel-2);color:var(--muted)}
+.cald.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cald:hover{filter:brightness(.95)}
+.cald.painting{outline:2px solid var(--accent)}
+.calmore{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+#calFoot{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+#calFoot .sv-in{min-width:0}
 
 /* css/04-pdf-editor.css */
 /* ---------- PDF editor ---------- */
@@ -322,6 +386,10 @@ textarea.sv-in{font-family:var(--mono);font-size:.8rem;resize:vertical}
 @media (max-width:900px){.pdf-body{flex-direction:column}.pe-props{width:auto;max-height:42vh;border-left:0;border-top:1px solid var(--line)}}
 .pe-run{fill:#2f5bd3;fill-opacity:.05;stroke:#2f5bd3;stroke-opacity:.45;stroke-dasharray:2 1.5;cursor:text}
 .pe-run:hover{fill-opacity:.16;stroke-opacity:1;stroke-dasharray:none}
+.pe-shp{fill:#e8590c;fill-opacity:0;stroke:#e8590c;stroke-opacity:0;stroke-dasharray:3 2;cursor:pointer}
+.pe-shp:hover{fill-opacity:.07;stroke-opacity:.9}
+.pe-shp.line{fill:none;stroke-opacity:0;stroke-dasharray:none;stroke-linecap:round}
+.pe-shp.line:hover{stroke-opacity:.35}
 
 /* css/05-shell.css */
 /* ---------- Seitenleiste: einklappen, ausblenden, andocken ---------- */
@@ -676,6 +744,8 @@ p.cempty{margin:0;color:var(--muted);font-size:.8rem}
   .topbar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Mittelbreite Fenster: Werkzeugleiste kompakter, damit sie nicht umbricht */
+@media (max-width:1380px){.search input{width:5.5rem}.toolbar .tbl{display:none}}
 </style>
 </head>
 <body>
@@ -851,7 +921,7 @@ p.cempty{margin:0;color:var(--muted);font-size:.8rem}
 <div class="backdrop" id="askModal" hidden>
   <div class="modal small" role="dialog" aria-labelledby="askTitle">
     <header><h2 id="askTitle">Bestätigen</h2></header>
-    <div class="body"><p id="askText" style="margin:0"></p></div>
+    <div class="body"><p id="askText" style="margin:0;white-space:pre-line"></p></div>
     <footer id="askFoot"></footer>
   </div>
 </div>
@@ -875,6 +945,20 @@ p.cempty{margin:0;color:var(--muted);font-size:.8rem}
   <div class="modal" role="dialog" aria-labelledby="projTitle">
     <header><h2 id="projTitle">Meine Projekte</h2><button class="btn ghost icon" data-close aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="body"><div class="form" id="projBody"></div></div>
+  </div>
+</div>
+<div class="backdrop" id="calModal" hidden>
+  <div class="modal workcal" role="dialog" aria-labelledby="calTitle">
+    <header><h2 id="calTitle">Arbeitstage</h2><button class="btn ghost icon" data-close aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="body" id="calBody"></div>
+    <footer id="calFoot"></footer>
+  </div>
+</div>
+<div class="backdrop" id="mergeModal" hidden>
+  <div class="modal merge" role="dialog" aria-labelledby="mergeTitle">
+    <header><h2 id="mergeTitle">Zusammenführen</h2><button class="btn ghost icon" data-close aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="body" id="mergeBody"></div>
+    <footer id="mergeFoot"></footer>
   </div>
 </div>
 <div class="toasts" id="toasts"></div>
@@ -967,7 +1051,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 /* js/00-core.js */
 /* Name der App: steht in index.html (<title> und <meta name="application-name">) */
 const APP_NAME = document.querySelector('meta[name="application-name"]')?.content || 'ProjectKit';
-const APP_VERSION = document.querySelector('meta[name="application-version"]')?.content || '1.3.1';
+const APP_VERSION = '1.4.2';
 /* =====================================================================
    Grundlagen
    ===================================================================== */
@@ -1253,6 +1337,89 @@ const EN = {
   'Installieren geht, wenn die App über eine Webadresse geöffnet ist (z. B. GitHub Pages). Diese Datei funktioniert aber auch so offline.': 'Installing works when the app is opened from a web address (e.g. GitHub Pages). This file works offline as it is, too.',
   'Im Browsermenü „App installieren“ bzw. auf dem iPhone „Zum Home-Bildschirm“ wählen.': 'Choose "Install app" in the browser menu, or "Add to Home Screen" on iPhone.', '{0} ist installiert.': '{0} is installed.',
   // Einstellungen (VS-Code-Stil)
+  'Version {0}': 'Version {0}', 'Version': 'Version',
+  'Kalender öffnen': 'Open calendar',
+  'Im Kalender markierst du einzelne Tage als Arbeitstag oder frei.': 'In the calendar you mark single days as working days or days off.',
+  'Arbeitstage im Kalender festlegen': 'Set working days in the calendar',
+  'Mindestens ein Wochentag muss ein Arbeitstag sein.': 'At least one weekday has to be a working day.',
+  'Arbeitstage pro Woche': 'Working days per week',
+  'Arbeitstag': 'Working day',
+  'extra Arbeitstag': 'extra working day',
+  'frei (markiert)': 'off (marked)',
+  'frei': 'off',
+  'Klick auf einen Tag schaltet zwischen Arbeitstag und frei um. Mit gedrückter Maus über mehrere Tage ziehen markiert alle. Klick auf einen Wochentag im Kopf schaltet ihn für den Monat um.': 'Click a day to switch between working day and off. Drag across several days to mark them all. Click a weekday in the header to switch it for the whole month.',
+  '{0} Arbeitstage': '{0} working days',
+  'Alle {0} in diesem Monat umschalten': 'Switch all {0}s in this month',
+  'Früher': 'Earlier',
+  'Weitere Monate': 'More months',
+  'Gesetzliche Feiertage frei': 'Public holidays off',
+  'Markierungen löschen': 'Clear markings',
+  'An welchen Wochentagen gearbeitet wird. Im Kalender markierst du außerdem einzelne Tage als Arbeitstag oder frei, z. B. wenn ihr nur montags am Projekt arbeitet.': 'Which weekdays are working days. In the calendar you can also mark single days as working days or off, e.g. if you only work on the project on Mondays.',
+  'Freie Tage schmal anzeigen': 'Show days off narrow',
+  'Spalte „Dauer“': '"Duration" column',
+  'Spalten „Anfang“ und „Ende“': '"Start" and "Finish" columns',
+  'Spalten der Tabelle': 'Table columns',
+  'Weniger Spalten und schmale freie Tage lassen mehr Platz für die Balken. Ganz auf eine Seite: rechts beim Plan „Auf eine Seite“ wählen.': 'Fewer columns and narrow days off leave more room for the bars. For a single page, choose "On one page" next to the plan on the right.',
+  'Extra-Arbeitstage': 'Extra working days',
+  'Mit Datei zusammenführen': 'Merge with file',
+  'Eine geschickte Version dieses Projekts mit deinem Stand zusammenführen': 'Merge a version of this project someone sent you with your own',
+  'Zusammenführen': 'Merge',
+  'Zusammenführen mit „{0}“': 'Merge with "{0}"',
+  'Änderungen aus der Datei': 'changes from the file',
+  'deine Änderungen': 'your changes',
+  'Konflikte': 'conflicts',
+  'Gemeinsamer Stand gefunden ({0}). Änderungen, die nur eine Seite gemacht hat, werden automatisch übernommen.': 'Common version found ({0}). Changes made on only one side are applied automatically.',
+  'Kein gemeinsamer Stand gefunden (die Datei wurde mit einer älteren Version gespeichert oder stammt aus einem anderen Projekt). Neue Einträge werden übernommen, bei allen Unterschieden entscheidest du. Ab jetzt merkt sich {0} beim Speichern als JSON den Stand.': 'No common version found (the file was saved with an older version or comes from another project). New entries are added, and you decide on every difference. From now on {0} remembers the version when you save as JSON.',
+  'Konflikte lösen': 'Resolve conflicts',
+  '{0} offen': '{0} open',
+  'Alle: deine Version': 'All: your version',
+  'Alle: aus der Datei': 'All: from the file',
+  'Deine Version': 'Your version',
+  'Aus der Datei': 'From the file',
+  'In der Datei gelöscht, von dir geändert': 'Deleted in the file, changed by you',
+  'Von dir gelöscht, in der Datei geändert': 'Deleted by you, changed in the file',
+  'Behalten (mit deinen Änderungen)': 'Keep (with your changes)',
+  'Gelöscht lassen': 'Keep deleted',
+  'Wiederherstellen (mit Änderungen aus der Datei)': 'Restore (with changes from the file)',
+  'Was aus der Datei übernommen wird ({0})': 'What is taken from the file ({0})',
+  'neu': 'new',
+  'gelöscht': 'deleted',
+  'Reihenfolge': 'Order',
+  'Die Datei enthält nichts Neues. Dein Projekt ist schon aktuell.': 'The file contains nothing new. Your project is already up to date.',
+  'Noch {0} Konflikte offen': '{0} conflicts still open',
+  'Zusammengeführt: {0} Änderungen aus der Datei übernommen, {1} Konflikte gelöst. Mit Strg+Z rückgängig.': 'Merged: {0} changes taken from the file, {1} conflicts resolved. Ctrl+Z undoes it.',
+  'Diese Datei ist eine Version von „{0}“, das du schon hast. Zusammenführen übernimmt die Änderungen aus der Datei und behält deine.': 'This file is a version of "{0}", which you already have. Merging takes the changes from the file and keeps yours.',
+  'Als Kopie öffnen': 'Open as copy',
+  'Projekt schon vorhanden': 'Project already exists',
+  'Kosten-Einstellungen': 'Cost settings',
+  'Kostenposition': 'Cost item',
+  'Element': 'Element',
+  'in': 'in',
+  'ganz oben': 'at the top',
+  'oberste Ebene': 'top level',
+  'keine': 'none',
+  '(leer)': '(empty)',
+  'Übergeordnet': 'Parent',
+  'Fester Start': 'Fixed start',
+  'Rest-Wahrscheinlichkeit': 'Residual probability',
+  'Rest-Auswirkung': 'Residual impact',
+  'Wiederkehrend': 'Recurring',
+  'Arbeitsplatzkosten': 'Workplace costs',
+  'Auf eine Seite': 'On one page',
+  'Eigene Größe': 'Custom size',
+  'Kleiner als die Mindestschrift: Im PDF bleibt alles gestochen scharf (Vektor), zum Lesen einfach hineinzoomen.': 'Smaller than the minimum font size: everything stays razor sharp in the PDF (vector), just zoom in to read.',
+  'Abhängigkeiten prüfen': 'Check dependencies', 'Beim Verschieben darauf achten, dass ein Vorgang erst nach seinen Vorgängern startet. Ausgeschaltet schiebst du Vorgänge frei dorthin, wo du willst; verletzte Verknüpfungen werden rot gestrichelt angezeigt.': 'When moving, make sure a task only starts after its predecessors. Turned off, you can move tasks anywhere you like; broken links are shown as red dashed lines.',
+  'Startet vor dem Ende eines Vorgängers. Die Verknüpfung ist rot gestrichelt markiert.': 'Starts before a predecessor ends. The link is marked as a red dashed line.',
+  'Fester Start (Vorgänger ignorieren)': 'Fixed start (ignore predecessors)', 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.': 'Fixed start: the task begins before a predecessor ends.', 'Fester Start: Vorgänger werden ignoriert.': 'Fixed start: predecessors are ignored.',
+  'PDF-Inhalt bearbeiten': 'Edit PDF content', 'Form mit Inhalt kann jetzt verschoben, skaliert und umgefärbt werden.': 'The shape and its content can now be moved, resized and recoloured.', 'Form kann jetzt verschoben, skaliert und umgefärbt werden.': 'The shape can now be moved, resized and recoloured.', 'Form': 'Shape',
+  'Bearbeitbare Textzeilen sind blau umrandet, Formen orange. Klicke eine an, um sie zu ändern.': 'Editable text lines get a blue outline, shapes an orange one. Click one to change it.',
+  'Seitenaufteilung': 'Page layout', 'Auf der Übersicht einzeichnen, welcher Teil des Plans auf welcher Seite landet.': 'Draw on the overview which part of the plan ends up on which page.',
+  'Rahmen der Seitenaufteilung': 'Page layout frame', 'Linienart der Rahmen auf der Übersicht.': 'Line style of the frames on the overview.',
+  'Farbe der Seitenaufteilung': 'Page layout colour', 'Farbe der Rahmen und Seitennummern auf der Übersicht.': 'Colour of the frames and page numbers on the overview.',
+  'Seitennummern in der Übersicht': 'Page numbers on the overview', 'Nummer der Seite oben links in jedem Rahmen.': 'Page number at the top left of each frame.',
+  'Bearbeitbares PDF': 'Editable PDF', 'Text und Formen als Vektoren speichern. So kannst du sie später im PDF-Editor ändern, und die Schrift bleibt scharf.': 'Save text and shapes as vectors, so you can change them later in the PDF editor and text stays sharp.',
+  'Seitenaufteilung auf der Übersicht einzeichnen': 'Draw the page layout on the overview', 'Text und Formen bearbeitbar lassen (Vektor)': 'Keep text and shapes editable (vector)',
+  'Seitennummern': 'Page numbers', 'Rahmen': 'Frame', 'Gestrichelt': 'Dashed', 'Gepunktet': 'Dotted', 'Durchgezogen': 'Solid', 'Akzentfarbe': 'Accent colour', 'Blau': 'Blue', 'Rot': 'Red', 'Grün': 'Green', 'Grau': 'Grey', 'Schwarz': 'Black',
   'Ab diesem Tag wird geplant.': 'Planning starts on this day.',
   'Abstand der Rasterlinien in Pixeln.': 'Spacing of the grid lines in pixels.',
   'Alle Projekte in einer Datei sichern, z. B. um sie auf ein anderes Gerät mitzunehmen.': 'Back up all projects in one file, e.g. to take them to another device.',
@@ -1530,12 +1697,12 @@ const onColor = h => lum(h) > .42 ? '#111318' : '#ffffff';
 const DEFAULTS = {
   theme: 'system', accent: '#2f5bd3', uiSize: 15, diaSize: 13, view: 'psp', panelW: 480, panelOpen: false, holidayState: 'NW',
   psp: { mode: 'mixed', showDur: true, showResp: true, showMs: true },
-  gantt: { zoom: 'week', showFloat: true, showDeps: true, showToday: true, showResp: false, showCrit: true },
+  gantt: { zoom: 'week', showFloat: true, showDeps: true, showToday: true, showResp: false, showCrit: true, compactFree: true, showColDur: true, showColDates: true },
   net: { showLegend: true, showCrit: true },
   risk: { showResidual: true, showTable: true, showNames: true },
   cost: { showCosts: true, showChart: true, showNwa: true },
   uml: { gridStyle: 'lines', gridSize: 10, snap: true, guides: true },
-  exp: { fmt: 'pdf', paper: 'a4', orient: 'auto', minPt: 10, header: true, overview: true, colors: 'print', inc: { psp: true, gantt: true, net: true, risk: true, cost: true, uml: true } },
+  exp: { fmt: 'pdf', paper: 'a4', orient: 'auto', minPt: 10, header: true, overview: true, ovFrames: false, ovColor: '', ovStyle: 'dash', ovNums: true, vector: true, colors: 'print', fit: {}, gcols: { code: true, dur: true, start: false, end: false, resp: false }, gFree: true, inc: { psp: true, gantt: true, net: true, risk: true, cost: true, uml: true } },
   pdf: { color: '#c8352b', size: 14, width: 2, d: {}, props: true },
   inspector: true, hints: {}, sideW: 248, sideDock: 'left', sideCollapsed: false, sideHidden: false, panelDock: 'left'
 };
@@ -1605,7 +1772,13 @@ const workStr = it => (it.work && it.work.length) ? it.work.map(w => w.h ? `${w.
 const workSum = it => (it.work || []).reduce((a, w) => a + (w.h || 0), 0);
 function sanitize(p) {
   const ids = new Set(p.items.map(i => i.id));
-  p.unit = p.unit === 'h' ? 'h' : 'd'; p.hpd = clamp(Math.round(+p.hpd || 8), 1, 24); delete p.dayStart;
+  p.unit = p.unit === 'h' ? 'h' : 'd'; p.freeMove = !!p.freeMove;
+  // Arbeitstage: Wochentage (0 = So … 6 = Sa) plus einzeln als Arbeitstag markierte Tage; freie Tage stehen in holidays
+  p.workExtra = [...new Set((Array.isArray(p.workExtra) ? p.workExtra : []).filter(x => typeof x === 'string' && Number.isFinite(toDay(x))))].sort();
+  if (!Array.isArray(p.weekdays) || p.weekdays.length !== 7) p.weekdays = p.workdaysOnly === false ? [1, 1, 1, 1, 1, 1, 1] : [0, 1, 1, 1, 1, 1, 0];
+  p.weekdays = p.weekdays.map(x => x ? 1 : 0);
+  if (!p.weekdays.some(Boolean) && !p.workExtra.length) p.weekdays = [0, 1, 1, 1, 1, 1, 0];
+  p.workdaysOnly = p.weekdays.some(x => !x); if (typeof mgSanitizeSync === 'function') mgSanitizeSync(p); p.hpd = clamp(Math.round(+p.hpd || 8), 1, 24); delete p.dayStart;
   const q = v => p.unit === 'h' ? Math.round((+v || 0) * 4) / 4 : Math.round(+v || 0); // Stunden in Viertelstunden
   for (const it of p.items) {
     if (!it.id) it.id = uid();
@@ -1614,6 +1787,7 @@ function sanitize(p) {
     it.progress = clamp(Math.round(+it.progress || 0), 0, 100);
     it.resp = String(it.resp ?? '');
     if (it.minStart) it.minStart = /^\d{4}-\d{2}-\d{2}/.test(it.minStart) ? String(it.minStart).slice(0, 10) : '';
+    it.pin = !!(it.pin && it.minStart); // fester Start (ignoriert Vorgänger, nur bei ausgeschalteter Prüfung)
     it.work = Array.isArray(it.work) ? it.work.filter(w => w && typeof w === 'object' && String(w.n ?? '').trim()).map(w => ({ n: String(w.n).trim(), h: Math.max(0, Math.round((+w.h || 0) * 4) / 4) })) : [];
     if (it.work.length) it.resp = it.work.map(w => w.n).join(', ');
     if (!Array.isArray(it.deps)) it.deps = [];
@@ -1694,7 +1868,9 @@ function findCycleNode(p, M) {
 function makeCalendar(p) {
   let start = toDay(p.start); if (!Number.isFinite(start)) start = today();
   const hol = new Set((p.holidays || []).map(h => toDay(typeof h === 'string' ? h : h.date)).filter(Number.isFinite));
-  const isWork = n => !(p.workdaysOnly && (dow(n) === 0 || dow(n) === 6)) && !hol.has(n);
+  const wk = Array.isArray(p.weekdays) && p.weekdays.length === 7 ? p.weekdays : (p.workdaysOnly === false ? [1, 1, 1, 1, 1, 1, 1] : [0, 1, 1, 1, 1, 1, 0]);
+  const extra = new Set((p.workExtra || []).map(toDay).filter(Number.isFinite));
+  const isWork = n => extra.has(n) || (!!wk[dow(n)] && !hol.has(n));
   const days = [];
   const wdD = i => {
     i = Math.max(0, Math.floor(i));
@@ -1746,7 +1922,8 @@ function schedule(p, M, cal) {
     preds.get(id).forEach(e => { if (S.get(e.from).FEZ === undefined) return; const v = implied(e); if (v > f) { f = v; drv = e.from; } else if (v === f && v > 0 && !drv) drv = e.from; });
     s.FAZdep = f; s.driver = drv;
     const it = M.byId.get(id); const mi = it.minStart ? cal.fromStr(it.minStart) : 0;
-    s.constrained = mi > f; if (mi > f) f = mi;
+    if (p.freeMove && it.pin && it.minStart) { s.pinned = true; s.conflict = mi < f; s.constrained = mi > f; f = mi; }
+    else { s.constrained = mi > f; if (mi > f) f = mi; }
     s.FAZ = f; s.FEZ = f + s.D;
   });
   const E = Math.max(0, ...order.map(id => S.get(id).FEZ));
@@ -1761,6 +1938,7 @@ function schedule(p, M, cal) {
     succ.get(id).forEach(e => { fp = Math.min(fp, S.get(e.to).FAZ - implied(e)); });
     s.FP = Math.max(0, fp); s.crit = s.GP <= 0;
   });
+  edges.forEach(e => { e.bad = implied(e) > S.get(e.to).FAZ + 1e-9; }); // verletzte Abhängigkeit (nur bei freiem Verschieben möglich)
   edges.forEach(e => { e.crit = S.get(e.from).crit && S.get(e.to).crit && implied(e) === S.get(e.to).FAZ; });
   const sum = new Map();
   const agg = id => {
@@ -2184,8 +2362,17 @@ function renderNetLegend(P, f, x, y) {
 const PPD = { day: 42, week: 22, month: 6.5 };
 // Stundenansicht: ein Arbeitstag wird in seine Arbeitsstunden aufgeteilt (Pixel pro Tag = Stunden × 34)
 const dayHours = () => state.cal.U > 1 ? state.cal.U : clamp(Math.round(+project.hpd || 8), 1, 24);
+// Breiten der Tage auf der Zeitachse. Freie Tage werden auf Wunsch zu einem schmalen Trenner zusammengefasst
+// (eine Folge freier Tage = ein Trenner), in der Stundenansicht immer.
+const ganttDiv = mode => mode === 'hour' ? 12 : 5;
+function ganttOffsets(d0, d1, ppd, mode, compact) {
+  const cal = state.cal, comp = mode === 'hour' || compact, off = [0], div = ganttDiv(mode);
+  for (let n = d0; n < d1; n++) { const free = comp && !cal.isWork(n); off.push(off[off.length - 1] + (free ? (cal.isWork(n - 1) || n === d0 ? div : 0) : ppd)); }
+  return off;
+}
 const ganttPPD = mode => mode === 'hour' ? 34 * dayHours() : PPD[mode] || PPD.day;
-function ganttLayout(f, showResp, compact, interactive) {
+// cols: welche Spalten neben „Vorgang“ (code, dur, start, end, resp)
+function ganttLayout(f, showResp, compact, interactive, colSet) {
   const { M } = state; const small = f * .9, indent = 14, nameMax = 300;
   const rows = [Object.assign(info('__root'), { lv: 0, code: '0', name: project.name, resp: project.manager || '', hasKids: false })];
   (interactive ? visibleFlat() : M.flat).forEach(it => rows.push(Object.assign(info(it.id), { lv: M.level.get(it.id), code: M.code.get(it.id), name: it.name, resp: workStr(it), hasKids: (M.kids.get(it.id) || []).length > 0, collapsed: !!it.collapsed })));
@@ -2202,8 +2389,9 @@ function ganttLayout(f, showResp, compact, interactive) {
     { k: 'start', t: 'Anfang', w: Math.max(tw(tr('Anfang').toUpperCase(), small, 600), tw(rows[0].t0, small, 400, true)) + 20 },
     { k: 'end', t: 'Ende', w: Math.max(tw(tr('Ende').toUpperCase(), small, 600), tw(rows[0].t1, small, 400, true)) + 20 }
   ];
-  if (compact) cols.splice(2);
-  if (showResp && !compact) cols.push({ k: 'resp', t: 'Verantwortlich', w: clamp(Math.max(tw(tr('Verantwortlich').toUpperCase(), small, 600), ...rows.map(r => tw(r.resp, small))) + 22, 110, 240) });
+  const want = colSet || (compact ? { code: 1 } : { code: 1, dur: 1, start: 1, end: 1 });
+  for (let i = cols.length - 1; i >= 0; i--) if (cols[i].k !== 'name' && !want[cols[i].k]) cols.splice(i, 1);
+  if ((colSet ? colSet.resp : showResp && !compact)) cols.push({ k: 'resp', t: 'Verantwortlich', w: clamp(Math.max(tw(tr('Verantwortlich').toUpperCase(), small, 600), ...rows.map(r => tw(r.resp, small))) + 22, 110, 240) });
   const TW = cols.reduce((a, c) => a + c.w, 0);
   const hRow = Math.round(f * 2.2);
   return { rows, cols, TW, headerH: hRow * 2, hRow, legendH: Math.round(f * 3.2), small, indent };
@@ -2215,7 +2403,11 @@ function ganttRange(rows, mode) {
   hi = Math.max(hi, cal.dayEnd(SC.E));
   if (mode === 'month') return [firstOfMonth(lo - 3), nextMonth(hi + 3)];
   if (mode === 'hour') return [lo, hi + 2];
-  return [mondayOf(lo - 1), mondayOf(hi + 1) + 7 + (mode === 'week' ? 7 : 0)];
+  let end = mondayOf(hi + 1) + 7 + (mode === 'week' ? 7 : 0);
+  // Hinter dem letzten Balken mindestens drei Arbeitstage Platz lassen (wichtig, wenn nur wenige Tage Arbeitstage sind)
+  const workAfter = () => { let c = 0; for (let d = hi + 1; d < end; d++) if (cal.isWork(d)) c++; return c; };
+  for (let g = 0; g < 12 && workAfter() < 3; g++) end += 7;
+  return [mondayOf(lo - 1), end];
 }
 function headerUnits(kind, d0, d1) {
   const U = [];
@@ -2232,11 +2424,10 @@ function renderGantt(P, o, L) {
   const rows = L.rows.slice(o.r0 ?? 0, o.r1 ?? L.rows.length);
   const TW = L.TW, HH = L.headerH, hRow = L.hRow;
   // Zeitachse: in der Stundenansicht werden freie Tage schmal dargestellt
-  const comp = mode === 'hour', wFree = Math.max(16, ppd * .07), off = [0];
-  for (let n = d0; n < d1; n++) off.push(off[off.length - 1] + (comp && !cal.isWork(n) ? wFree : ppd));
+  const comp = mode === 'hour' || !!o.compactFree, off = ganttOffsets(d0, d1, ppd, mode, o.compactFree);
   const dw = n => off[n - d0 + 1] - off[n - d0];
   const X = n => { if (n <= d0) return TW + (n - d0) * ppd; if (n >= d1) return TW + off[d1 - d0] + (n - d1) * ppd; const k = Math.floor(n); return TW + off[k - d0] + (n - k) * dw(k); };
-  const posAt = x => { const v = x - TW; if (v <= 0) return d0 + v / ppd; let lo = 0, hi = d1 - d0; if (v >= off[hi]) return d1 + (v - off[hi]) / ppd; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (off[m] <= v) lo = m; else hi = m; } return d0 + lo + (v - off[lo]) / dw(d0 + lo); };
+  const posAt = x => { const v = x - TW; if (v <= 0) return d0 + v / ppd; let lo = 0, hi = d1 - d0; if (v >= off[hi]) return d1 + (v - off[hi]) / ppd; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (off[m] <= v) lo = m; else hi = m; } const w0 = dw(d0 + lo); return w0 > 0 ? d0 + lo + (v - off[lo]) / w0 : d0 + lo + 1; };
   const W = X(d1);
   let y = HH; rows.forEach(r => { r.y = y; y += r.h; });
   const bodyH = y - HH, addH = o.interactive ? Math.round(f * 2.4) : 0;
@@ -2257,7 +2448,7 @@ function renderGantt(P, o, L) {
     else if (o.hits && o.hits.has(r.id)) bg += R(0, r.y, W, r.h, { fill: mix('#e3a400', P.bg, P.dark ? .74 : .8) });
     else if (r.sum) bg += R(0, r.y, W, r.h, { fill: P.stripe });
   });
-  if (mode !== 'month') for (let n = d0; n < d1; n++) if (!cal.isWork(n)) grid += R(X(n), HH, dw(n), gridH, { fill: P.weekend });
+  if (mode !== 'month' || comp) for (let n = d0; n < d1; n++) if (!cal.isWork(n) && dw(n) > 0) grid += R(X(n), HH, dw(n), gridH, { fill: P.weekend }) + (comp ? Lx(X(n) + dw(n) / 2, HH, X(n) + dw(n) / 2, HH + gridH, P.gridStrong, .8) : '');
   const kinds = { hour: ['day', 'hour'], day: ['week', 'day'], week: ['month', 'week'], month: ['year', 'month'] }[mode];
   head += R(0, 0, W, HH, { fill: P.header });
   const label = (kind, s, e, s0, hh) => {
@@ -2350,7 +2541,7 @@ function renderGantt(P, o, L) {
     }
     // Beschriftung rechts vom Balken: mit Name, wenn Platz ist, sonst nur Verantwortlicher und Fortschritt (nie über den Rand)
     const lx2 = Math.max(lx, o.interactive ? x1 + 24 : 0), rest = [o.showResp ? '' : r.resp, r.progress > 0 ? r.progress + ' %' : ''];
-    const fits = t => t && lx2 + tw(t, small * .9) <= W - 8;
+    const fits = t => t && lx2 + tw(t, small * .9) * 1.06 <= W - 10;
     const lab = [[inside ? '' : nm, ...rest], rest].map(a => a.filter(Boolean).join(' · ')).find(fits);
     if (lab) bars += T(lx2, cy + small * .34, lab, { size: small * .9, fill: P.muted });
     if (o.interactive) bars += `<rect data-resize="${r.id}" x="${rd(x1 - 6)}" y="${rd(cy - bh / 2 - 2)}" width="12" height="${rd(bh + 4)}" fill="transparent"><title>${tr('Ziehen ändert die Dauer')}</title></rect>` + linkHandle(x1 + 13, cy, r.id, P);
@@ -2374,7 +2565,7 @@ function renderGantt(P, o, L) {
     pts[pts.length - 1] = [tip[0] + (toStart ? -5 : 5), tip[1]];
     const d = polyPath(pts, 7);
     deps += o.interactive ? `<g data-edge="${key}"><path d="${d}" fill="none" stroke="transparent" stroke-width="8"/>` : '<g>';
-    deps += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sel ? 2.4 : isC ? 1.6 : 1.3}" stroke-linejoin="round"/>` + arrowHead(tip[0], tip[1], dir, col, 6) + '</g>';
+    deps += `<path d="${d}" fill="none" stroke="${e.bad ? P.crit : col}" stroke-width="${sel ? 2.4 : isC || e.bad ? 1.6 : 1.3}" stroke-linejoin="round"${e.bad ? ' stroke-dasharray="5 3"' : ''}/>` + arrowHead(tip[0], tip[1], dir, e.bad ? P.crit : col, 6) + '</g>';
   });
   if (o.showToday && bodyH > small * 2) { const t = today(); if (t >= d0 && t < d1) { const x = X(t + .5); over += `<g pointer-events="none">` + Lx(x, HH, x, HH + gridH, P.accent, 1.6) + `<circle cx="${rd(x)}" cy="${rd(HH)}" r="4" fill="${P.accent}"/>` + '</g>'; } }
   if (o.interactive) { const ay = HH + bodyH; over += `<g data-act="add-end"><title>${tr('Neuen Vorgang anlegen')}</title>${R(0, ay, TW, addH, { fill: 'transparent' })}${T(L.cols[0].w + 12, ay + addH / 2 + small * .36, tr('+ Vorgang hinzufügen'), { size: small, weight: 600, fill: P.accent })}</g>`; }
@@ -4387,14 +4578,15 @@ function renderView(view, P, interactive) {
   if (String(view).startsWith('uml')) return renderUml(P, o, view.length > 4 ? view.slice(4) : null);
   if (view === 'cost') return renderCost(P, o);
   if (view === 'risk') return renderRisk(P, { ...o, selRisk: interactive ? state.selRisk : null });
-  const L = ganttLayout(o.f, o.showResp, interactive && (settings.panelOpen || window.innerWidth <= 900), interactive);
+  const narrow = interactive && (settings.panelOpen || window.innerWidth <= 900);
+  const L = ganttLayout(o.f, o.showResp, narrow, interactive, narrow ? null : { code: 1, dur: o.showColDur !== false, start: o.showColDates !== false, end: o.showColDates !== false, resp: o.showResp });
   const mode = settings.gantt.zoom === 'hour' || PPD[settings.gantt.zoom] ? settings.gantt.zoom : 'day'; let [d0, d1] = ganttRange(L.rows, mode), minH = 0;
   if (interactive) {
     // Zeitachse und Fläche bis an den Rand ziehen, damit der Plan nicht gequetscht wirkt
     const c = $('#canvas'), z = state.zoom.gantt || 1, [pl, ptp] = cpad();
     const availW = (c.clientWidth - pl * 2) / z; minH = (c.clientHeight - ptp * 2) / z;
     const step = n => mode === 'month' ? nextMonth(n) : n + (mode === 'week' ? 7 : 1), ppd = ganttPPD(mode);
-    for (let g = 0; g < 400 && L.TW + (d1 - d0) * ppd < availW; g++) d1 = step(d1);
+    for (let g = 0; g < 400 && L.TW + ganttOffsets(d0, d1, ppd, mode, o.compactFree).pop() < availW; g++) d1 = step(d1);
   }
   return renderGantt(P, { ...o, mode, ppd: ganttPPD(mode), d0, d1, legend: true, minH }, L);
 }
@@ -4488,6 +4680,7 @@ function setView(v) {
 }
 
 const ICON = {
+  calendar: '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></svg>',
   undo: '<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
   redo: '<svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>',
   fit: '<svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
@@ -4509,7 +4702,7 @@ const ICON = {
 };
 const VIEW_OPTS = {
   psp: [['showDur', 'Dauer anzeigen'], ['showResp', 'Verantwortliche anzeigen'], ['showMs', 'Meilensteine anzeigen']],
-  gantt: [['showCrit', 'Kritischen Pfad hervorheben'], ['showFloat', 'Puffer anzeigen'], ['showDeps', 'Abhängigkeiten anzeigen'], ['showResp', 'Spalte „Verantwortlich“'], ['showToday', 'Heute-Linie']],
+  gantt: [['showCrit', 'Kritischen Pfad hervorheben'], ['showFloat', 'Puffer anzeigen'], ['showDeps', 'Abhängigkeiten anzeigen'], ['compactFree', 'Freie Tage schmal anzeigen'], ['showColDur', 'Spalte „Dauer“'], ['showColDates', 'Spalten „Anfang“ und „Ende“'], ['showResp', 'Spalte „Verantwortlich“'], ['showToday', 'Heute-Linie']],
   net: [['showLegend', 'Legende anzeigen'], ['showCrit', 'Kritischen Pfad hervorheben']],
   uml: [['snap', 'Am Raster ausrichten'], ['guides', 'Hilfslinien beim Verschieben']],
   cost: [['showCosts', 'Kostenaufstellung'], ['showChart', 'Nutzen und Amortisation'], ['showNwa', 'Nutzwertanalyse']],
@@ -4520,11 +4713,11 @@ function renderToolbar() {
   if (v === 'pdf') { tb.innerHTML = `<button class="btn icon ghost" id="tbHelp" title="Hilfe">${ICON.help}</button>`; $('#tbHelp').onclick = () => openModal('helpModal'); return; }
   let h = '';
   if (v === 'psp') h += `<div class="seg" data-seg="psp.mode"><button data-v="mixed">Mischform</button><button data-v="tree">Baum</button></div>`;
-  if (v === 'gantt') h += `<div class="seg" data-seg="gantt.zoom"><button data-v="hour">Stunde</button><button data-v="day">Tag</button><button data-v="week">Woche</button><button data-v="month">Monat</button></div><button class="btn" id="tbToday" title="Zum heutigen Tag springen">Heute</button>`;
+  if (v === 'gantt') h += `<div class="seg" data-seg="gantt.zoom"><button data-v="hour">Stunde</button><button data-v="day">Tag</button><button data-v="week">Woche</button><button data-v="month">Monat</button></div><button class="btn" id="tbToday" title="Zum heutigen Tag springen">Heute</button><button class="btn icon" id="tbCal" title="${tr('Arbeitstage im Kalender festlegen')}" aria-label="${tr('Arbeitstage')}">${ICON.calendar}</button>`;
   if (v === 'net') h += `<button class="btn" id="tbArrange" title="Manuell verschobene Knoten wieder automatisch anordnen">${ICON.arrange}Neu anordnen</button>`;
   if (v === 'uml') h += umlToolbarHtml();
   if (v === 'risk') h += `<button class="btn" id="tbAddRisk" title="Neues Risiko (Einfg)">${ICON.plus}Risiko</button>`;
-  h += `<button class="btn" id="tbView" title="Was im Diagramm angezeigt wird">${ICON.eye}Anzeigen</button>`;
+  h += `<button class="btn" id="tbView" title="Was im Diagramm angezeigt wird">${ICON.eye}<span class="tbl">Anzeigen</span></button>`;
   if (v !== 'risk' && v !== 'uml' && v !== 'cost') h += `<label class="search" title="Suchen (Strg+F), Enter springt zum nächsten Treffer">${ICON.search}<input id="q" placeholder="Suchen" value="${esc(state.search || '')}" aria-label="Im Plan suchen" autocomplete="off"><span id="qn"></span></label>`;
   h += `<span class="sep"></span><div class="zoombox"><button id="zOut" aria-label="Verkleinern">−</button><span id="zoomLbl">100 %</span><button id="zIn" aria-label="Vergrößern">+</button><button id="zFit" title="Einpassen (Strg+Mausradklick)">${ICON.fit}</button></div>`;
   h += `<button class="btn icon ghost${settings.panelOpen ? ' on' : ''}" id="tbPanel" title="Tabelle ein-/ausblenden">${ICON.table}</button><button class="btn icon ghost${settings.inspector ? ' on' : ''}" id="tbInsp" title="Eigenschaften ein-/ausblenden">${ICON.side}</button><button class="btn icon ghost" id="tbUndo" title="Rückgängig (Strg+Z)">${ICON.undo}</button><button class="btn icon ghost" id="tbRedo" title="Wiederholen (Strg+Umschalt+Z)">${ICON.redo}</button><button class="btn icon ghost" id="tbHelp" title="Kurzanleitung (?)">${ICON.help}</button>`;
@@ -4538,6 +4731,7 @@ function renderToolbar() {
   $('#tbExport').onclick = () => openExport(settings.exp.fmt || 'pdf');
   $('#tbView').onclick = e => openViewPop(e.currentTarget);
   const today_ = $('#tbToday'); if (today_) today_.onclick = scrollToToday;
+  const calB = $('#tbCal'); if (calB) calB.onclick = openWorkCal;
   const arr = $('#tbArrange'); if (arr) arr.onclick = autoArrange;
   const ar = $('#tbAddRisk'); if (ar) ar.onclick = () => addRisk(3, 3);
   const q = $('#q') || document.createElement('input');
@@ -4720,13 +4914,20 @@ function updateDep(from, to, patch) { const t = itemById(to); const d = t && t.d
 function applyMove(id, nf) {
   const it = itemById(id); if (!it) return; const inf = info(id), s = inf.s, cal = state.cal;
   const days = nf - s.FAZ;
+  // Prüfung aus: Vorgang landet genau dort, wo er hingezogen wurde (auch vor seinen Vorgängern)
+  if (project.freeMove) {
+    commit(() => { it.minStart = cal.toStr(nf); it.pin = true; });
+    const s2 = state.SC.S.get(id);
+    if (s2 && s2.conflict) toast(tr('Startet vor dem Ende eines Vorgängers. Die Verknüpfung ist rot gestrichelt markiert.'));
+    return;
+  }
   if (nf <= s.FAZdep) {
     if (nf < s.FAZdep && days < 0) { const dr = s.driver ? itemById(s.driver) : null; toast(dr ? tr('Früher geht nicht: Erst muss „{0}“ fertig sein. Ändere dafür die Vorgänger.', state.M.code.get(s.driver) + ' ' + dr.name) : 'Früher geht nicht: Der Vorgang beginnt schon zum Projektstart.'); }
     if (!it.minStart) { renderDiagram(); return; }
     commit(() => it.minStart = '');
     return;
   }
-  commit(() => it.minStart = cal.toStr(nf));
+  commit(() => { it.minStart = cal.toStr(nf); it.pin = false; });
   toast(tr('Frühester Start: {0}. Rechtsklick → „Fixtermin entfernen“ setzt ihn zurück.', fmtDateWd(cal.wd(nf))));
 }
 function applyResize(id, D) {
@@ -5252,7 +5453,7 @@ const ifield = (label, inner) => `<div class="ifield"><label>${label}</label>${i
 function parseDur(v) {
   v = String(v).trim().toLowerCase().replace(',', '.');
   const hm = project.unit === 'h', k = hm ? project.hpd : 1;
-  let m = v.match(/^(\d+(?:\.\d+)?)\s*(w|wo|wk|woche|wochen|week|weeks)$/); if (m) return Math.min(99999, Math.round(+m[1] * (project.workdaysOnly ? 5 : 7) * k));
+  let m = v.match(/^(\d+(?:\.\d+)?)\s*(w|wo|wk|woche|wochen|week|weeks)$/); if (m) return Math.min(99999, Math.round(+m[1] * ((project.weekdays || []).filter(Boolean).length || 5) * k));
   m = v.match(/^(\d+(?:\.\d+)?)\s*(d|t|at|wd|tag|tage|day|days)$/); if (m) return Math.min(99999, Math.round(+m[1] * k));
   m = v.match(/^(\d+(?:\.\d+)?)\s*(h|std|std\.|stunden|hours?)$/); if (m) return Math.min(99999, hm ? Math.round(+m[1] * 4) / 4 : Math.ceil(+m[1] / project.hpd));
   m = v.match(/^(\d+(?:\.\d+)?)$/); if (m) return Math.min(99999, hm ? Math.round(+m[1] * 4) / 4 : Math.round(+m[1]));
@@ -5280,14 +5481,14 @@ function inspItem(id) {
   if (root) {
     h += ifield('Projektleitung', `<input type="text" data-k="manager" value="${esc(project.manager || '')}">`);
     h += ifield('Projektstart', `<input type="date" data-k="pstart" value="${esc(project.start)}">`);
-    h += `<label class="chip" style="justify-self:start"><input type="checkbox" data-k="workdays"${project.workdaysOnly ? ' checked' : ''}>Nur Werktage (Mo–Fr)</label>`;
+    h += ifield('Arbeitstage', `${weekdayChips('wd')}<button class="btn" data-ia="calendar" style="justify-self:start;margin-top:.4rem">${ICON.calendar || ''}${tr('Kalender öffnen')}</button><small class="hint">${tr('Im Kalender markierst du einzelne Tage als Arbeitstag oder frei.')}</small>`);
     h += ifield('Zeitplan in', `<div class="seg"><button data-ia="unit:d" class="${project.unit !== 'h' ? 'on' : ''}">Tagen</button><button data-ia="unit:h" class="${project.unit === 'h' ? 'on' : ''}">Stunden</button></div>` + (project.unit === 'h' ? `<div class="row-i" style="margin-top:.4rem"><label class="mini">${tr('Std. pro Tag')}<input type="number" min="1" max="24" data-k="hpd" value="${project.hpd}"></label></div>` : '') + `<small class="hint">${tr(project.unit === 'h' ? 'Dauern in Stunden, z. B. 4,5 h. Der Gantt zeigt weiter Tage, ein Balken ist so breit wie seine Stunden.' : 'Für stundengenaue Planung auf Stunden umstellen.')}</small>`);
   }
   if (leaf) {
     const auto = project.unit === 'h' && (it.work || []).some(w => w.h > 0);
     h += ifield('Dauer', `<div class="stepper"><button data-ia="dur-" aria-label="Kürzer"${auto ? ' disabled' : ''}>−</button><input type="text" data-k="duration" value="${fmtN(it.duration)}" inputmode="decimal" aria-label="Dauer"${auto ? ' disabled' : ''}><button data-ia="dur+" aria-label="Länger"${auto ? ' disabled' : ''}>+</button><span class="unit-l">${tr(durUnitLabel())}</span></div><small class="hint">${tr(auto ? 'Ergibt sich aus den Stunden pro Person.' : project.unit === 'h' ? '0 = Meilenstein · 4,5 = 4,5 Stunden · „2d“ = 2 Tage' : '0 = Meilenstein · „2w“ = 2 Wochen · „3h“ = 3 Stunden')}</small>`);
     const drv = s.driver ? M.code.get(s.driver) : null;
-    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div><small class="hint">${tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
+    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div>${project.freeMove && it.minStart ? `<label class="chip" style="justify-self:start;margin-top:.35rem"><input type="checkbox" data-k="pin"${it.pin ? ' checked' : ''}>${tr('Fester Start (Vorgänger ignorieren)')}</label>` : ''}<small class="hint">${s.pinned ? tr(s.conflict ? 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.' : 'Fester Start: Vorgänger werden ignoriert.') : tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
     let dl = it.deps.map(d => { const c = M.code.get(d.id); const nm = M.byId.get(d.id)?.name || ''; return `<div class="dep" data-dep="${d.id}"><span class="badge">${c}</span><span class="nm" title="${esc(nm)}">${esc(nm)}</span><select data-dk="type" title="Art der Verknüpfung">${DEP_TYPES.map(([t, l]) => `<option value="${t}"${d.type === t ? ' selected' : ''} title="${tr(l)}">${depCode(t)}</option>`).join('')}</select><input type="number" step="${project.unit === 'h' ? .25 : 1}" data-dk="lag" value="${d.lag}" title="${tr(project.unit === 'h' ? 'Zeitabstand in Stunden' : 'Zeitabstand in Tagen')}" aria-label="Zeitabstand"><button class="btn icon ghost" data-ia="rmdep" title="Verknüpfung entfernen">${ICON.x}</button></div>`; }).join('');
     const cand = SC.leaves.filter(x => x.id !== id && !it.deps.some(d => d.id === x.id));
     dl += `<select data-ia="adddep" aria-label="Vorgänger hinzufügen"><option value="">+ Vorgänger hinzufügen …</option>${cand.map(x => `<option value="${x.id}">${M.code.get(x.id)}  ${esc(x.name)}</option>`).join('')}</select>`;
@@ -5356,11 +5557,12 @@ function bindInspector() {
     const t = e.target, k = t.dataset.k, dk = t.dataset.dk; const id = state.sel; const it = id && id !== '__root' ? itemById(id) : null;
     state.inspTyping = false;
     if (k === 'duration' && it) { const hv = hoursInput(t.value); if (hv != null) return void setHours(it.id, hv); const D = parseDur(t.value); if (D == null) { toast('Bitte eine Zahl eingeben, z. B. 3 oder 2w.', true); t.value = it.duration; return; } commit(() => it.duration = D); }
-    else if (k === 'minStart' && it) commit(() => it.minStart = Number.isFinite(toDay(t.value)) ? t.value : '');
+    else if (k === 'minStart' && it) commit(() => { it.minStart = Number.isFinite(toDay(t.value)) ? t.value : ''; if (project.freeMove && it.minStart) it.pin = true; });
+    else if (k === 'pin' && it) commit(() => it.pin = t.checked);
     else if (k === 'hpd') { const v = clamp(Math.round(+t.value || 8), 1, 24); commit(() => project.hpd = v); }
     else if (t.dataset.wk && it) { const w = readWork(t.closest('.work')); setTimeout(() => commit(() => { it.work = w.filter(x => x.n); it.resp = it.work.map(x => x.n).join(', '); }), 0); }
     else if (k === 'pstart') { if (Number.isFinite(toDay(t.value))) commit(() => project.start = t.value); }
-    else if (k === 'workdays') commit(() => project.workdaysOnly = t.checked);
+    else if (t.dataset.wd != null) setWeekday(+t.dataset.wd, t.checked);
     else if (k) renderAll();
     else if (dk && it) { const from = t.closest('[data-dep]').dataset.dep; updateDep(from, id, dk === 'type' ? { type: t.value } : { lag: +String(t.value).replace(',', '.') || 0 }); }
     else if (t.dataset.ek === 'lag' && state.selEdge) { const [f, to] = state.selEdge.split('|'); updateDep(f, to, { lag: +String(t.value).replace(',', '.') || 0 }); }
@@ -5376,6 +5578,7 @@ function bindInspector() {
     else if ((a === 'dur-' || a === 'dur+') && it) commit(() => it.duration = Math.max(0, (+it.duration || 0) + (a === 'dur+' ? 1 : -1)));
     else if (a === 'clearMin' && it) commit(() => it.minStart = '');
     else if (a === 'unit:d' || a === 'unit:h') setUnit(a.slice(5));
+    else if (a === 'calendar') openWorkCal();
     else if (a === 'addwork' && it) { const box = b.closest('.work'), w = readWork(box); if (w.some(x => !x.n)) { $('.wrow:last-of-type [data-wk="n"]', box)?.focus(); return; } const row = document.createElement('div'); row.className = 'wrow'; row.innerHTML = `<input type="text" data-wk="n" list="respList" placeholder="${tr('Name')}" aria-label="${tr('Name')}"><input type="text" inputmode="decimal" data-wk="h" placeholder="0" aria-label="${tr('Stunden')}"><span class="wu">h</span><button class="btn icon ghost" data-ia="rmwork" title="${tr('Person entfernen')}">${ICON.x}</button>`; box.insertBefore(row, b); row.querySelector('input').focus(); }
     else if (a === 'rmwork' && it) { const box = b.closest('.work'); b.closest('.wrow').remove(); const w = readWork(box); commit(() => { it.work = w.filter(x => x.n); it.resp = it.work.map(x => x.n).join(', '); }); }
     else if (a === 'rmdep') removeDep(b.closest('[data-dep]').dataset.dep, id);
@@ -5590,7 +5793,7 @@ function menuItems(key) {
   if (key === 'help') return [
     { label: tr('Kurzanleitung und Tastenkürzel'), kbd: '?', fn: () => openModal('helpModal') },
     { label: tr('Hinweise wieder anzeigen'), fn: () => { settings.hints = {}; saveSettings(); renderEmpty(); renderHint(); toast(tr('Die Hinweise werden wieder angezeigt.')); } }, '-',
-    { label: tr('Über {0}', APP_NAME), fn: () => ask(tr('{0} ist ein Projektplanungs-Tool, das komplett im Browser läuft. Alles wird nur in diesem Browser gespeichert und nirgends hochgeladen. Es funktioniert offline und lässt sich als App installieren.', APP_NAME), [['OK', 'primary']], tr('Über {0}', APP_NAME) + ' · v' + APP_VERSION) }];
+    { label: tr('Über {0}', APP_NAME), kbd: 'v' + APP_VERSION, fn: () => ask(tr('Version {0}', APP_VERSION) + '\n\n' + tr('{0} ist ein Projektplanungs-Tool, das komplett im Browser läuft. Alles wird nur in diesem Browser gespeichert und nirgends hochgeladen. Es funktioniert offline und lässt sich als App installieren.', APP_NAME), [['OK', 'primary']], tr('Über {0}', APP_NAME)) }];
   return [];
 }
 function openMenubar(btn) {
@@ -5710,6 +5913,7 @@ function settingDefs() {
     { sec: 'general', k: 'general.lang', t: 'Sprache / Language', d: 'Sprache der Oberfläche und der Beispieltexte.', type: 'enum', opts: [['de', 'Deutsch'], ['en', 'English']], get: () => s.lang, set: v => setLang(v) },
     { sec: 'general', k: 'general.hints', t: 'Hinweise', d: tr('Tipps, die du geschlossen hast, wieder anzeigen. Gerade geschlossen: {0}.', Object.keys(s.hints || {}).length), type: 'button', label: 'Hinweise wieder anzeigen', disabled: !Object.keys(s.hints || {}).length, run: () => { s.hints = {}; saveSettings(); renderHint(); renderEmpty(); toast(tr('Die Hinweise werden wieder angezeigt.')); } },
     { sec: 'general', k: 'general.backup', t: 'Sicherung', d: 'Alle Projekte in einer Datei sichern, z. B. um sie auf ein anderes Gerät mitzunehmen.', type: 'button', label: 'Alle Projekte als Datei sichern', run: backupAll },
+    { sec: 'general', k: 'general.version', t: 'Version', d: tr('{0} {1}', APP_NAME, APP_VERSION), type: 'html', html: () => '' },
     { sec: 'general', k: 'general.install', t: 'Als App installieren', d: 'Danach startet die App wie ein Programm und funktioniert offline.', type: 'html', html: installHtml },
     // Darstellung
     { sec: 'look', k: 'look.theme', t: 'Farbschema', d: 'Hell, dunkel oder automatisch wie das Betriebssystem.', type: 'enum', opts: [['light', 'Hell'], ['dark', 'Dunkel'], ['system', 'Wie System']], get: () => s.theme, def: DEFAULTS.theme, set: v => { s.theme = v; saveSettings(); applyTheme(); renderDiagram(); } },
@@ -5724,13 +5928,14 @@ function settingDefs() {
     pOpt('name', 'Projektname', 'Steht in Zeile 0 und auf allen Exporten.', 'text', () => p.name, v => p.name = v),
     pOpt('manager', 'Projektleitung', 'Erscheint im PSP und in den Exporten.', 'text', () => p.manager || '', v => p.manager = v),
     pOpt('start', 'Projektstart', 'Ab diesem Tag wird geplant.', 'date', () => p.start, v => { if (Number.isFinite(toDay(v))) p.start = v; }),
-    pOpt('workdays', 'Nur Werktage', 'Nur Montag bis Freitag planen. Wochenenden und freie Tage werden übersprungen.', 'bool', () => !!p.workdaysOnly, v => p.workdaysOnly = v),
+    { sec: 'project', k: 'project.weekdays', t: 'Arbeitstage', d: 'An welchen Wochentagen gearbeitet wird. Im Kalender markierst du außerdem einzelne Tage als Arbeitstag oder frei, z. B. wenn ihr nur montags am Projekt arbeitet.', type: 'weekdays', project: true },
     { sec: 'project', k: 'project.unit', t: 'Zeitplan in', d: 'Dauern in Tagen oder in Stunden (auch 4,5 h). Beim Umstellen werden die Dauern mit den Stunden pro Tag umgerechnet.', type: 'enum', opts: [['d', 'Tagen'], ['h', 'Stunden']], get: () => p.unit || 'd', set: v => setUnit(v), project: true },
     pOpt('hpd', 'Stunden pro Tag', 'Wie viele Arbeitsstunden ein Tag hat. Gilt für die Stundenplanung und die Stundenansicht im Gantt.', 'number', () => p.hpd || 8, v => p.hpd = clamp(Math.round(+v || 8), 1, 24), { min: 1, max: 24 }),
     { sec: 'project', k: 'project.holidays', t: 'Freie Tage und Feiertage', d: 'Je Zeile ein Datum (JJJJ-MM-TT). Mit dem Knopf trägst du die gesetzlichen Feiertage des Bundeslands für drei Jahre ein.', type: 'holidays', project: true },
     // Tools
     sOpt('psp', 'psp.mode', 'Darstellung', 'Mischform spart Platz, Baum zeigt die klassische Struktur.', 'enum', { opts: [['mixed', 'Mischform'], ['tree', 'Baum']] }),
     sOpt('gantt', 'gantt.zoom', 'Zeitskala', 'Wie fein die Zeitachse ist. „Stunde“ zeigt jede Arbeitsstunde als eigene Spalte.', 'enum', { opts: [['hour', 'Stunde'], ['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']] }),
+    { sec: 'gantt', k: 'gantt.validate', t: 'Abhängigkeiten prüfen', d: 'Beim Verschieben darauf achten, dass ein Vorgang erst nach seinen Vorgängern startet. Ausgeschaltet schiebst du Vorgänge frei dorthin, wo du willst; verletzte Verknüpfungen werden rot gestrichelt angezeigt.', type: 'bool', get: () => !p.freeMove, def: true, set: v => commit(() => p.freeMove = !v), project: true },
     sOpt('cost', 'cost.currency', 'Währung', 'Währung für alle Beträge.', 'enum', { opts: Object.keys(CCUR).map(c => [c, `${c} (${CCUR[c]})`]), get: () => C.currency || 'EUR', def: 'EUR', set: v => commit(() => p.cost.currency = v), project: true }),
     sOpt('cost', 'cost.defRate', 'Standard-Stundensatz', 'Gilt für alle Personen ohne eigenen Stundensatz.', 'number', { min: 0, get: () => C.defRate ?? 50, def: 50, set: v => commit(() => p.cost.defRate = Math.max(0, +v || 0)), project: true }),
     sOpt('cost', 'cost.hpd', 'Stunden pro Tag (Kosten)', 'Rechnet Tage in Stunden um, wenn bei einem Arbeitspaket keine Stunden eingetragen sind.', 'number', { min: 1, max: 24, get: () => C.hpd ?? 8, def: 8, set: v => commit(() => p.cost.hpd = clamp(Math.round(+v || 8), 1, 24)), project: true, disabled: hm }),
@@ -5743,6 +5948,11 @@ function settingDefs() {
     sOpt('export', 'exp.minPt', 'Mindestschriftgröße', 'Kleiner wird die Schrift im Dokument nie. Große Pläne werden dafür auf mehrere Seiten verteilt.', 'range', { min: 8, max: 14, unit: ' pt' }),
     sOpt('export', 'exp.header', 'Kopf- und Fußzeile', 'Kopf- und Fußzeile mit Seitenzahlen.', 'bool'),
     sOpt('export', 'exp.overview', 'Übersichtsseite', 'Übersichtsseite bei mehrseitigen Plänen.', 'bool'),
+    sOpt('export', 'exp.ovFrames', 'Seitenaufteilung', 'Auf der Übersicht einzeichnen, welcher Teil des Plans auf welcher Seite landet.', 'bool'),
+    sOpt('export', 'exp.ovStyle', 'Rahmen der Seitenaufteilung', 'Linienart der Rahmen auf der Übersicht.', 'enum', { opts: [['dash', 'Gestrichelt'], ['dot', 'Gepunktet'], ['solid', 'Durchgezogen']], disabled: !s.exp.ovFrames }),
+    sOpt('export', 'exp.ovColor', 'Farbe der Seitenaufteilung', 'Farbe der Rahmen und Seitennummern auf der Übersicht.', 'enum', { opts: [['', 'Akzentfarbe'], ['#1f5fd1', 'Blau'], ['#c8352b', 'Rot'], ['#1b8657', 'Grün'], ['#6b7280', 'Grau'], ['#111111', 'Schwarz']], disabled: !s.exp.ovFrames }),
+    sOpt('export', 'exp.ovNums', 'Seitennummern in der Übersicht', 'Nummer der Seite oben links in jedem Rahmen.', 'bool', { disabled: !s.exp.ovFrames }),
+    sOpt('export', 'exp.vector', 'Bearbeitbares PDF', 'Text und Formen als Vektoren speichern. So kannst du sie später im PDF-Editor ändern, und die Schrift bleibt scharf.', 'bool', { get: () => s.exp.vector !== false, def: true }),
     sOpt('export', 'exp.colors', 'Farben', 'Druckfarben sind hell und sparen Tinte.', 'enum', { opts: [['print', 'Druckfarben (hell)'], ['screen', 'Wie Oberfläche']] })
   ];
   // Was im Diagramm angezeigt wird, pro Tool
@@ -5758,6 +5968,7 @@ function settingCtrl(o) {
   if (o.type === 'date') return `<input class="sv-in" type="date" data-sk="${o.k}" value="${esc(v)}"${dis}>`;
   if (o.type === 'number') return `<input class="sv-in num" type="number" data-sk="${o.k}" value="${esc(v)}"${o.min != null ? ` min="${o.min}"` : ''}${o.max != null ? ` max="${o.max}"` : ''}${dis}>`;
   if (o.type === 'range') return `<div class="sv-range"><input type="range" data-sk="${o.k}" min="${o.min}" max="${o.max}" step="1" value="${v}"${dis}><output>${v}${o.unit}</output></div>`;
+  if (o.type === 'weekdays') return `<div class="sd">${tr(o.d)}</div>${weekdayChips('swd')}<button class="btn" data-sk="${o.k}">${ICON.calendar}${tr('Kalender öffnen')}</button>`;
   if (o.type === 'button') return `<button class="btn" data-sk="${o.k}"${dis}>${tr(o.label)}</button>`;
   if (o.type === 'html') return o.html();
   if (o.type === 'accent') return `<div class="swatches">${ACCENTS.map(c => `<button class="sw${v === c ? ' on' : ''}" data-sk="${o.k}" data-c="${c}" style="background:${c}" aria-label="${tr('Farbe')} ${c}"></button>`).join('')}<input type="color" data-sk="${o.k}" value="${v}" title="${tr('Eigene Farbe')}"></div>`;
@@ -5770,7 +5981,7 @@ function settingRow(o, sec) {
   const cat = secName(o.sec), mod = sMod(o);
   return `<div class="srow${mod ? ' mod' : ''}" data-k="${o.k}">
     <div class="st"><span class="sc">${esc(cat)}: </span><b>${tr(o.t)}</b>${o.project ? `<span class="stag">${tr('Projekt')}</span>` : ''}${mod ? `<button class="sreset" data-reset="${o.k}" title="${tr('Auf Standard zurücksetzen')}">↺</button>` : ''}</div>
-    ${o.type === 'bool' ? '' : `<div class="sd">${tr(o.d)}</div>`}
+    ${o.type === 'bool' || o.type === 'weekdays' ? '' : `<div class="sd">${tr(o.d)}</div>`}
     <div class="sv">${settingCtrl(o)}</div></div>`;
 }
 function renderSettings() {
@@ -5801,9 +6012,11 @@ function renderSettings() {
     else if (o.type === 'date' || o.type === 'number') el.onchange = () => { o.set(el.value); refresh(); };
     else if (o.type === 'range') { el.oninput = () => { el.nextElementSibling.textContent = el.value + o.unit; o.set(+el.value); }; el.onchange = refresh; }
     else if (o.type === 'button') el.onclick = () => { o.run(); refresh(); };
+    else if (o.type === 'weekdays') el.onclick = () => openWorkCal();
     else if (o.type === 'accent') { if (el.dataset.c) el.onclick = () => { o.set(el.dataset.c); refresh(); }; else { el.oninput = () => o.set(el.value); el.onchange = refresh; } }
     else if (o.type === 'holidays') el.onchange = () => { const L = el.value.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean); const bad = L.filter(x => !Number.isFinite(toDay(x))); if (bad.length) toast(tr('Ungültiges Datum: {0} (Format JJJJ-MM-TT)', bad[0]), true); commit(() => project.holidays = [...new Set(L.filter(x => Number.isFinite(toDay(x))))].sort()); refresh(); };
   });
+  $$('[data-swd]', body).forEach(i => i.onchange = () => { setWeekday(+i.dataset.swd, i.checked); refresh(); });
   $$('[data-reset]', body).forEach(b => b.onclick = () => { const o = byK.get(b.dataset.reset); o.set(o.def); refresh(); });
   const st = $('#sState', body); if (st) st.onchange = () => { settings.holidayState = st.value; saveSettings(); };
   const ha = $('#sHolAdd', body); if (ha) ha.onclick = () => {
@@ -5831,6 +6044,93 @@ function bindSettings() {
   const q = $('#setQ'); q.oninput = () => { $('#setBody').scrollTop = 0; renderSettings(); };
   q.onkeydown = e => { if (e.key === 'Escape' && q.value) { e.stopPropagation(); e.preventDefault(); q.value = ''; renderSettings(); } };
   $('#setBody').addEventListener('scroll', spySettings, { passive: true });
+}
+
+/* js/32-workcal.js */
+/* =====================================================================
+   Arbeitstage-Kalender: Wochentage festlegen und einzelne Tage per Klick
+   (oder Ziehen) als Arbeitstag oder frei markieren
+   ===================================================================== */
+const WD_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Mo … So
+function weekdayChips(attr) {
+  const w = project.weekdays || [0, 1, 1, 1, 1, 1, 0];
+  return `<div class="wdchips">${WD_ORDER.map(d => `<label class="wdchip${w[d] ? ' on' : ''}"><input type="checkbox" data-${attr}="${d}"${w[d] ? ' checked' : ''}>${WD[d]}</label>`).join('')}</div>`;
+}
+function setWeekday(d, on) {
+  const w = (project.weekdays || [0, 1, 1, 1, 1, 1, 0]).slice(); w[d] = on ? 1 : 0;
+  if (!w.some(Boolean) && !(project.workExtra || []).length) { toast(tr('Mindestens ein Wochentag muss ein Arbeitstag sein.'), true); renderInspector(); return; }
+  commit(() => { project.weekdays = w; });
+  if (!$('#calModal').hidden) renderWorkCal();
+}
+// Zustand eines Tages: Arbeitstag laut Wochentag, als frei markiert, extra als Arbeitstag markiert
+function dayState(n) {
+  const iso = toISO(n), w = project.weekdays || [0, 1, 1, 1, 1, 1, 0];
+  if ((project.workExtra || []).includes(iso)) return 'extra';
+  if (w[dow(n)]) return (project.holidays || []).includes(iso) ? 'off' : 'work';
+  return 'free';
+}
+function setDayWork(p, n, work) {
+  const iso = toISO(n), w = p.weekdays, base = !!w[dow(n)];
+  p.holidays = (p.holidays || []).filter(x => x !== iso); p.workExtra = (p.workExtra || []).filter(x => x !== iso);
+  if (work && !base) p.workExtra.push(iso);
+  if (!work && base) p.holidays.push(iso);
+  p.holidays.sort(); p.workExtra.sort();
+}
+const CAL = { from: null, months: 6 };
+function openWorkCal() {
+  recompute();
+  const st = toDay(project.start) || today(), end = state.SC ? state.cal.dayEnd(state.SC.E) : st + 60;
+  CAL.from = firstOfMonth(st);
+  let m = 0; for (let n = CAL.from; n <= end && m < 24; n = nextMonth(n)) m++;
+  CAL.months = Math.max(3, Math.min(24, m + 1));
+  renderWorkCal(); openModal('calModal');
+}
+function renderWorkCal() {
+  const w = project.weekdays || [0, 1, 1, 1, 1, 1, 0], t = today();
+  let h = `<div class="calhead"><div><span class="cal-l">${tr('Arbeitstage pro Woche')}</span>${weekdayChips('cwd')}</div>
+    <div class="cal-legend"><span><i class="lg work"></i>${tr('Arbeitstag')}</span><span><i class="lg extra"></i>${tr('extra Arbeitstag')}</span><span><i class="lg off"></i>${tr('frei (markiert)')}</span><span><i class="lg free"></i>${tr('frei')}</span></div></div>
+    <p class="note">${tr('Klick auf einen Tag schaltet zwischen Arbeitstag und frei um. Mit gedrückter Maus über mehrere Tage ziehen markiert alle. Klick auf einen Wochentag im Kopf schaltet ihn für den Monat um.')}</p><div class="calgrid">`;
+  let n = CAL.from;
+  for (let k = 0; k < CAL.months; k++, n = nextMonth(n)) {
+    const [yy, mm] = ymd(n), last = nextMonth(n) - 1, lead = (dow(n) + 6) % 7;
+    h += `<div class="calm"><div class="calm-h"><b>${MON[mm]} ${yy}</b><span>${tr('{0} Arbeitstage', (() => { let c = 0; for (let d = n; d <= last; d++) if (state.cal.isWork(d)) c++; return c; })())}</span></div><div class="calw">${WD_ORDER.map(d => `<button class="calwd" data-mwd="${d}" data-m="${n}" title="${tr('Alle {0} in diesem Monat umschalten', WDL[d])}">${WD[d]}</button>`).join('')}`;
+    for (let i = 0; i < lead; i++) h += '<span></span>';
+    for (let d = n; d <= last; d++) { const s = dayState(d); h += `<button class="cald ${s}${d === t ? ' today' : ''}" data-day="${d}" title="${fmtDateWd(d)}">${ymd(d)[2]}</button>`; }
+    h += '</div></div>';
+  }
+  h += `</div><div class="calmore"><button class="btn" data-cal="prev">${tr('Früher')}</button><button class="btn" data-cal="next">${tr('Weitere Monate')}</button></div>`;
+  $('#calBody').innerHTML = h;
+  $('#calFoot').innerHTML = `<select class="sv-in" id="calState">${Object.entries(STATES).map(([k, nm]) => `<option value="${k}"${settings.holidayState === k ? ' selected' : ''}>${nm}</option>`).join('')}</select><button class="btn" id="calHol">${tr('Gesetzliche Feiertage frei')}</button><button class="btn" id="calReset">${tr('Markierungen löschen')}</button><span style="flex:1"></span><button class="btn primary" data-close>${tr('Fertig')}</button>`;
+  $('#calState').onchange = e => { settings.holidayState = e.target.value; saveSettings(); };
+  $('#calHol').onclick = () => {
+    const y0 = ymd(CAL.from)[0], list = []; for (let y = y0; y <= y0 + 2; y++) holidays(y, settings.holidayState).forEach(x => list.push(x.n));
+    commit(() => list.forEach(d => { if (dayState(d) !== 'free') setDayWork(project, d, false); }));
+    toast(tr('{0} Feiertage für {1} eingetragen.', list.length, STATES[settings.holidayState])); renderWorkCal();
+  };
+  $('#calReset').onclick = () => { commit(() => { project.holidays = []; project.workExtra = []; }); renderWorkCal(); };
+}
+function bindWorkCal() {
+  const body = $('#calBody'); let paint = null;
+  body.addEventListener('change', e => { const c = e.target.closest('[data-cwd]'); if (c) setWeekday(+c.dataset.cwd, c.checked); });
+  body.addEventListener('click', e => {
+    const b = e.target.closest('[data-cal]'); if (b) { if (b.dataset.cal === 'next') CAL.months = Math.min(36, CAL.months + 3); else { for (let i = 0; i < 3; i++) CAL.from = firstOfMonth(CAL.from - 1); CAL.months += 3; } renderWorkCal(); return; }
+    const m = e.target.closest('[data-mwd]'); if (m) { // Wochentag in diesem Monat umschalten
+      const d0 = +m.dataset.m, wd = +m.dataset.mwd, days = []; for (let d = d0; d < nextMonth(d0); d++) if (dow(d) === wd) days.push(d);
+      const on = !days.every(d => state.cal.isWork(d)); commit(() => days.forEach(d => setDayWork(project, d, on))); renderWorkCal();
+    }
+  });
+  // Klicken oder Ziehen über mehrere Tage
+  body.addEventListener('pointerdown', e => {
+    const c = e.target.closest('[data-day]'); if (!c || e.button) return; e.preventDefault();
+    const d = +c.dataset.day; paint = { on: !state.cal.isWork(d), days: new Set([d]) };
+    c.className = 'cald ' + (paint.on ? 'work' : 'off') + ' painting';
+  });
+  body.addEventListener('pointerover', e => { if (!paint) return; const c = e.target.closest('[data-day]'); if (!c) return; paint.days.add(+c.dataset.day); c.className = 'cald ' + (paint.on ? 'work' : 'off') + ' painting'; });
+  window.addEventListener('pointerup', () => {
+    if (!paint) return; const p = paint; paint = null;
+    commit(() => p.days.forEach(d => setDayWork(project, d, p.on)));
+    renderWorkCal();
+  });
 }
 
 /* js/40-export.js */
@@ -5864,16 +6164,21 @@ function pageBox(paper, land, header) {
   const top = MARGIN + (header ? HEAD_H : 0), bottom = MARGIN + (header ? FOOT_H : 0);
   return { pw: w, ph: h, ax: MARGIN, ay: top, aw: w - MARGIN * 2, ah: h - top - bottom };
 }
+// Größe eines Plans im Export: automatisch (Mindestschrift), auf eine Seite oder eigene Schriftgröße
+const planFit = (cfg, view) => { const z = (cfg.fit || {})[view] || {}; return { mode: ['one', 'pt'].includes(z.mode) ? z.mode : 'auto', pt: clamp(+z.pt || cfg.minPt, 2, 24) }; };
 function planPages(view, cfg, P) {
-  const f = settings.diaSize, sMin = cfg.minPt / f, sCap = Math.max(cfg.minPt, 12) / f;
+  const f = settings.diaSize, fit = planFit(cfg, view);
+  let sMin = cfg.minPt / f, sCap = Math.max(cfg.minPt, 12) / f;
+  if (fit.mode === 'pt') sMin = sCap = fit.pt / f;
   const orients = cfg.orient === 'auto' ? [true, false] : [cfg.orient === 'land'];
   const title = planName(view);
-  if (view === 'gantt') return ganttPages(cfg, P, orients, sMin, sCap, title);
+  if (view === 'gantt') return ganttPages(cfg, P, orients, sMin, sCap, title, fit);
   const Rr = renderView(view, P, false);
   let best = null;
   for (const land of orients) {
     const B = pageBox(cfg.paper, land, cfg.header);
     const sFit = Math.min(B.aw / Rr.w, B.ah / Rr.h);
+    if (fit.mode === 'one') { const s = Math.min(sFit, sCap); if (!best || s > best.s) best = { land, s, B, single: true, n: 1 }; continue; }
     if (sFit >= sMin) { const s = Math.min(sFit, sCap); const cand = { land, s, B, single: true, n: 1 }; if (!best || !best.single || s > best.s) best = cand; continue; }
     const xs = cutsFor(Rr.w, B.aw / sMin, Rr.boxes.map(b => [b.x, b.x + b.w]));
     const ys = cutsFor(Rr.h, B.ah / sMin, Rr.boxes.map(b => [b.y, b.y + b.h]));
@@ -5890,7 +6195,18 @@ function planPages(view, cfg, P) {
     best.ys.forEach(([y0, y1], r) => best.xs.forEach(([x0, x1], c) => tiles.push({ x0, y0, x1, y1, r, c })));
     if (cfg.overview) {
       const B = best.B, so = Math.min(B.aw / Rr.w, B.ah / Rr.h), iw = Rr.w * so, ih = Rr.h * so;
-      pages.push({ title: tr('{0} · Übersicht', title), svg: full, rw: Rr.w, rh: Rr.h, s: so, pw: B.pw, ph: B.ph, ix: B.ax + (B.aw - iw) / 2, iy: B.ay, iw, ih, overview: tiles, note: tr('Übersicht · Plan verteilt auf {0} Seiten', tiles.length) });
+      // Seitenaufteilung als Rahmen auf der Übersicht (einstellbar, standardmäßig aus)
+      let ovSvg = full;
+      if (cfg.ovFrames) {
+        const k = 1 / so, c = cfg.ovColor || P.accent, da = { dash: `${rd(5 * k)} ${rd(3.5 * k)}`, dot: `${rd(.1 * k)} ${rd(3 * k)}`, solid: '' }[cfg.ovStyle || 'dash'];
+        let fr = '';
+        tiles.forEach((t, n) => {
+          fr += `<rect x="${rd(t.x0)}" y="${rd(t.y0)}" width="${rd(t.x1 - t.x0)}" height="${rd(t.y1 - t.y0)}" fill="none" stroke="${c}" stroke-width="${rd(1.4 * k)}"${da ? ` stroke-dasharray="${da}"` : ''}${cfg.ovStyle === 'dot' ? ' stroke-linecap="round"' : ''}/>`;
+          if (cfg.ovNums !== false) { const lab = String(n + 1), bw = (tw(lab, 11, 700) + 10) * k; fr += `<rect x="${rd(t.x0 + 4 * k)}" y="${rd(t.y0 + 4 * k)}" width="${rd(bw)}" height="${rd(16 * k)}" rx="${rd(2 * k)}" fill="${c}"/><text x="${rd(t.x0 + 4 * k + bw / 2)}" y="${rd(t.y0 + 16 * k)}" font-size="${rd(11 * k)}" font-weight="700" fill="${onColor(c)}" text-anchor="middle" font-family="${DFONT}">${lab}</text>`; }
+        });
+        ovSvg = full.replace(/<\/svg>\s*$/, fr + '</svg>');
+      }
+      pages.push({ title: tr('{0} · Übersicht', title), svg: ovSvg, rw: Rr.w, rh: Rr.h, s: so, pw: B.pw, ph: B.ph, ix: B.ax + (B.aw - iw) / 2, iy: B.ay, iw, ih, overview: tiles, note: tr('Übersicht · Plan verteilt auf {0} Seiten', tiles.length) });
     }
     tiles.forEach((t, i) => {
       const rw = t.x1 - t.x0, rh = t.y1 - t.y0;
@@ -5900,19 +6216,29 @@ function planPages(view, cfg, P) {
   }
   return { view, title, pages, s: best.s, land: best.land, fontPt: f * best.s };
 }
-function ganttPages(cfg, P, orients, sMin, sCap, title) {
-  const f = settings.diaSize, o = diaOpts('gantt');
-  const L = ganttLayout(f, o.showResp);
+function ganttPages(cfg, P, orients, sMin, sCap, title, fit = { mode: 'auto' }) {
+  const f = settings.diaSize, o = { ...diaOpts('gantt'), compactFree: cfg.gFree !== false };
+  const gc = cfg.gcols || { code: true, dur: true };
+  const L = ganttLayout(f, false, false, false, gc);
   const [r0, r1] = ganttRange(L.rows, 'week');
-  const days = r1 - r0;
+  const days = r1 - r0, cal = state.cal;
+  // Breite der Zeitachse bei ppd Pixel pro Arbeitstag (freie Tage ggf. als schmaler Trenner)
+  const nWork = (() => { let c = 0; for (let d = r0; d < r1; d++) if (!o.compactFree || cal.isWork(d)) c++; return Math.max(1, c); })();
+  const nDiv = o.compactFree ? (() => { let c = 0; for (let d = r0; d < r1; d++) if (!cal.isWork(d) && (d === r0 || cal.isWork(d - 1))) c++; return c; })() : 0;
+  const DIV = ganttDiv('day');
   const totalRowsH = L.rows.reduce((a, r) => a + r.h, 0);
   const tryLayout = (land, s) => {
     const B = pageBox(cfg.paper, land, cfg.header);
     const awPx = B.aw / s, ahPx = B.ah / s, tl = awPx - L.TW;
     if (tl < 140) return null;
-    let ppd = Math.min(32, tl / days), segs = [[r0, r1]];
-    if (ppd < 2.4) { ppd = 2.4; const segDays = Math.floor(tl / ppd); segs = []; for (let d = r0; d < r1; d += segDays) segs.push([d, Math.min(r1, d + segDays)]); }
-    const mode = ppd >= 24 ? 'day' : (ppd * 7 >= 34 ? 'week' : 'month');
+    let ppd = Math.min(32, (tl - nDiv * DIV) / nWork), segs = [[r0, r1]];
+    if (ppd < 2.4) { // Zeitraum auf mehrere Seiten verteilen
+      ppd = 2.4; segs = []; let s0 = r0, acc = 0;
+      for (let d = r0; d < r1; d++) { const w = o.compactFree && !cal.isWork(d) ? (cal.isWork(d - 1) ? DIV : 0) : ppd; if (acc + w > tl && d > s0) { segs.push([s0, d]); s0 = d; acc = 0; } acc += w; }
+      segs.push([s0, r1]);
+    }
+    const weekW = ppd * 7 * nWork / Math.max(1, days) + (o.compactFree ? DIV : 0);
+    const mode = ppd >= 24 ? 'day' : (weekW >= 34 ? 'week' : 'month');
     const avail = ahPx - L.headerH; const rowPages = []; let start = 0, acc = 0;
     L.rows.forEach((r, i) => { if (acc + r.h > avail && i > start) { rowPages.push([start, i]); start = i; acc = 0; } acc += r.h; });
     rowPages.push([start, L.rows.length]);
@@ -5928,7 +6254,9 @@ function ganttPages(cfg, P, orients, sMin, sCap, title) {
   };
   let best = null;
   const steps = 6;
-  outer: for (let k = 0; k <= steps; k++) {
+  // Auf eine Seite: so lange verkleinern, bis alles auf eine Seite passt
+  if (fit.mode === 'one') for (let s = sCap, k = 0; k < 80 && !best; k++, s *= .92) for (const land of orients) { const t = tryLayout(land, s); if (t && t.n === 1 && (!best || t.s > best.s)) best = t; }
+  if (!best) outer: for (let k = 0; k <= steps; k++) {
     const s = sCap - (sCap - sMin) * k / steps;
     for (const land of orients) { const t = tryLayout(land, s); if (t && t.n === 1) { best = t; break outer; } }
   }
@@ -5969,6 +6297,31 @@ function needLib(name) {
 }
 function winAnsi(font, s) { let o = ''; for (const ch of String(s)) { try { font.encodeText(ch); o += ch; } catch (e) { o += ch === '→' ? '>' : ch === '–' || ch === '—' ? '-' : '?'; } } return o; }
 
+// Ganze Seite (Kopf-/Fußzeile und Plan) als ein SVG, z. B. für Word
+function pageSvg(pg, cfg, i, total) {
+  const stand = fmtDate(today()), F = `font-family="Helvetica, Arial, sans-serif"`;
+  const open = pg.svg.match(/^<svg[^>]*>/)[0], vb = (open.match(/viewBox="([^"]+)"/) || [])[1] || `0 0 ${pg.rw} ${pg.rh}`;
+  const inner = pg.svg.slice(open.length).replace(/<\/svg>\s*$/, '');
+  let h = `<svg xmlns="http://www.w3.org/2000/svg" width="${rd(pg.pw)}pt" height="${rd(pg.ph)}pt" viewBox="0 0 ${rd(pg.pw)} ${rd(pg.ph)}"><rect width="100%" height="100%" fill="#fff"/>`;
+  if (cfg.header) {
+    const ty = MARGIN + 12, fy = pg.ph - MARGIN + 2;
+    h += `<text x="${MARGIN}" y="${ty}" font-size="11" font-weight="700" fill="#14171c" ${F}>${esc(project.name || 'Projekt')}</text><text x="${rd(pg.pw - MARGIN)}" y="${ty}" font-size="9" fill="#5c636f" text-anchor="end" ${F}>${esc(tr('{0}  ·  Stand {1}', pg.title, stand))}</text>`;
+    h += `<line x1="${MARGIN}" y1="${ty + 8}" x2="${rd(pg.pw - MARGIN)}" y2="${ty + 8}" stroke="#ccd1db" stroke-width=".6"/><line x1="${MARGIN}" y1="${fy - 13}" x2="${rd(pg.pw - MARGIN)}" y2="${fy - 13}" stroke="#ccd1db" stroke-width=".6"/>`;
+    if (pg.note) h += `<text x="${MARGIN}" y="${fy}" font-size="8" fill="#5c636f" ${F}>${esc(pg.note)}</text>`;
+    h += `<text x="${rd(pg.pw - MARGIN)}" y="${fy}" font-size="8" fill="#5c636f" text-anchor="end" ${F}>${esc(tr('Seite {0} von {1}', i + 1, total))}</text>`;
+  }
+  return h + `<svg x="${rd(pg.ix)}" y="${rd(pg.iy)}" width="${rd(pg.iw)}" height="${rd(pg.ih)}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet">${inner}</svg></svg>`;
+}
+async function makeDocxFromPlans(build, cfg) {
+  const sections = [], total = build.pages.length, K = 2;
+  for (let i = 0; i < total; i++) {
+    const pg = build.pages[i]; busy(true, tr('Word: Seite {0} von {1} …', i + 1, total));
+    const svg = pageSvg(pg, cfg, i, total), cv = await svgToCanvas(svg, pg.pw * K, pg.ph * K);
+    const marg = 24, s = Math.min((pg.pw - marg * 2) / pg.pw, (pg.ph - marg * 2 - 2) / pg.ph);
+    sections.push({ wPt: pg.pw, hPt: pg.ph, blocks: [{ img: await canvasPng(cv), svg, wPt: pg.pw * s, hPt: pg.ph * s }] });
+  }
+  return buildDocx(sections);
+}
 async function makePdf(build, cfg) {
   const { PDFDocument, StandardFonts, rgb } = PDFLib;
   const doc = await PDFDocument.create();
@@ -5979,21 +6332,17 @@ async function makePdf(build, cfg) {
   for (let i = 0; i < total; i++) {
     const pg = build.pages[i];
     busy(true, tr('Seite {0} von {1} wird erstellt …', i + 1, total));
-    const page = doc.addPage([pg.pw, pg.ph]);
-    let pxW = pg.iw * K, pxH = pg.ih * K; const lim = Math.min(1, 9000 / pxW, 9000 / pxH, Math.sqrt(60e6 / (pxW * pxH)));
-    pxW *= lim; pxH *= lim;
-    const cv = await svgToCanvas(pg.svg, pxW, pxH);
-    const img = await doc.embedPng(await canvasPng(cv));
-    page.drawImage(img, { x: pg.ix, y: pg.ph - pg.iy - pg.ih, width: pg.iw, height: pg.ih });
-    if (pg.overview) {
-      const so = pg.iw / pg.rw;
-      pg.overview.forEach((t, k) => {
-        const x = pg.ix + t.x0 * so, y = pg.ph - pg.iy - t.y1 * so, w = (t.x1 - t.x0) * so, h = (t.y1 - t.y0) * so;
-        page.drawRectangle({ x, y, width: w, height: h, borderColor: rgb(...ac), borderWidth: 1.2, borderDashArray: [4, 3], opacity: 0, borderOpacity: .9 });
-        const lab = String(k + 1), bw = bold.widthOfTextAtSize(lab, 11) + 10;
-        page.drawRectangle({ x: x + 4, y: y + h - 20, width: bw, height: 16, color: rgb(...ac) });
-        page.drawText(lab, { x: x + 9, y: y + h - 16, size: 11, font: bold, color: rgb(1, 1, 1) });
-      });
+    let page = doc.addPage([pg.pw, pg.ph]);
+    // Als Vektoren (Text und Formen bleiben bearbeitbar), sonst als Bild
+    let vecOk = false;
+    if (cfg.vector !== false) { try { await drawSvgVector(doc, page, pg.svg, pg.ix, pg.iy, pg.iw, pg.ih); vecOk = true; } catch (er) { console.warn('Vektor-Export fehlgeschlagen, nutze Bild', er); } }
+    if (!vecOk) {
+      if (cfg.vector !== false) { doc.removePage(doc.getPageCount() - 1); page = doc.addPage([pg.pw, pg.ph]); }
+      let pxW = pg.iw * K, pxH = pg.ih * K; const lim = Math.min(1, 9000 / pxW, 9000 / pxH, Math.sqrt(60e6 / (pxW * pxH)));
+      pxW *= lim; pxH *= lim;
+      const cv = await svgToCanvas(pg.svg, pxW, pxH);
+      const img = await doc.embedPng(await canvasPng(cv));
+      page.drawImage(img, { x: pg.ix, y: pg.ph - pg.iy - pg.ih, width: pg.iw, height: pg.ih });
     }
     if (cfg.header) {
       const muted = rgb(.36, .39, .44), dark = rgb(.08, .09, .11), line = rgb(.8, .82, .86);
@@ -6028,7 +6377,12 @@ function renderExport() {
       <div class="field"><span>Ausrichtung</span><div class="seg" data-e="orient"><button data-v="auto">Automatisch</button><button data-v="land">Quer</button><button data-v="port">Hoch</button></div></div>
       <label class="field"><span>Mindestschriftgröße im Dokument: <b id="eMinV">${e.minPt} pt</b></span><input type="range" id="eMin" min="8" max="14" step="1" value="${e.minPt}"></label>
       <label class="chip" style="justify-self:start"><input type="checkbox" id="eHead"${e.header ? ' checked' : ''}>Kopf- und Fußzeile mit Seitenzahlen</label>
-      <label class="chip" style="justify-self:start"><input type="checkbox" id="eOv"${e.overview ? ' checked' : ''}>Übersichtsseite bei mehrseitigen Plänen</label></div>`;
+      <label class="chip" style="justify-self:start"><input type="checkbox" id="eOv"${e.overview ? ' checked' : ''}>Übersichtsseite bei mehrseitigen Plänen</label>
+      ${e.overview ? `<label class="chip" style="justify-self:start"><input type="checkbox" id="eOvF"${e.ovFrames ? ' checked' : ''}>Seitenaufteilung auf der Übersicht einzeichnen</label>` : ''}
+      ${e.overview && e.ovFrames ? `<div class="field"><span>Rahmen</span><div class="ovrow"><div class="swatches">${['', '#1f5fd1', '#c8352b', '#1b8657', '#6b7280', '#111111'].map(c => `<button class="sw${(e.ovColor || '') === c ? ' on' : ''}" data-ovc="${c}" style="background:${c || settings.accent}" title="${c ? c : tr('Akzentfarbe')}"></button>`).join('')}</div><div class="seg" data-e="ovStyle"><button data-v="dash">– – –</button><button data-v="dot">·····</button><button data-v="solid">———</button></div><label class="chip"><input type="checkbox" id="eOvN"${e.ovNums !== false ? ' checked' : ''}>Seitennummern</label></div></div>` : ''}
+      ${fmt === 'pdf' ? `<label class="chip" style="justify-self:start"><input type="checkbox" id="eVec"${e.vector !== false ? ' checked' : ''}>Text und Formen bearbeitbar lassen (Vektor)</label>` : ''}</div>`;
+  if (paged && e.inc.gantt) { const g = e.gcols || {}; h += `<div class="group"><h3>${tr('Gantt-Diagramm')}</h3><span class="pp-lbl">${tr('Spalten der Tabelle')}</span><div class="chips">${[['code', 'Nr.'], ['dur', 'Dauer'], ['start', 'Anfang'], ['end', 'Ende'], ['resp', 'Verantwortlich']].map(([k, l]) => `<label class="chip"><input type="checkbox" data-gcol="${k}"${g[k] ? ' checked' : ''}>${tr(l)}</label>`).join('')}<label class="chip"><input type="checkbox" checked disabled>${tr('Vorgang')}</label></div>
+      <label class="chip" style="justify-self:start"><input type="checkbox" id="eGFree"${e.gFree !== false ? ' checked' : ''}>${tr('Freie Tage schmal anzeigen')}</label><p class="note">${tr('Weniger Spalten und schmale freie Tage lassen mehr Platz für die Balken. Ganz auf eine Seite: rechts beim Plan „Auf eine Seite“ wählen.')}</p></div>`; }
   if (fmt !== 'json') h += `<div class="group"><h3>Farben</h3><div class="seg" data-e="colors"><button data-v="print">Druckfarben (hell)</button><button data-v="screen">Wie Oberfläche</button></div></div>`;
   if (fmt === 'json') h += `<div class="group"><h3>Projektdatei</h3><p class="note">Speichert alle Vorgänge, Abhängigkeiten und Kalenderdaten. Über „Projekt öffnen“ in der Seitenleiste lädst du die Datei wieder.</p></div>`;
   $('#expOpts').innerHTML = h;
@@ -6036,7 +6390,13 @@ function renderExport() {
   $$('#expOpts [data-e]').forEach(s => { const k = s.dataset.e; $$('button', s).forEach(b => { b.classList.toggle('on', e[k] === b.dataset.v); b.onclick = () => { e[k] = b.dataset.v; saveSettings(); $$('button', s).forEach(x => x.classList.toggle('on', x === b)); queuePreview(); }; }); });
   const mn = $('#eMin'); if (mn) mn.oninput = () => { e.minPt = +mn.value; $('#eMinV').textContent = e.minPt + ' pt'; saveSettings(); queuePreview(); };
   const hd = $('#eHead'); if (hd) hd.onchange = () => { e.header = hd.checked; saveSettings(); queuePreview(); };
-  const ov = $('#eOv'); if (ov) ov.onchange = () => { e.overview = ov.checked; saveSettings(); queuePreview(); };
+  const ov = $('#eOv'); if (ov) ov.onchange = () => { e.overview = ov.checked; saveSettings(); renderExport(); };
+  const ovf = $('#eOvF'); if (ovf) ovf.onchange = () => { e.ovFrames = ovf.checked; saveSettings(); renderExport(); };
+  const ovn = $('#eOvN'); if (ovn) ovn.onchange = () => { e.ovNums = ovn.checked; saveSettings(); queuePreview(); };
+  $$('#expOpts [data-ovc]').forEach(b => b.onclick = () => { e.ovColor = b.dataset.ovc; saveSettings(); $$('#expOpts [data-ovc]').forEach(x => x.classList.toggle('on', x === b)); queuePreview(); });
+  $$('#expOpts [data-gcol]').forEach(i => i.onchange = () => { e.gcols = { ...(e.gcols || {}), [i.dataset.gcol]: i.checked }; saveSettings(); queuePreview(); });
+  const gf = $('#eGFree'); if (gf) gf.onchange = () => { e.gFree = gf.checked; saveSettings(); queuePreview(); };
+  const vec = $('#eVec'); if (vec) vec.onchange = () => { e.vector = vec.checked; saveSettings(); };
   const ft = $('#expFoot');
   const labels = { pdf: 'PDF herunterladen', docx: 'Word-Datei herunterladen', svg: 'SVG herunterladen', png: 'PNG herunterladen', html: 'HTML-Bericht herunterladen', json: 'JSON herunterladen' };
   ft.innerHTML = `<button class="btn" data-close>Abbrechen</button>${fmt === 'pdf' ? '<button class="btn" id="expEdit">Im PDF-Editor öffnen</button>' : ''}<button class="btn primary" id="expGo">${labels[fmt]}</button>`;
@@ -6058,7 +6418,17 @@ async function renderPreview() {
   }
   const B = buildExport(e);
   const pgs = n => tr(n === 1 ? '{0} Seite' : '{0} Seiten', n);
-  sum.innerHTML = B.plans.map(p => { const n = p.pages.filter(x => !x.overview).length; return `<div><span>${p.title}</span><span><b>${pgs(n)}</b> · ${tr(p.land ? 'Querformat' : 'Hochformat')} · ${tr('Schrift')} <b class="ok">${LANG === 'en' ? p.fontPt.toFixed(1) : p.fontPt.toFixed(1).replace('.', ',')} pt</b></span></div>`; }).join('') + `<div><span>${tr('Gesamt')}</span><b>${pgs(B.pages.length)} ${e.paper.toUpperCase()}</b></div>`;
+  const num1 = v => LANG === 'en' ? v.toFixed(1) : v.toFixed(1).replace('.', ',');
+  sum.innerHTML = B.plans.map(p => {
+    const n = p.pages.filter(x => !x.overview).length, z = planFit(e, p.view), small = p.fontPt < e.minPt - .05;
+    return `<div class="fitrow"><span>${esc(p.title)}</span><span><b>${pgs(n)}</b> · ${tr(p.land ? 'Querformat' : 'Hochformat')} · ${tr('Schrift')} <b class="${small ? 'warnc' : 'ok'}">${num1(p.fontPt)} pt</b></span>
+      <div class="fitctl"><select data-fit="${p.view}" aria-label="${tr('Größe')}"><option value="auto"${z.mode === 'auto' ? ' selected' : ''}>${tr('Automatisch')}</option><option value="one"${z.mode === 'one' ? ' selected' : ''}>${tr('Auf eine Seite')}</option><option value="pt"${z.mode === 'pt' ? ' selected' : ''}>${tr('Eigene Größe')}</option></select>
+      ${z.mode === 'pt' ? `<input type="range" data-fitpt="${p.view}" min="2" max="24" step=".5" value="${z.pt}" aria-label="${tr('Schriftgröße')}"><output>${num1(z.pt)} pt</output>` : ''}</div></div>`;
+  }).join('') + `<div><span>${tr('Gesamt')}</span><b>${pgs(B.pages.length)} ${e.paper.toUpperCase()}</b></div>`;
+  if (B.plans.some(p => p.fontPt < e.minPt - .05)) sum.insertAdjacentHTML('beforeend', `<p class="note">${tr('Kleiner als die Mindestschrift: Im PDF bleibt alles gestochen scharf (Vektor), zum Lesen einfach hineinzoomen.')}</p>`);
+  e.fit = e.fit || {};
+  $$('[data-fit]', sum).forEach(sel => sel.onchange = () => { const v = sel.dataset.fit, cur = planFit(e, v); e.fit[v] = { mode: sel.value, pt: sel.value === 'pt' ? (B.plans.find(p => p.view === v)?.fontPt.toFixed(1) * 1 || cur.pt) : cur.pt }; saveSettings(); queuePreview(); });
+  $$('[data-fitpt]', sum).forEach(r => { r.oninput = () => { r.nextElementSibling.textContent = num1(+r.value) + ' pt'; }; r.onchange = () => { e.fit[r.dataset.fitpt] = { mode: 'pt', pt: +r.value }; saveSettings(); queuePreview(); }; });
   if (e.paper === 'a4' && B.pages.length > B.plans.length) { const B3 = buildExport({ ...e, paper: 'a3' }); if (B3.pages.length < B.pages.length) sum.insertAdjacentHTML('beforeend', `<p class="note">${tr('Tipp: Auf A3 wären es {0} Seiten bei gleicher Schriftgröße.', B3.pages.length)}</p>`); }
   const maxT = Math.min(B.pages.length, 24);
   for (let i = 0; i < maxT; i++) {
@@ -6067,14 +6437,14 @@ async function renderPreview() {
     const x = c.getContext('2d'); x.scale(sc * 2, sc * 2); x.fillStyle = '#fff'; x.fillRect(0, 0, pg.pw, pg.ph);
     if (e.header) { x.fillStyle = '#c9ced6'; x.fillRect(MARGIN, MARGIN + 4, 120, 6); x.fillRect(pg.pw - MARGIN - 90, MARGIN + 4, 90, 6); x.fillRect(MARGIN, pg.ph - MARGIN - 4, 60, 4); }
     const d = document.createElement('div'); d.className = 'thumb'; d.append(c, `${i + 1} · ${pg.overview ? tr('Übersicht') : pg.title}`); th.appendChild(d);
-    try { const cv = await svgToCanvas(pg.svg, pg.iw * sc * 2, pg.ih * sc * 2); x.drawImage(cv, pg.ix, pg.iy, pg.iw, pg.ih); if (pg.overview) { x.strokeStyle = settings.accent; x.setLineDash([3, 2]); x.lineWidth = 1.5; const so = pg.iw / pg.rw; pg.overview.forEach(t => x.strokeRect(pg.ix + t.x0 * so, pg.iy + t.y0 * so, (t.x1 - t.x0) * so, (t.y1 - t.y0) * so)); } } catch (er) { }
+    try { const cv = await svgToCanvas(pg.svg, pg.iw * sc * 2, pg.ih * sc * 2); x.drawImage(cv, pg.ix, pg.iy, pg.iw, pg.ih); } catch (er) { }
   }
   if (B.pages.length > maxT) th.insertAdjacentHTML('beforeend', `<p class="note">${tr('… und {0} weitere Seiten', B.pages.length - maxT)}</p>`);
 }
 async function doExport(fmt, toEditor) {
   const e = settings.exp;
   try {
-    if (fmt === 'json') { download(JSON.stringify({ app: APP_NAME, ...project }, null, 2), fileBase() + '.json', 'application/json'); closeModal('expModal'); toast('Projekt gespeichert.'); return; }
+    if (fmt === 'json') { exportProjectJson(); closeModal('expModal'); toast('Projekt gespeichert.'); return; }
     const inc = expPlans(e.inc); if (!inc.length) { toast('Bitte mindestens einen Plan auswählen.', true); return; }
     const P = palette(e.colors === 'screen' ? 'screen' : 'print');
     if (fmt === 'svg' || fmt === 'png') {
@@ -6087,17 +6457,17 @@ async function doExport(fmt, toEditor) {
       closeModal('expModal'); toast(inc.length > 1 ? tr('{0} Dateien gespeichert.', inc.length) : 'Datei gespeichert.'); return;
     }
     if (fmt === 'html') { download(buildHtmlReport(inc, P), fileBase() + '_Bericht.html', 'text/html'); closeModal('expModal'); toast('HTML-Bericht gespeichert.'); return; }
-    if (!needLib('pdf')) return;
+    if (fmt === 'pdf' && !needLib('pdf')) return;
     busy(true, 'Seiten werden berechnet …');
     const B = buildExport(e);
-    const bytes = await makePdf(B, e);
+    const bytes = fmt === 'pdf' ? await makePdf(B, e) : null;
     if (fmt === 'pdf') {
       closeModal('expModal');
       if (toEditor) { setView('pdf'); await PDFE.load(bytes, fileBase() + '.pdf'); toast('PDF im Editor geöffnet. Speichern über „Als PDF speichern“.'); }
       else { download(new Blob([bytes], { type: 'application/pdf' }), fileBase() + '.pdf'); toast(tr('PDF mit {0} gespeichert.', tr(B.pages.length === 1 ? '{0} Seite' : '{0} Seiten', B.pages.length))); }
     } else if (fmt === 'docx') {
-      if (!needLib('pdfjs') || !needLib('zip')) { busy(false); return; }
-      const blob = await pdfBytesToDocx(bytes, [], 'layout');
+      if (!needLib('zip')) { busy(false); return; }
+      const blob = await makeDocxFromPlans(B, e);
       download(blob, fileBase() + '.docx'); closeModal('expModal'); toast('Word-Datei gespeichert.');
     }
   } catch (err) { console.error(err); toast(tr('Export fehlgeschlagen: {0}', err.message), true); }
@@ -6122,6 +6492,151 @@ th{background:${P.header};font-size:11px;text-transform:uppercase;letter-spacing
 </body></html>`;
 }
 
+/* js/42-pdf-vector.js */
+/* =====================================================================
+   SVG eines Plans als echte Vektoren ins PDF zeichnen
+   (Text bleibt Text, Kästen und Linien bleiben Formen; im PDF-Editor bearbeitbar)
+   ===================================================================== */
+const PV_STYLE = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'fill-opacity', 'stroke-opacity', 'font-size', 'font-weight', 'font-family', 'font-style', 'text-anchor', 'text-decoration', 'display', 'visibility'];
+// Farbe -> [r,g,b,a] (0..1) über den Canvas, der alle CSS-Farben versteht
+const pvColorCache = new Map();
+function pvColor(c) {
+  if (c == null) return null; c = String(c).trim();
+  if (!c || c === 'none' || c === 'transparent' || c.startsWith('url(')) return null;
+  if (pvColorCache.has(c)) return pvColorCache.get(c);
+  MC.fillStyle = '#000'; MC.fillStyle = c; const v = MC.fillStyle; let out = null;
+  if (v.startsWith('#')) { const n = parseInt(v.slice(1), 16); out = [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255, 1]; }
+  else { const m = v.match(/rgba?\(([^)]+)\)/); if (m) { const p = m[1].split(',').map(s => parseFloat(s)); out = [p[0] / 255, p[1] / 255, p[2] / 255, p[3] ?? 1]; } }
+  if (out && out[3] <= 0) out = null;
+  pvColorCache.set(c, out); return out;
+}
+// transform="translate(..) rotate(..) scale(..) matrix(..)" -> [a,b,c,d,e,f]
+function pvMatrix(t) {
+  let M = [1, 0, 0, 1, 0, 0];
+  const mul = (A, B) => [A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1], A[0] * B[2] + A[2] * B[3], A[1] * B[2] + A[3] * B[3], A[0] * B[4] + A[2] * B[5] + A[4], A[1] * B[4] + A[3] * B[5] + A[5]];
+  String(t || '').replace(/(\w+)\s*\(([^)]*)\)/g, (_, fn, args) => {
+    const a = args.split(/[\s,]+/).filter(Boolean).map(Number);
+    if (fn === 'translate') M = mul(M, [1, 0, 0, 1, a[0] || 0, a[1] || 0]);
+    else if (fn === 'scale') M = mul(M, [a[0], 0, 0, a[1] ?? a[0], 0, 0]);
+    else if (fn === 'rotate') { const r = (a[0] || 0) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), cx = a[1] || 0, cy = a[2] || 0; M = mul(M, [1, 0, 0, 1, cx, cy]); M = mul(M, [c, s, -s, c, 0, 0]); M = mul(M, [1, 0, 0, 1, -cx, -cy]); }
+    else if (fn === 'matrix' && a.length === 6) M = mul(M, a);
+    else if (fn === 'skewX') M = mul(M, [1, 0, Math.tan((a[0] || 0) * Math.PI / 180), 1, 0, 0]);
+    else if (fn === 'skewY') M = mul(M, [1, Math.tan((a[0] || 0) * Math.PI / 180), 0, 1, 0, 0]);
+    return '';
+  });
+  return M;
+}
+const pvNum = (el, k, d = 0) => { const v = parseFloat(el.getAttribute(k)); return Number.isFinite(v) ? v : d; };
+function pvRectD(x, y, w, h, rx, ry) {
+  rx = Math.max(0, Math.min(rx, w / 2)); ry = Math.max(0, Math.min(ry, h / 2));
+  if (!rx || !ry) return `M${x},${y} L${x + w},${y} L${x + w},${y + h} L${x},${y + h} Z`;
+  const kx = rx * .4477, ky = ry * .4477;
+  return `M${x + rx},${y} L${x + w - rx},${y} C${x + w - kx},${y} ${x + w},${y + ky} ${x + w},${y + ry} L${x + w},${y + h - ry} C${x + w},${y + h - ky} ${x + w - kx},${y + h} ${x + w - rx},${y + h} L${x + rx},${y + h} C${x + kx},${y + h} ${x},${y + h - ky} ${x},${y + h - ry} L${x},${y + ry} C${x},${y + ky} ${x + kx},${y} ${x + rx},${y} Z`;
+}
+function pvEllD(cx, cy, rx, ry) {
+  const k = .5523, a = rx * k, b = ry * k;
+  return `M${cx + rx},${cy} C${cx + rx},${cy + b} ${cx + a},${cy + ry} ${cx},${cy + ry} C${cx - a},${cy + ry} ${cx - rx},${cy + b} ${cx - rx},${cy} C${cx - rx},${cy - b} ${cx - a},${cy - ry} ${cx},${cy - ry} C${cx + a},${cy - ry} ${cx + rx},${cy - b} ${cx + rx},${cy} Z`;
+}
+// Text in Abschnitte je Schrift teilen: was die Standardschrift nicht kennt (Σ, →, ✓ …) kommt aus Symbol bzw. ZapfDingbats
+function pdfTextSegs(str, font, fallbacks, size) {
+  const segs = [];
+  for (const ch of String(str)) {
+    let fo = font, c2 = ch;
+    for (const cand of [font, ...fallbacks, null]) { if (!cand) { fo = font; c2 = winAnsi(font, ch); break; } try { cand.encodeText(ch); fo = cand; break; } catch (e) { } }
+    const last = segs[segs.length - 1]; if (last && last.f === fo) last.t += c2; else segs.push({ f: fo, t: c2 });
+  }
+  segs.forEach(g => g.w = g.f.widthOfTextAtSize(g.t, size));
+  return segs;
+}
+async function pvFonts(doc) {
+  if (doc.__pvFonts) return doc.__pvFonts;
+  const S = PDFLib.StandardFonts, f = {};
+  for (const [k, n] of [['r', 'Helvetica'], ['b', 'HelveticaBold'], ['i', 'HelveticaOblique'], ['bi', 'HelveticaBoldOblique'], ['mr', 'Courier'], ['mb', 'CourierBold'], ['mi', 'CourierOblique'], ['mbi', 'CourierBoldOblique'], ['sym', 'Symbol'], ['zapf', 'ZapfDingbats']]) f[k] = await doc.embedFont(S[n]);
+  return (doc.__pvFonts = f);
+}
+// Zeichnet svgStr in den Bereich (ix, iy, iw, ih) der Seite (Ursprung oben links), beschnitten auf diesen Bereich
+async function drawSvgVector(doc, page, svgStr, ix, iy, iw, ih) {
+  const L = PDFLib, { rgb } = L, ph = page.getHeight(), fonts = await pvFonts(doc);
+  const root = new DOMParser().parseFromString(svgStr, 'image/svg+xml').documentElement;
+  if (!root || root.nodeName !== 'svg') throw new Error('kein SVG');
+  const vb = (root.getAttribute('viewBox') || `0 0 ${root.getAttribute('width')} ${root.getAttribute('height')}`).split(/[\s,]+/).map(Number);
+  const s = iw / vb[2], tx = ix - vb[0] * s, ty = ph - iy + vb[1] * s;
+  page.pushOperators(L.pushGraphicsState(), L.rectangle(ix, ph - iy - ih, iw, ih), L.clip(), L.endPath(), L.concatTransformationMatrix(s, 0, 0, s, tx, ty));
+  const col = c => rgb(c[0], c[1], c[2]);
+  const drawPath = (d, st) => {
+    const f = pvColor(st.fill), k = pvColor(st.stroke), sw = parseFloat(st['stroke-width'] ?? 1), op = st.opacity;
+    const o = { x: 0, y: 0 };
+    if (f) { o.color = col(f); o.opacity = clamp(f[3] * op * parseFloat(st['fill-opacity'] ?? 1), 0, 1); }
+    if (k && sw > 0) {
+      o.borderColor = col(k); o.borderWidth = sw; o.borderOpacity = clamp(k[3] * op * parseFloat(st['stroke-opacity'] ?? 1), 0, 1);
+      const da = String(st['stroke-dasharray'] || '').split(/[\s,]+/).map(Number).filter(n => Number.isFinite(n) && n >= 0);
+      if (da.length && da.some(n => n > 0)) o.borderDashArray = da.length % 2 ? da.concat(da) : da;
+      const cap = st['stroke-linecap']; if (cap === 'round') o.borderLineCap = L.LineCapStyle.Round; else if (cap === 'square') o.borderLineCap = L.LineCapStyle.Projecting;
+    }
+    if (!o.color && !o.borderColor) return;
+    page.drawSvgPath(d, o);
+  };
+  const drawText = (str, x, y, st) => {
+    const f = pvColor(st.fill || '#000'); if (!f || !str) return;
+    const fam = String(st['font-family'] || ''), mono = /consol|mono|courier|menlo/i.test(fam), w = st['font-weight'], b = w === 'bold' || parseInt(w) >= 600, it = st['font-style'] === 'italic';
+    const font = fonts[(mono ? 'm' : '') + (b && it ? 'bi' : b ? 'b' : it ? 'i' : (mono ? 'r' : 'r'))] || fonts.r;
+    const size = parseFloat(st['font-size'] || 13); if (!String(str).trim()) return;
+    const segs = pdfTextSegs(str, font, [fonts.sym, fonts.zapf], size);
+    const tw0 = segs.reduce((a, g) => a + g.w, 0), an = st['text-anchor'];
+    const x0 = an === 'middle' ? x - tw0 / 2 : an === 'end' ? x - tw0 : x;
+    const opacity = clamp(f[3] * st.opacity * parseFloat(st['fill-opacity'] ?? 1), 0, 1);
+    let cx = x0; segs.forEach(g => { page.drawText(g.t, { x: cx, y: -y, size, font: g.f, color: col(f), opacity }); cx += g.w; });
+    if (/underline/.test(st['text-decoration'] || '')) page.drawSvgPath(`M${x0},${y + size * .12} L${x0 + tw0},${y + size * .12}`, { x: 0, y: 0, borderColor: col(f), borderWidth: Math.max(.5, size / 14), borderOpacity: opacity });
+  };
+  // Was ganz außerhalb des sichtbaren Ausschnitts liegt, gar nicht erst ins PDF schreiben
+  // (sonst landet abgeschnittener Text unsichtbar in der Datei und taucht beim Bearbeiten auf)
+  const mul = (A, B) => [A[0] * B[0] + A[2] * B[1], A[1] * B[0] + A[3] * B[1], A[0] * B[2] + A[2] * B[3], A[1] * B[2] + A[3] * B[3], A[0] * B[4] + A[2] * B[5] + A[4], A[1] * B[4] + A[3] * B[5] + A[5]];
+  const vis = (CM, x0, y0, x1, y1) => {
+    const P = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => [CM[0] * x + CM[2] * y + CM[4], CM[1] * x + CM[3] * y + CM[5]]);
+    const xs = P.map(q => q[0]), ys = P.map(q => q[1]), m = 1;
+    return Math.max(...xs) >= vb[0] - m && Math.min(...xs) <= vb[0] + vb[2] + m && Math.max(...ys) >= vb[1] - m && Math.min(...ys) <= vb[1] + vb[3] + m;
+  };
+  const bboxOf = (el, tag, st) => {
+    const n = k => pvNum(el, k), sw = parseFloat(st['stroke-width'] || 0) / 2;
+    if (tag === 'rect') return [n('x') - sw, n('y') - sw, n('x') + n('width') + sw, n('y') + n('height') + sw];
+    if (tag === 'line') return [Math.min(n('x1'), n('x2')) - sw, Math.min(n('y1'), n('y2')) - sw, Math.max(n('x1'), n('x2')) + sw, Math.max(n('y1'), n('y2')) + sw];
+    if (tag === 'circle') return [n('cx') - n('r'), n('cy') - n('r'), n('cx') + n('r'), n('cy') + n('r')];
+    if (tag === 'ellipse') return [n('cx') - n('rx'), n('cy') - n('ry'), n('cx') + n('rx'), n('cy') + n('ry')];
+    let nums = null;
+    if (tag === 'path') { const d = el.getAttribute('d') || ''; if (/[a-df-z]/.test(d) || /A/.test(d)) return null; nums = (d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) || []).map(Number); }
+    if (tag === 'polygon' || tag === 'polyline') nums = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+    if (nums && nums.length >= 2) { const xs = nums.filter((_, k) => k % 2 === 0), ys = nums.filter((_, k) => k % 2 === 1); return [Math.min(...xs) - sw, Math.min(...ys) - sw, Math.max(...xs) + sw, Math.max(...ys) + sw]; }
+    if (tag === 'text') { const size = parseFloat(st['font-size'] || 13), w = tw(el.textContent, size, parseInt(st['font-weight']) || 400), x = n('x'), an = st['text-anchor'], x0 = an === 'middle' ? x - w / 2 : an === 'end' ? x - w : x; return [x0, n('y') - size, x0 + w, n('y') + size * .3]; }
+    return null;
+  };
+  const walk = (el, inh, CM = [1, 0, 0, 1, 0, 0]) => {
+    const tag = el.nodeName;
+    if (['defs', 'pattern', 'title', 'desc', 'clipPath', 'marker', 'mask', 'style', 'metadata', 'image', 'foreignObject'].includes(tag)) return;
+    const st = { ...inh }; PV_STYLE.forEach(k => { const v = el.getAttribute && el.getAttribute(k); if (v != null) st[k] = v; });
+    const css = el.getAttribute && el.getAttribute('style'); if (css) css.split(';').forEach(d => { const [k, v] = d.split(':').map(x => x && x.trim()); if (k && v && PV_STYLE.includes(k)) st[k] = v; });
+    if (el.getAttribute && el.getAttribute('opacity') != null) st.opacity = inh.opacity * parseFloat(el.getAttribute('opacity'));
+    if (st.display === 'none' || st.visibility === 'hidden') return;
+    const tf = el.getAttribute && el.getAttribute('transform'), CM2 = tf ? mul(CM, pvMatrix(tf)) : CM;
+    if (tag !== 'svg' && tag !== 'g' && tag !== 'a') { const bx = bboxOf(el, tag, st); if (bx && !vis(CM2, ...bx)) return; }
+    if (tf) { const M = pvMatrix(tf); page.pushOperators(L.pushGraphicsState(), L.concatTransformationMatrix(M[0], -M[1], -M[2], M[3], M[4], -M[5])); }
+    if (tag === 'svg' || tag === 'g' || tag === 'a') [...el.children].forEach(c => walk(c, st, CM2));
+    else if (tag === 'rect') { const w = pvNum(el, 'width'), h = pvNum(el, 'height'); if (w > 0 && h > 0) { const rx = el.hasAttribute('rx') ? pvNum(el, 'rx') : pvNum(el, 'ry'), ry = el.hasAttribute('ry') ? pvNum(el, 'ry') : rx; drawPath(pvRectD(pvNum(el, 'x'), pvNum(el, 'y'), w, h, rx, ry), st); } }
+    else if (tag === 'line') drawPath(`M${pvNum(el, 'x1')},${pvNum(el, 'y1')} L${pvNum(el, 'x2')},${pvNum(el, 'y2')}`, { ...st, fill: 'none' });
+    else if (tag === 'circle') { const r = pvNum(el, 'r'); if (r > 0) drawPath(pvEllD(pvNum(el, 'cx'), pvNum(el, 'cy'), r, r), st); }
+    else if (tag === 'ellipse') { const rx = pvNum(el, 'rx'), ry = pvNum(el, 'ry'); if (rx > 0 && ry > 0) drawPath(pvEllD(pvNum(el, 'cx'), pvNum(el, 'cy'), rx, ry), st); }
+    else if (tag === 'polygon' || tag === 'polyline') { const p = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number); if (p.length >= 4) { let d = `M${p[0]},${p[1]}`; for (let k = 2; k + 1 < p.length; k += 2) d += ` L${p[k]},${p[k + 1]}`; drawPath(d + (tag === 'polygon' ? ' Z' : ''), st); } }
+    else if (tag === 'path') { const d = el.getAttribute('d'); if (d && d.trim()) drawPath(d, st); }
+    else if (tag === 'text') {
+      const kids = [...el.childNodes];
+      if (kids.some(n => n.nodeName === 'tspan')) kids.forEach(n => { if (n.nodeName === 'tspan') { const s2 = { ...st }; PV_STYLE.forEach(k => { const v = n.getAttribute(k); if (v != null) s2[k] = v; }); drawText(n.textContent, n.hasAttribute('x') ? pvNum(n, 'x') : pvNum(el, 'x'), n.hasAttribute('y') ? pvNum(n, 'y') : pvNum(el, 'y'), s2); } });
+      else drawText(el.textContent, pvNum(el, 'x'), pvNum(el, 'y'), st);
+    }
+    if (tf) page.pushOperators(L.popGraphicsState());
+  };
+  try { walk(root, { opacity: 1, fill: '#000' }); }
+  finally { page.pushOperators(L.popGraphicsState()); }
+}
+
 /* js/41-docx.js */
 /* =====================================================================
    Word (.docx) ohne Zusatzbibliothek – nur JSZip
@@ -6137,8 +6652,11 @@ async function buildDocx(sections) {
       if (b.img) {
         imgN++; const rid = 'rIdImg' + imgN; zip.file(`word/media/img${imgN}.png`, b.img);
         rels.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${imgN}.png"/>`);
+        // Zusätzlich als SVG: Word zeigt dann die Vektorgrafik (scharf in jeder Größe), ältere Versionen das PNG
+        let svgExt = '';
+        if (b.svg) { const sid = 'rIdSvg' + imgN; zip.file(`word/media/img${imgN}.svg`, b.svg); rels.push(`<Relationship Id="${sid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${imgN}.svg"/>`); svgExt = `<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"><asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="${sid}"/></a:ext></a:extLst>`; }
         const cx = Math.round(b.wPt * 12700), cy = Math.round(b.hPt * 12700);
-        body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgN}" name="Seite ${imgN}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${imgN}" name="img${imgN}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+        body += `<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${imgN}" name="Seite ${imgN}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${imgN}" name="img${imgN}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}">${svgExt}</a:blip><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
       } else {
         const sz = Math.round((b.size || 11) * 2);
         body += `<w:p><w:pPr><w:spacing w:before="${b.before || 0}" w:after="${b.after ?? 80}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${b.bold ? '<w:b/>' : ''}${b.color ? `<w:color w:val="${b.color}"/>` : ''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(b.p)}</w:t></w:r></w:p>`;
@@ -6148,7 +6666,7 @@ async function buildDocx(sections) {
     const sp = `<w:sectPr><w:pgSz w:w="${w}" w:h="${h}"${orient}/><w:pgMar w:top="${marg}" w:right="${marg}" w:bottom="${marg}" w:left="${marg}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
     if (si < sections.length - 1) body += `<w:p><w:pPr>${sp}</w:pPr></w:p>`; else body += sp;
   });
-  zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
+  zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="svg" ContentType="image/svg+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`);
   zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
   zip.file('word/_rels/document.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join('')}</Relationships>`);
   zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body}</w:body></w:document>`);
@@ -6197,7 +6715,7 @@ async function pdfBytesToDocx(bytes, edPages, mode) {
    Koordinaten in PDF-Punkten, Ursprung oben links (wie in der Anzeige)
    ===================================================================== */
 const PFONT = { helv: 'Helvetica, Arial, sans-serif', times: "'Times New Roman', Times, serif", cour: "'Courier New', Courier, monospace" };
-const PE_BOX = new Set(['text', 'rect', 'ellipse', 'highlight', 'whiteout', 'image', 'sym']); // Rechteck mit Drehung
+const PE_BOX = new Set(['text', 'rect', 'ellipse', 'highlight', 'whiteout', 'image', 'sym', 'shape']); // Rechteck mit Drehung
 const PE_INK = new Set(['pen', 'marker']);
 const PE_COLORS = ['#111111', '#ffffff', '#6b7280', '#c8352b', '#e8590c', '#e3a400', '#ffd400', '#1b8657', '#0f7c7a', '#1f5fd1', '#6b4fcf', '#b8326a'];
 const PE_DEF = {
@@ -6288,6 +6806,11 @@ function lineParts(a) { // Linie (gekürzt an den Spitzen) und Spitzen als Dreie
   return { body: [['M', p1], ['L', p2]], heads: [...(a.h2 ? head(a.x2, a.y2, ang) : []), ...(a.h1 ? head(a.x1, a.y1, ang + Math.PI) : [])] };
 }
 const pathD = (cmds, f = p => p) => cmds.map(([k, ...ps]) => k + ps.map(p => { const q = f(p); return rd(q[0]) + ',' + rd(q[1]); }).join(' ')).join(' ');
+// Form aus dem PDF: Pfad in Originalkoordinaten (a.cmds, Box a.ob) auf die aktuelle Box abbilden
+function shapeCmds(a) {
+  const ob = a.ob, sx = ob.w > .01 ? a.w / ob.w : 1, sy = ob.h > .01 ? a.h / ob.h : 1;
+  return a.cmds.map(([k, ...ps]) => [k, ...ps.map(q => [a.x + (q[0] - ob.x) * sx, a.y + (q[1] - ob.y) * sy])]);
+}
 const dashArr = a => a.dash === 'dash' ? [a.sw * 3, a.sw * 2] : a.dash === 'dot' ? [Math.max(.1, a.sw * .1), a.sw * 2] : null;
 const fxFilter = a => { const f = a.fx || {}; const s = []; if (f.br != null && f.br !== 100) s.push(`brightness(${f.br}%)`); if (f.ct != null && f.ct !== 100) s.push(`contrast(${f.ct}%)`); if (f.sat != null && f.sat !== 100) s.push(`saturate(${f.sat}%)`); if (f.gray) s.push('grayscale(1)'); return s.join(' '); };
 
@@ -6313,6 +6836,9 @@ function annotSvg(a, imgs, noid) {
   else if (a.type === 'rect' || a.type === 'ellipse') {
     const cm = a.type === 'rect' ? rectCmds(a.x, a.y, a.w, a.h, a.r) : ellCmds(a.x, a.y, a.w, a.h);
     s += hit(cm, 0) + `<path d="${pathD(cm)}" fill="${a.fill || 'none'}"${a.sw ? ` stroke="${a.color}" stroke-width="${a.sw}"${dash}` : ''}/>`;
+  } else if (a.type === 'shape') {
+    const cm = shapeCmds(a);
+    s += hit(rectCmds(a.x, a.y, a.w, a.h), 0) + `<path d="${pathD(cm)}" fill="${a.fill || 'none'}"${a.sw && a.color ? ` stroke="${a.color}" stroke-width="${a.sw}" stroke-linejoin="round"${dash}` : ''}/>`;
   } else if (a.type === 'line') {
     const P = lineParts(a);
     s += hit([['M', [a.x1, a.y1]], ['L', [a.x2, a.y2]]], a.sw + 12) + `<path d="${pathD(P.body)}" stroke="${a.color}" stroke-width="${a.sw}" stroke-linecap="${da ? 'butt' : 'round'}" fill="none"${dash}/>` + (P.heads.length ? `<path d="${pathD(P.heads)}" fill="${a.color}" stroke="${a.color}" stroke-width="${Math.max(.5, a.sw * .5)}" stroke-linejoin="round"/>` : '');
@@ -6337,11 +6863,11 @@ async function drawAnnotsCanvas(x, annots, K, pg) {
 }
 
 const PDFE = (() => {
-  const E = { runs: new Map(), restored: false, bytes: null, doc: null, name: '', pages: [], imgs: {}, zoom: 1.2, tool: 'select', sel: null, undo: [], redo: [], drag: null, editing: null, rendered: new Map(), io: null, cur: 0, stamp: PE_STAMPS[0], signature: null, clip: null, guides: [] };
+  const E = { runs: new Map(), shapes: new Map(), restored: false, bytes: null, doc: null, name: '', pages: [], imgs: {}, zoom: 1.2, tool: 'select', sel: null, undo: [], redo: [], drag: null, editing: null, rendered: new Map(), io: null, cur: 0, stamp: PE_STAMPS[0], signature: null, clip: null, guides: [] };
   const I = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
   const TOOLS = [
     ['select', 'Auswählen', 'V', '<path d="M5 3l13 8-6 1.5L9 19z"/>'],
-    ['edittext', 'PDF-Text bearbeiten', '', '<path d="M4 6V4h10v2M9 4v14M7 18h4"/><path d="M14 20l1-3.5 4.6-4.6 2.4 2.4-4.6 4.6z"/>'],
+    ['edittext', 'PDF-Inhalt bearbeiten', '', '<path d="M4 6V4h10v2M9 4v14M7 18h4"/><path d="M14 20l1-3.5 4.6-4.6 2.4 2.4-4.6 4.6z"/>'],
     ['text', 'Text', 'T', '<path d="M5 5h14M12 5v14M9 19h6"/>'],
     ['note', 'Notiz', 'N', '<path d="M4 4h16v11l-5 5H4z"/><path d="M15 20v-5h5"/>'],
     '|',
@@ -6395,6 +6921,7 @@ const PDFE = (() => {
       const d = await idbGet('kv', 'pdf');
       if (d && d.pages && d.pages.length && !E.pages.length) {
         E.bytes = d.bytes || null; E.name = d.name || 'Dokument.pdf'; E.zoom = d.zoom || 1.2; E.imgs = d.imgs || {};
+        E.runs = new Map(); E.shapes = new Map();
         E.doc = E.bytes && window.pdfjsLib ? await pdfjsLib.getDocument({ data: E.bytes.slice(0) }).promise : null;
         E.pages = d.pages; E.pages.forEach(p => p.annots.forEach(migrate)); E.undo = []; E.redo = []; E.sel = null;
       }
@@ -6410,6 +6937,7 @@ const PDFE = (() => {
       busy(true, 'PDF wird geöffnet …');
       const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
       E.bytes = u8.slice(0); E.name = name || 'Dokument.pdf';
+      E.runs = new Map(); E.shapes = new Map();
       E.doc = await pdfjsLib.getDocument({ data: u8.slice(0) }).promise;
       E.pages = []; E.imgs = {};
       for (let i = 0; i < E.doc.numPages; i++) { const p = await E.doc.getPage(i + 1); const vp = p.getViewport({ scale: 1 }); E.pages.push({ src: i, w: vp.width, h: vp.height, tf: vp.transform.slice(), rot: p.rotate || 0, vrot: 0, annots: [] }); }
@@ -6567,6 +7095,93 @@ const PDFE = (() => {
     editText(i, t, false, { pdf: { cover, orig: r.s } });
   }
 
+  /* ---------- Vorhandene Formen im PDF bearbeiten ---------- */
+  // Gefüllte und umrandete Pfade einer Originalseite (Kästen, Linien, Pfeile …) aus der Operatorliste von pdf.js
+  function loadShapes(src) {
+    if (E.shapes.has(src)) return E.shapes.get(src);
+    const pr = (async () => {
+      const page = await E.doc.getPage(src + 1), vp = page.getViewport({ scale: 1 }), ol = await page.getOperatorList(), O = pdfjsLib.OPS, U = pdfjsLib.Util;
+      const hex = a => { if (typeof a === 'string') return a.length === 7 ? a : null; const v = Array.from(a || []); return v.length >= 3 ? rgbToHex(v.slice(0, 3).map(x => Math.round(x))) : null; };
+      let g = { ctm: [1, 0, 0, 1, 0, 0], fill: '#000000', stroke: '#000000', lw: 1, dash: [], fa: 1, sa: 1 }; const stack = [], out = []; let path = null;
+      const tp = (x, y) => { const q = U.applyTransform(U.applyTransform([x, y], g.ctm), vp.transform); return q; };
+      const scaleOf = () => { const m = U.transform(vp.transform, g.ctm); return Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) || 1; };
+      for (let k = 0; k < ol.fnArray.length; k++) {
+        const fn = ol.fnArray[k], a = ol.argsArray[k];
+        if (fn === O.save) stack.push({ ...g, dash: g.dash.slice() });
+        else if (fn === O.restore) { if (stack.length) g = stack.pop(); }
+        else if (fn === O.transform) g.ctm = U.transform(g.ctm, a);
+        else if (fn === O.setFillRGBColor) g.fill = hex(a.length === 1 ? a[0] : a) || g.fill;
+        else if (fn === O.setStrokeRGBColor) g.stroke = hex(a.length === 1 ? a[0] : a) || g.stroke;
+        else if (fn === O.setLineWidth) g.lw = a[0];
+        else if (fn === O.setDash) g.dash = (a[0] || []).slice();
+        else if (fn === O.setGState) (a[0] || []).forEach(([key, v]) => { if (key === 'ca') g.fa = v; if (key === 'CA') g.sa = v; if (key === 'LW') g.lw = v; });
+        else if (fn === O.constructPath) {
+          const ops = a[0], co = a[1]; let j = 0; path = path || { cmds: [], n: 0, rect: 0 };
+          for (const op of ops) {
+            if (op === O.moveTo) { path.cmds.push(['M', tp(co[j], co[j + 1])]); j += 2; path.n++; }
+            else if (op === O.lineTo) { path.cmds.push(['L', tp(co[j], co[j + 1])]); j += 2; }
+            else if (op === O.curveTo) { path.cmds.push(['C', tp(co[j], co[j + 1]), tp(co[j + 2], co[j + 3]), tp(co[j + 4], co[j + 5])]); j += 6; }
+            else if (op === O.curveTo2) { const last = path.cmds.length ? path.cmds[path.cmds.length - 1].slice(-1)[0] : tp(co[j], co[j + 1]); path.cmds.push(['C', last, tp(co[j], co[j + 1]), tp(co[j + 2], co[j + 3])]); j += 4; }
+            else if (op === O.curveTo3) { path.cmds.push(['C', tp(co[j], co[j + 1]), tp(co[j + 2], co[j + 3]), tp(co[j + 2], co[j + 3])]); j += 4; }
+            else if (op === O.closePath) path.cmds.push(['Z']);
+            else if (op === O.rectangle) { const x = co[j], y = co[j + 1], w = co[j + 2], h = co[j + 3]; j += 4; path.cmds.push(['M', tp(x, y)], ['L', tp(x + w, y)], ['L', tp(x + w, y + h)], ['L', tp(x, y + h)], ['Z']); path.n++; path.rect++; }
+          }
+        }
+        else if (path && [O.fill, O.eoFill, O.stroke, O.fillStroke, O.eoFillStroke, O.closeStroke, O.closeFillStroke, O.closeEOFillStroke].includes(fn)) {
+          const doFill = [O.fill, O.eoFill, O.fillStroke, O.eoFillStroke, O.closeFillStroke, O.closeEOFillStroke].includes(fn), doStroke = ![O.fill, O.eoFill].includes(fn);
+          if ([O.closeStroke, O.closeFillStroke, O.closeEOFillStroke].includes(fn)) path.cmds.push(['Z']);
+          const pts = path.cmds.flatMap(c => c.slice(1)); if (pts.length) {
+            const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), bb = { x: Math.min(...xs), y: Math.min(...ys) }; bb.w = Math.max(...xs) - bb.x; bb.h = Math.max(...ys) - bb.y;
+            const sh = { cmds: path.cmds, bb, fill: doFill ? g.fill : '', fop: g.fa, stroke: doStroke ? g.stroke : '', sop: g.sa, sw: doStroke ? Math.max(.1, g.lw * scaleOf()) : 0, dash: g.dash.length ? 'dash' : '', n: path.n, order: out.length };
+            // Rechteck (auch mit runden Ecken) oder einfache Linie erkennen
+            const segs = path.cmds.filter(c => c[0] === 'L'), axis = segs.every(c => true) && path.n === 1;
+            const L2 = path.cmds.length === 2 && path.cmds[0][0] === 'M' && path.cmds[1][0] === 'L';
+            if (L2 && !doFill) sh.kind = 'line';
+            else if (axis && path.cmds.every(c => c[0] !== 'L' || pts.length < 2 || true)) {
+              const edgeOK = c => { const p = c[c.length - 1]; return Math.abs(p[0] - bb.x) < .6 || Math.abs(p[0] - bb.x - bb.w) < .6 || Math.abs(p[1] - bb.y) < .6 || Math.abs(p[1] - bb.y - bb.h) < .6; };
+              const curves = path.cmds.filter(c => c[0] === 'C').length, lines = segs.length;
+              if (path.cmds.every(c => c[0] === 'Z' || edgeOK(c)) && ((curves === 0 && lines >= 3 && lines <= 4) || (curves === 4 && lines >= 3))) {
+                sh.kind = 'rect'; const m0 = path.cmds[0][1]; sh.r = curves ? Math.min(Math.abs(m0[0] - bb.x), Math.abs(m0[0] - bb.x - bb.w), bb.w / 2) : 0;
+              }
+            }
+            sh.kind = sh.kind || 'shape';
+            const P = E.pages.find(q => q.src === src), pw = P ? P.w : vp.width, phh = P ? P.h : vp.height;
+            const big = bb.w * bb.h > pw * phh * .8, tiny = bb.w < 1.2 && bb.h < 1.2, white = doFill && !doStroke && /^#f[a-f0-9]f[a-f0-9]f[a-f0-9]$/i.test(sh.fill);
+            if (!big && !tiny && !white) out.push(sh);
+          }
+          path = null;
+        }
+        else if (fn === O.endPath) path = null;
+      }
+      out.forEach((sh, k) => { sh.key = `s${src}:${k}:${Math.round(sh.bb.x)}:${Math.round(sh.bb.y)}`; sh.area = Math.max(1, sh.bb.w) * Math.max(1, sh.bb.h); });
+      return out;
+    })();
+    E.shapes.set(src, pr); return pr;
+  }
+  const shapesNow = i => { const p = E.pages[i]; if (p.src == null || !E.doc) return null; const pr = loadShapes(p.src); if (!pr.done && !pr.wait) { pr.wait = true; pr.then(v => { pr.done = v; E.pages.forEach((q, k) => { if (q.src === p.src) refresh(k); }); }).catch(e => { console.warn(e); pr.done = []; }); } return pr.done || null; };
+  const usedKeys = p => new Set(p.annots.map(a => a.tkey).filter(Boolean));
+  // Form in ein bearbeitbares Objekt umwandeln. Text und kleinere Formen darin kommen mit, damit sie sichtbar bleiben.
+  async function editPdfShape(i, sh) {
+    const p = E.pages[i], R = await loadRuns(p.src), S = await loadShapes(p.src), used = usedKeys(p), m = (sh.sw || 0) / 2 + .8, b = sh.bb;
+    const inside = q => q.x >= b.x - 1 && q.y >= b.y - 1 && q.x + q.w <= b.x + b.w + 1 && q.y + q.h <= b.y + b.h + 1;
+    const toAnnot = q => {
+      const op = q.fill ? q.fop ?? 1 : q.sop ?? 1;
+      if (q.kind === 'line') { const a = q.cmds[0][1], c = q.cmds[1][1]; return { id: uid(), type: 'line', x1: a[0], y1: a[1], x2: c[0], y2: c[1], color: q.stroke, sw: q.sw, dash: q.dash, h1: false, h2: false, op, tkey: q.key }; }
+      if (q.kind === 'rect') return { id: uid(), type: 'rect', x: q.bb.x, y: q.bb.y, w: q.bb.w, h: q.bb.h, r: q.r || 0, color: q.stroke || q.fill, fill: q.fill || '', sw: q.stroke ? q.sw : 0, dash: q.dash, op, rot: 0, tkey: q.key };
+      return { id: uid(), type: 'shape', x: q.bb.x, y: q.bb.y, w: Math.max(q.bb.w, .01), h: Math.max(q.bb.h, .01), ob: { ...q.bb }, cmds: q.cmds, color: q.stroke || '', fill: q.fill || '', sw: q.stroke ? q.sw : 0, dash: q.dash, op, rot: 0, tkey: q.key };
+    };
+    const col = sampleColors(i, { x: b.x - m - 2, y: b.y - m - 2, w: b.w + 2 * m + 4, h: b.h + 2 * m + 4 });
+    const cover = { id: uid(), type: 'whiteout', x: b.x - m, y: b.y - m, w: b.w + 2 * m, h: b.h + 2 * m, fill: col.bg, op: 1, rot: 0, tkey: sh.key + ':c', cover: true };
+    const add = [cover, toAnnot(sh)];
+    if (sh.fill) { // Inhalt eines gefüllten Kastens mitnehmen
+      S.filter(q => q !== sh && !used.has(q.key) && q.order > sh.order && q.area < sh.area * .7 && inside(q.bb)).forEach(q => add.push(toAnnot(q)));
+      for (const r of R.runs) if (!used.has(r.key) && inside(r)) { const fi = fontInfo(R, r.font), c2 = sampleColors(i, r), size = Math.round(r.size * 10) / 10; add.push({ id: uid(), type: 'text', text: r.s, x: r.x, y: r.base - size * .9, size, ...fi, u: false, align: 'left', lh: 1.2, color: c2.fg, fill: '', stroke: '', sw: 1, pad: 0, op: 1, rot: 0, fixed: false, w: 0, tkey: r.key }); }
+    }
+    push(); p.annots.push(...add);
+    setTool('select'); select(i, add.filter(a => a !== cover).map(a => a.id));
+    toast(tr(add.length > 2 ? 'Form mit Inhalt kann jetzt verschoben, skaliert und umgefärbt werden.' : 'Form kann jetzt verschoben, skaliert und umgefärbt werden.'));
+  }
+
   /* ---------- Overlay zeichnen ---------- */
   function refresh(i) {
     persist(); const ov = $(`.pg[data-i="${i}"] svg.ov`); if (!ov) return; const p = E.pages[i], z = E.zoom;
@@ -6602,6 +7217,10 @@ const PDFE = (() => {
     }
     if (E.tool === 'edittext' && !E.editing) {
       const R = runsNow(i);
+      const SH = shapesNow(i);
+      if (SH) { const used = usedKeys(p); SH.map((sh, k) => [sh, k]).filter(([sh]) => !used.has(sh.key)).sort((x, y) => y[0].area - x[0].area).forEach(([sh, k]) => { const b = sh.bb, pad = 2 / z;
+        ui += sh.kind === 'line' || (!sh.fill && (b.w < 4 || b.h < 4)) ? `<path class="pe-shp line" data-sid="${k}" d="${pathD(sh.cmds)}" stroke-width="${rd(Math.max(8 / z, sh.sw + 6 / z))}"><title>${esc(tr('Klicken zum Bearbeiten'))}</title></path>`
+          : `<rect class="pe-shp" data-sid="${k}" x="${rd(b.x - pad)}" y="${rd(b.y - pad)}" width="${rd(b.w + 2 * pad)}" height="${rd(b.h + 2 * pad)}" stroke-width="${rd(1 / z)}"><title>${esc(tr('Klicken zum Bearbeiten'))}</title></rect>`; }); }
       if (R) { const used = new Set(p.annots.map(a => a.tkey).filter(Boolean)); R.runs.forEach((r, k) => { if (!used.has(r.key)) ui += `<rect class="pe-run" data-tid="${k}" x="${rd(r.x - 1)}" y="${rd(r.y - 1)}" width="${rd(r.w + 2)}" height="${rd(r.h + 2)}" rx="${rd(1.5)}" stroke-width="${rd(1 / z)}"><title>${esc(tr('Klicken zum Bearbeiten'))}</title></rect>`; }); }
     }
     if (E.drag && E.drag.kind === 'marq' && E.drag.page === i) { const r = E.drag.r; if (r) ui += `<rect x="${rd(r.x)}" y="${rd(r.y)}" width="${rd(r.w)}" height="${rd(r.h)}" fill="#2f5bd3" fill-opacity=".08" stroke="#2f5bd3" stroke-width="${1 / z}" stroke-dasharray="${rd(4 / z)} ${rd(3 / z)}" pointer-events="none"/>`; }
@@ -6749,8 +7368,9 @@ const PDFE = (() => {
       }
       const T = E.tool;
       if (T === 'edittext') {
-        const tid = e.target.closest('[data-tid]'), R = runsNow(i);
+        const tid = e.target.closest('[data-tid]'), R = runsNow(i), sid = e.target.closest('[data-sid]'), SH = shapesNow(i);
         if (tid && R) { e.preventDefault(); editPdfText(i, R.runs[+tid.dataset.tid]); }
+        else if (sid && SH) { e.preventDefault(); editPdfShape(i, SH[+sid.dataset.sid]); }
         else if (a) { select(i, [a.id]); if (a.type === 'text' && !a.lock) editText(i, a); }
         return;
       }
@@ -6968,7 +7588,7 @@ const PDFE = (() => {
       el.innerHTML = h; return;
     }
     const o = K.obj, T = K.type, sel = K.sel, one = sel && sel.length === 1 ? sel[0] : null, locked = sel && sel.every(a => a.lock);
-    const title = sel ? (sel.length > 1 ? tr('{0} Objekte', sel.length) : tr({ text: o.fill && o.pad >= 6 && !o.stroke ? 'Notiz' : 'Text', pen: 'Stift', marker: 'Textmarker', highlight: 'Markierung', whiteout: 'Abdeckung', rect: 'Rechteck', ellipse: 'Ellipse', line: o.h1 || o.h2 ? 'Pfeil' : 'Linie', image: o.sig ? 'Unterschrift' : 'Bild', sym: SYMNAME[o.kind] || 'Symbol' }[T] || 'Objekt')) : tr(TOOLNAME[K.tool] || '');
+    const title = sel ? (sel.length > 1 ? tr('{0} Objekte', sel.length) : tr({ text: o.fill && o.pad >= 6 && !o.stroke ? 'Notiz' : 'Text', pen: 'Stift', marker: 'Textmarker', highlight: 'Markierung', whiteout: 'Abdeckung', rect: 'Rechteck', shape: 'Form', ellipse: 'Ellipse', line: o.h1 || o.h2 ? 'Pfeil' : 'Linie', image: o.sig ? 'Unterschrift' : 'Bild', sym: SYMNAME[o.kind] || 'Symbol' }[T] || 'Objekt')) : tr(TOOLNAME[K.tool] || '');
     h += `<header class="pp-h"><b>${title}</b><small>${sel ? (locked ? '🔒 ' + tr('Gesperrt') : tr('Ausgewählt')) : tr('Standard für neue Objekte')}</small></header>`;
     if (locked) { h += `<p class="note">${tr('Gesperrte Objekte lassen sich nicht verschieben oder ändern.')}</p><div class="pp-acts"><button class="btn" data-pp="lock">🔓 ${tr('Entsperren')}</button></div>`; el.innerHTML = h; return; }
     if (T === 'eraser') {
@@ -6977,7 +7597,7 @@ const PDFE = (() => {
       el.innerHTML = h; return;
     }
     if (T === 'edittext' && !sel) {
-      h += SEC('So geht’s', `<ul class="pp-tips"><li>${tr('Bearbeitbare Textzeilen sind blau umrandet. Klicke eine an und tippe los.')}</li><li>${tr('Der Originaltext wird mit der Hintergrundfarbe abgedeckt, darüber kommt dein neuer Text. Schrift, Größe und Farbe werden möglichst passend übernommen.')}</li><li>${tr('Danach kannst du Schrift, Größe, Farbe und Position wie bei jedem Text anpassen. Leerer Text löscht die Zeile.')}</li><li>${tr('Mit „Auswählen“ geht es auch per Doppelklick auf einen Text im PDF.')}</li></ul><p class="note">${tr('Hinweis: Der Originaltext bleibt unsichtbar in der Datei, beim Kopieren oder Durchsuchen des PDFs kann er noch auftauchen.')}</p>`);
+      h += SEC('So geht’s', `<ul class="pp-tips"><li>${tr('Bearbeitbare Textzeilen sind blau umrandet, Formen orange. Klicke eine an, um sie zu ändern.')}</li><li>${tr('Der Originaltext wird mit der Hintergrundfarbe abgedeckt, darüber kommt dein neuer Text. Schrift, Größe und Farbe werden möglichst passend übernommen.')}</li><li>${tr('Danach kannst du Schrift, Größe, Farbe und Position wie bei jedem Text anpassen. Leerer Text löscht die Zeile.')}</li><li>${tr('Mit „Auswählen“ geht es auch per Doppelklick auf einen Text im PDF.')}</li></ul><p class="note">${tr('Hinweis: Der Originaltext bleibt unsichtbar in der Datei, beim Kopieren oder Durchsuchen des PDFs kann er noch auftauchen.')}</p>`);
       el.innerHTML = h; return;
     }
     if (T === 'stamp' && !sel) {
@@ -7001,6 +7621,7 @@ const PDFE = (() => {
     if (T === 'highlight') h += SEC('Farbe', COLS('color', o.color));
     if (T === 'whiteout') h += SEC('Füllung', COLS('fill', o.fill || '#ffffff') + `<p class="note">${tr('Deckt den Inhalt darunter ab. Weiß für Papier, eine andere Farbe für farbige Hintergründe.')}</p>`);
     if (T === 'rect' || T === 'ellipse') h += SEC('Rahmen', COLS('color', o.color) + RNG('sw', 'Stärke', o.sw, 0, 20, .5, ' pt') + SEG('dash', [['', '———', 'Durchgezogen'], ['dash', '– – –', 'Gestrichelt'], ['dot', '·····', 'Gepunktet']], o.dash || '') + (T === 'rect' ? RNG('r', 'Eckenradius', o.r || 0, 0, 60, 1, ' pt') : '')) + SEC('Füllung', COLS('fill', o.fill, true));
+    if (T === 'shape') h += SEC('Füllung', COLS('fill', o.fill, true)) + SEC('Rahmen', COLS('color', o.color, true) + RNG('sw', 'Stärke', o.sw || 0, 0, 20, .5, ' pt') + SEG('dash', [['', '———', 'Durchgezogen'], ['dash', '– – –', 'Gestrichelt'], ['dot', '·····', 'Gepunktet']], o.dash || ''));
     if (T === 'line') h += SEC('Linie', COLS('color', o.color) + RNG('sw', 'Stärke', o.sw, .5, 20, .5, ' pt') + SEG('dash', [['', '———', 'Durchgezogen'], ['dash', '– – –', 'Gestrichelt'], ['dot', '·····', 'Gepunktet']], o.dash || '') +
       `<div class="pp-row">${SEG('h1', [[!o.h1, '◀', 'Spitze am Anfang']], false, o.h1 ? 'is-on' : '')}<span class="pp-mid">${tr('Pfeilspitzen')}</span>${SEG('h2', [[!o.h2, '▶', 'Spitze am Ende']], false, o.h2 ? 'is-on' : '')}</div>`);
     if (T === 'sym') h += SEC('Symbol', SEG('kind', [['check', '✓', 'Haken'], ['cross', '✗', 'Kreuz'], ['dot', '●', 'Punkt'], ['star', '★', 'Stern']], o.kind) + COLS('color', o.color) + (symFilled(o.kind) ? '' : RNG('sw', 'Stärke', o.sw, 1, 10, .5)));
@@ -7189,16 +7810,19 @@ const PDFE = (() => {
             const L = tLayout(a), pad = a.pad || 0, f = await font(a);
             if (a.fill || (a.stroke && a.sw)) draw(rectCmds(a.x, a.y, L.w, L.h), { ...(a.fill ? { color: col(a.fill), opacity: op } : {}), ...(a.stroke && a.sw ? stroke(a.stroke, a.sw) : {}) });
             for (let k = 0; k < L.lines.length; k++) {
-              const t = winAnsi(f, L.lines[k]); if (!t) continue; const pw = f.widthOfTextAtSize(t, a.size);
+              if (!L.lines[k]) continue;
+              const fb = fonts.__fb || (fonts.__fb = [await out.embedFont(StandardFonts.Symbol), await out.embedFont(StandardFonts.ZapfDingbats)]);
+              const segs = pdfTextSegs(L.lines[k], f, fb, a.size), pw = segs.reduce((x, g) => x + g.w, 0);
               const lx = a.align === 'center' ? a.x + L.w / 2 - pw / 2 : a.align === 'right' ? a.x + L.w - pad - pw : a.x + pad, by = a.y + pad + k * L.lineH + (L.lineH - a.size) / 2 + a.size * .8;
-              const q = M(...peRot([lx, by], c, rot));
-              page.drawText(t, { x: q[0], y: q[1], size: a.size, font: f, color: col(a.color), opacity: op, rotate: degrees(prot - rot) });
+              let ox = 0;
+              for (const g of segs) { const q = M(...peRot([lx + ox, by], c, rot)); page.drawText(g.t, { x: q[0], y: q[1], size: a.size, font: g.f, color: col(a.color), opacity: op, rotate: degrees(prot - rot) }); ox += g.w; }
               if (a.u) draw([['M', [lx, by + a.size * .12]], ['L', [lx + pw, by + a.size * .12]]], stroke(a.color, Math.max(.6, a.size / 14)));
             }
           } else if (PE_INK.has(a.type)) draw(inkCmds(a.pts, a.type === 'pen' ? a.smooth !== false : true), stroke(a.color, a.sw, { borderLineCap: LineCapStyle.Round, ...(a.type === 'marker' ? { blendMode: BlendMode.Multiply } : {}) }));
           else if (a.type === 'highlight') draw(rectCmds(a.x, a.y, a.w, a.h), { color: col(a.color), opacity: op, blendMode: BlendMode.Multiply });
           else if (a.type === 'whiteout') draw(rectCmds(a.x, a.y, a.w, a.h), { color: col(a.fill || '#ffffff'), opacity: op });
           else if (a.type === 'rect' || a.type === 'ellipse') { const cm = a.type === 'rect' ? rectCmds(a.x, a.y, a.w, a.h, a.r) : ellCmds(a.x, a.y, a.w, a.h); draw(cm, { ...(a.fill ? { color: col(a.fill), opacity: op } : {}), ...(a.sw ? stroke(a.color, a.sw, da ? { borderDashArray: da } : {}) : {}) }); }
+          else if (a.type === 'shape') draw(shapeCmds(a), { ...(a.fill ? { color: col(a.fill), opacity: op } : {}), ...(a.sw && a.color ? stroke(a.color, a.sw, da ? { borderDashArray: da } : {}) : {}) });
           else if (a.type === 'line') { const P = lineParts(a); draw(P.body, stroke(a.color, a.sw, { borderLineCap: da ? LineCapStyle.Butt : LineCapStyle.Round, ...(da ? { borderDashArray: da } : {}) })); if (P.heads.length) draw(P.heads, { color: col(a.color), opacity: op, ...stroke(a.color, Math.max(.5, a.sw * .5)) }); }
           else if (a.type === 'sym') { const cm = symCmds(a.kind, a.x, a.y, a.w, a.h); if (symFilled(a.kind)) draw(cm, { color: col(a.color), opacity: op }); else draw(cm, stroke(a.color, a.sw * Math.max(a.w, a.h) / 24, { borderLineCap: LineCapStyle.Round })); }
           else if (a.type === 'image') {
@@ -7317,6 +7941,9 @@ async function deleteProject(id) {
   }
 }
 function fileOf(p) { return (p.name || 'Projekt').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_').slice(0, 60) || 'Projekt'; }
+// Projektdatei: Daten eingerückt, der Fingerabdruck fürs Zusammenführen kompakt in einer Zeile pro Stand
+function projectJson(p) { return JSON.stringify({ app: APP_NAME, ...p }, (k, v) => k === 'sync' ? undefined : v, 2).replace(/\n}$/, ',\n  "sync": ' + JSON.stringify(p.sync || { bases: [] }) + '\n}'); }
+function exportProjectJson() { flushSave(); mgMarkSync(project); saveProject(); download(projectJson(project), fileOf(project) + '.json', 'application/json'); }
 function importData(d) {
   if (d && Array.isArray(d.projects)) {
     let n = 0;
@@ -7324,6 +7951,13 @@ function importData(d) {
     toast(tr('{0} Projekte geladen.', n)); if (!$('#projModal').hidden) renderProjects(); return;
   }
   if (!d || !Array.isArray(d.items)) throw new Error(tr('Keine gültige Projektdatei'));
+  // Version eines vorhandenen Projekts? Dann anbieten, beide Stände zusammenzuführen
+  if (d.id && !d.__asCopy && library.some(x => x.id === d.id)) {
+    const ex = library.find(x => x.id === d.id), cur = d.id === project.id;
+    ask(tr('Diese Datei ist eine Version von „{0}“, das du schon hast. Zusammenführen übernimmt die Änderungen aus der Datei und behält deine.', ex.name || ''), [['Abbrechen'], ['Als Kopie öffnen', '', () => importData({ ...d, __asCopy: true })], ['Zusammenführen', 'primary', async () => { if (!cur) await switchProject(d.id); startMerge(d, d.name); }]], tr('Projekt schon vorhanden'));
+    return;
+  }
+  delete d.__asCopy;
   const p = normalizeImport(d); flushSave(); project = p;
   if (library.some(x => x.id === p.id)) project.id = uid();
   const dropped = sanitize(project); resetForProject(); state.dirty = true; flushSave();
@@ -7332,7 +7966,7 @@ function importData(d) {
   if (!$('#projModal').hidden) renderProjects();
 }
 function normalizeImport(d) {
-  return { version: 1, id: d.id || uid(), name: d.name || 'Projekt', manager: d.manager || '', start: Number.isFinite(toDay(d.start)) ? d.start : nextMondayISO(), workdaysOnly: d.workdaysOnly !== false, unit: d.unit, hpd: d.hpd, dayStart: d.dayStart, holidays: Array.isArray(d.holidays) ? d.holidays : [], items: d.items, risks: Array.isArray(d.risks) ? d.risks : [], diagrams: Array.isArray(d.diagrams) ? d.diagrams : [], cost: d.cost && typeof d.cost === 'object' ? d.cost : undefined, activeDiagram: d.activeDiagram || '', updated: d.updated };
+  return { version: 1, id: d.id || uid(), name: d.name || 'Projekt', manager: d.manager || '', start: Number.isFinite(toDay(d.start)) ? d.start : nextMondayISO(), workdaysOnly: d.workdaysOnly !== false, freeMove: !!d.freeMove, unit: d.unit, hpd: d.hpd, dayStart: d.dayStart, holidays: Array.isArray(d.holidays) ? d.holidays : [], items: d.items, risks: Array.isArray(d.risks) ? d.risks : [], diagrams: Array.isArray(d.diagrams) ? d.diagrams : [], sync: d.sync, cost: d.cost && typeof d.cost === 'object' ? d.cost : undefined, activeDiagram: d.activeDiagram || '', updated: d.updated };
 }
 async function syncFromIdb() {
   // localStorage wurde geleert: Einstellungen und geschlossene Hinweise aus IndexedDB zurückholen
@@ -7371,7 +8005,7 @@ async function renderProjects() {
   let h = `<div class="storebox"><div>${state.saveOk === false ? '⚠' : '✓'} ${tr('Automatisch in diesem Browser gespeichert')} ${idbOk ? tr('(doppelt gesichert: localStorage und IndexedDB)') : ''}</div>
     <div>${tr('Belegt')}: <b>${kb}</b>${pers ? ' · ' + tr('dauerhafter Speicher aktiv') : ''}</div>
     <div class="warn">${tr('Im privaten Fenster oder nach dem Löschen der Browserdaten sind die Projekte weg. Sichere wichtige Projekte zusätzlich als Datei.')}</div></div>
-    <div class="iactions"><button class="btn primary" data-pa="new">${tr('+ Neues Projekt')}</button><button class="btn" data-pa="import">${tr('Projekt öffnen (Datei)')}</button><button class="btn" data-pa="backup">${tr('Alle als Datei sichern')}</button></div>
+    <div class="iactions"><button class="btn primary" data-pa="new">${tr('+ Neues Projekt')}</button><button class="btn" data-pa="import">${tr('Projekt öffnen (Datei)')}</button><button class="btn" data-pa="backup">${tr('Alle als Datei sichern')}</button><button class="btn" data-pa="merge" title="${tr('Eine geschickte Version dieses Projekts mit deinem Stand zusammenführen')}">${tr('Mit Datei zusammenführen')}</button></div>
     <div class="plist">${list.map(p => { const cur = p.id === project.id; return `<div class="prow${cur ? ' cur' : ''}" data-pid="${p.id}"><div class="pi"><b data-noi18n>${esc(p.name || tr('Ohne Namen'))}</b><small>${tr('{0} Einträge', p.count ?? 0)} · ${tr('geändert')} ${when(p.updated)}${cur ? ' · ' + tr('geöffnet') : ''}</small></div><div class="pa">${cur ? '' : `<button class="btn primary" data-pa="open">${tr('Öffnen')}</button>`}<button class="btn" data-pa="dup">${tr('Duplizieren')}</button><button class="btn" data-pa="file">${tr('Als Datei')}</button><button class="btn danger" data-pa="del">${tr('Löschen')}</button></div></div>`; }).join('')}</div>`;
   $('#projBody').innerHTML = h;
 }
@@ -7383,7 +8017,8 @@ function bindProjects() {
     else if (a === 'backup') await backupAll();
     else if (a === 'open') { closeModal('projModal'); switchProject(id); }
     else if (a === 'dup') { flushSave(); const p = await readProject(id); if (!p) return; const c = JSON.parse(JSON.stringify(p)); c.id = uid(); c.name += tr(' (Kopie)'); c.updated = Date.now(); storeProject(c); renderProjects(); }
-    else if (a === 'file') { flushSave(); const p = await readProject(id); if (p) download(JSON.stringify({ app: APP_NAME, ...p }, null, 2), fileOf(p) + '.json', 'application/json'); }
+    else if (a === 'file') { flushSave(); if (id === project.id) { exportProjectJson(); return; } const p = await readProject(id); if (p) { mgMarkSync(p); storeProject(p); download(projectJson(p), fileOf(p) + '.json', 'application/json'); } }
+    else if (a === 'merge') mergeWithFile();
     else if (a === 'del') { const p = library.find(x => x.id === id); ask(tr('„{0}“ endgültig löschen? Das kann nicht rückgängig gemacht werden.', p ? p.name : ''), [['Abbrechen'], ['Löschen', 'danger', async () => { await deleteProject(id); renderProjects(); openModal('projModal'); }]]); }
   });
 }
@@ -7404,6 +8039,246 @@ function setLang(l) {
   if (!$('#setModal').hidden) renderSettings();
   if (!$('#expModal').hidden) renderExport();
   if (!$('#projModal').hidden) renderProjects();
+}
+
+/* js/62-merge.js */
+/* =====================================================================
+   Projekte zusammenführen (3-Wege-Merge wie bei Git)
+   Beim Speichern als JSON merkt sich das Projekt einen kleinen „Fingerabdruck“
+   (Prüfsummen pro Feld, keine Kopie der Daten). Kommt die Datei später verändert
+   zurück, ist damit klar, wer was geändert hat. Nur wenn beide dasselbe Feld
+   unterschiedlich geändert haben, entscheidet der Nutzer.
+   ===================================================================== */
+const MG_MAX_BASES = 4;                        // so viele Fingerabdrücke werden höchstens mitgeführt
+const MG_SKIP = new Set(['items', 'risks', 'diagrams', 'cost', 'sync', 'id', 'updated', 'version', 'app']);
+const MG_IGNORE = new Set(['collapsed', 'activeDiagram']); // reine Ansichtssachen, kein Konflikt
+const MG_NONE = '\u0000';                       // Feld nicht vorhanden
+// Stabil serialisieren (Schlüssel sortiert), damit gleiche Daten immer gleich aussehen
+function mgJson(v) {
+  if (v === undefined) return MG_NONE;
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(x => x === undefined ? 'null' : mgJson(x)).join(',') + ']';
+  return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + mgJson(v[k])).join(',') + '}';
+}
+function mgHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return (h >>> 6).toString(36).padStart(5, '0').slice(-5); }
+// Projekt in Einheiten mit Feldern zerlegen: Schlüssel -> { lk, id, obj, fields }
+function mgFlatten(p) {
+  const E = new Map(), put = (key, lk, id, obj, fields) => E.set(key, { key, lk, id, obj, fields });
+  const pf = {}; Object.keys(p).forEach(k => { if (!MG_SKIP.has(k) && !MG_IGNORE.has(k)) pf[k] = mgJson(p[k]); }); put('proj', null, null, p, pf);
+  const c = p.cost || {};
+  put('cost', null, null, c, { currency: mgJson(c.currency), hpd: mgJson(c.hpd), defRate: mgJson(c.defRate), ws: mgJson(c.ws), years: mgJson(c.years), nwaScale: mgJson(c.nwa && c.nwa.scale) });
+  const list = (lk, arr, omit = []) => (arr || []).forEach((o, i) => {
+    if (!o || o.id == null) return; const f = {};
+    Object.keys(o).forEach(k => { if (!omit.includes(k) && !MG_IGNORE.has(k)) f[k] = mgJson(o[k]); });
+    f._after = mgJson(i ? String(arr[i - 1].id) : '');
+    put(lk + ':' + o.id, lk, String(o.id), o, f);
+  });
+  list('item', p.items); list('risk', p.risks); list('dia', p.diagrams, ['nodes', 'edges']);
+  (p.diagrams || []).forEach(d => { list('node@' + d.id, d.nodes); list('edge@' + d.id, d.edges); });
+  list('cp', c.people); list('ci', c.items); list('cb', c.benefits); list('nc', c.nwa && c.nwa.criteria); list('no', c.nwa && c.nwa.options);
+  Object.entries(c.rates || {}).forEach(([n, r]) => put('rate:' + n, null, n, r, { rate: mgJson(r && r.rate), hours: mgJson(r && r.hours) }));
+  Object.entries((c.nwa && c.nwa.scores) || {}).forEach(([k, row]) => { const f = {}; Object.entries(row || {}).forEach(([o, v]) => f[o] = mgJson(v)); put('score:' + k, null, k, row, f); });
+  return E;
+}
+// Fingerabdruck: eine Zeile pro Einheit "schlüssel<TAB>feld:prüfsumme,…" (kompakt, eine Zeichenkette)
+function mgFingerprint(p) { return [...mgFlatten(p).values()].map(e => e.key + '\t' + Object.entries(e.fields).map(([f, v]) => f + ':' + mgHash(v)).join(',')).join('\n'); }
+function mgParseFp(h) { const M = new Map(); String(h || '').split('\n').forEach(l => { const t = l.indexOf('\t'); if (t < 0) return; const f = {}; l.slice(t + 1).split(',').forEach(x => { const k = x.lastIndexOf(':'); if (k > 0) f[x.slice(0, k)] = x.slice(k + 1); }); M.set(l.slice(0, t), f); }); return M; }
+// Gespeichert wird nur der neueste Stand komplett, ältere nur als Unterschied dazu (d: 1) – so bleibt die Datei klein
+const mgLines = h => { const M = new Map(); String(h || '').split('\n').forEach(l => { const t = l.indexOf('\t'); if (t > 0) M.set(l.slice(0, t), l); }); return M; };
+function mgExpand(bases) {
+  const list = (Array.isArray(bases) ? bases : []).filter(b => b && typeof b.rev === 'string' && typeof b.h === 'string');
+  const first = list.find(b => !b.d); if (!first) return [];
+  const M0 = mgLines(first.h);
+  return list.filter(b => !b.d || first).map(b => {
+    if (!b.d) return { rev: b.rev, t: +b.t || 0, h: b.h };
+    const M = new Map(M0); String(b.h).split('\n').forEach(l => { if (!l) return; if (l[0] === '-') M.delete(l.slice(1)); else { const t = l.indexOf('\t'); if (t > 0) M.set(l.slice(0, t), l); } });
+    return { rev: b.rev, t: +b.t || 0, h: [...M.values()].join('\n') };
+  });
+}
+function mgPack(full) {
+  const list = [...full].sort((a, b) => b.t - a.t).slice(0, MG_MAX_BASES); if (!list.length) return [];
+  const M0 = mgLines(list[0].h);
+  return list.map((b, k) => {
+    if (!k) return b;
+    const M = mgLines(b.h), out = [];
+    M.forEach((l, key) => { if (M0.get(key) !== l) out.push(l); });
+    M0.forEach((_, key) => { if (!M.has(key)) out.push('-' + key); });
+    return { rev: b.rev, t: b.t, h: out.join('\n'), d: 1 };
+  });
+}
+function mgSanitizeSync(p) {
+  const s = p.sync && typeof p.sync === 'object' ? p.sync : {};
+  p.sync = { bases: mgPack(mgExpand(s.bases)) };
+}
+// Vor dem Versenden als Datei: aktuellen Stand als gemeinsame Basis merken
+function mgMarkSync(p) {
+  const full = mgExpand((p.sync || {}).bases), h = mgFingerprint(p);
+  if (!(full[0] && full.sort((a, b) => b.t - a.t)[0].h === h)) full.unshift({ rev: uid() + uid(), t: Date.now(), h }); // nichts geändert seit dem letzten Speichern? Dann bleibt der Stand
+  p.sync = { bases: mgPack(full) };
+  return p;
+}
+function mgCommonBase(a, b) {
+  const revs = new Set(mgExpand((b.sync || {}).bases).map(x => x.rev));
+  return mgExpand((a.sync || {}).bases).filter(x => revs.has(x.rev)).sort((x, y) => y.t - x.t)[0] || null;
+}
+
+/* ---------- Zusammenführen ---------- */
+function mgMerge(mineP, theirsP) {
+  const M = mgFlatten(mineP), T = mgFlatten(theirsP), base = mgCommonBase(mineP, theirsP), B = base ? mgParseFp(base.h) : null;
+  const R = new Map(), conflicts = [], fromThem = [], stats = { mine: 0, theirs: 0 };
+  const changedVsBase = (e, b) => !b || Object.keys({ ...e.fields, ...b }).some(f => mgHash(e.fields[f] ?? MG_NONE) !== (b[f] ?? mgHash(MG_NONE)));
+  for (const key of new Set([...M.keys(), ...T.keys()])) {
+    const m = M.get(key), t = T.get(key), b = B ? B.get(key) : undefined;
+    if (m && t) {
+      const out = {}, fl = new Set([...Object.keys(m.fields), ...Object.keys(t.fields)]); let mine = false, theirs = false; const tf = [];
+      for (const f of fl) {
+        const mv = m.fields[f] ?? MG_NONE, tv = t.fields[f] ?? MG_NONE;
+        if (mv === tv) { out[f] = { v: mv, src: 'm' }; continue; }
+        const bh = b ? b[f] ?? mgHash(MG_NONE) : null;
+        const mc = !B || !b || mgHash(mv) !== bh, tc = !B || !b || mgHash(tv) !== bh;
+        if (mc && !tc) { out[f] = { v: mv, src: 'm' }; mine = true; }
+        else if (tc && !mc) { out[f] = { v: tv, src: 't' }; theirs = true; tf.push(f); }
+        else if (f === '_after') { out[f] = { v: mv, src: 'm' }; } // Reihenfolge: bei Streit gilt deine
+        else { out[f] = { v: mv, src: 'm' }; conflicts.push({ kind: 'field', key, f, mv, tv, choice: null }); }
+      }
+      R.set(key, { e: m, t, fields: out });
+      if (mine) stats.mine++; if (theirs) { stats.theirs++; fromThem.push({ key, what: 'changed', fields: tf.filter(f => f !== '_after'), e: t }); }
+    } else if (m) {
+      if (B && b) { // in der Datei gelöscht
+        if (changedVsBase(m, b)) { R.set(key, { e: m, fields: mgFields(m, 'm') }); conflicts.push({ kind: 'delT', key, e: m, choice: null }); }
+        else { fromThem.push({ key, what: 'deleted', e: m }); stats.theirs++; }
+      } else { R.set(key, { e: m, fields: mgFields(m, 'm') }); if (B) stats.mine++; }
+    } else if (t) {
+      if (B && b) { // bei dir gelöscht
+        if (changedVsBase(t, b)) conflicts.push({ kind: 'delM', key, e: t, choice: null }); else stats.mine++;
+      } else { R.set(key, { e: t, fields: mgFields(t, 't') }); fromThem.push({ key, what: 'added', e: t }); stats.theirs++; }
+    }
+  }
+  return { R, conflicts, fromThem, stats, base, M, T };
+}
+const mgFields = (e, src) => { const o = {}; Object.entries(e.fields).forEach(([f, v]) => o[f] = { v, src }); return o; };
+// Entscheidungen anwenden und das Projekt wieder zusammensetzen
+function mgBuild(mineP, theirsP, res) {
+  const R = new Map(res.R);
+  res.conflicts.forEach(c => {
+    if (c.kind === 'field') { const r = R.get(c.key); if (r && c.choice === 't') r.fields[c.f] = { v: c.tv, src: 't' }; }
+    else if (c.kind === 'delT' && c.choice === 't') R.delete(c.key);
+    else if (c.kind === 'delM' && c.choice === 't') R.set(c.key, { e: c.e, fields: mgFields(c.e, 't') });
+  });
+  const val = s => s === MG_NONE ? undefined : JSON.parse(s);
+  const objOf = (key, keep = {}) => { const r = R.get(key), o = { ...keep }; Object.entries(r.fields).forEach(([f, x]) => { if (f === '_after') return; const v = val(x.v); if (v === undefined) delete o[f]; else o[f] = v; }); return o; };
+  // Liste in Reihenfolge: deine Reihenfolge, neue Einträge aus der Datei hinter ihrem Vorgänger, in der Datei verschobene dorthin
+  const buildList = (lk, mineArr, theirsArr, extra = () => ({})) => {
+    const alive = [...R.keys()].filter(k => k.startsWith(lk + ':')).map(k => k.slice(lk.length + 1));
+    const aliveSet = new Set(alive), after = id => { const x = R.get(lk + ':' + id).fields._after; return x ? { v: val(x.v), src: x.src } : { v: '', src: 'm' }; };
+    const ids = (mineArr || []).map(o => String(o.id)).filter(id => aliveSet.has(id));
+    const place = id => { const a = after(id).v, i = a ? ids.indexOf(a) : -1; if (a && i < 0) ids.push(id); else ids.splice(i + 1, 0, id); };
+    (theirsArr || []).map(o => String(o.id)).filter(id => aliveSet.has(id) && !ids.includes(id)).forEach(place);
+    alive.filter(id => !ids.includes(id)).forEach(id => ids.push(id));
+    ids.filter(id => after(id).src === 't').forEach(id => { ids.splice(ids.indexOf(id), 1); place(id); });
+    const byId = new Map([...(theirsArr || []), ...(mineArr || [])].map(o => [String(o.id), o]));
+    return ids.map(id => { const orig = byId.get(id) || {}; const o = objOf(lk + ':' + id); if (o.id === undefined) o.id = orig.id ?? id; MG_IGNORE.forEach(k => { if (orig[k] !== undefined) o[k] = orig[k]; }); return Object.assign(o, extra(id, orig)); });
+  };
+  const p = objOf('proj', {}); MG_IGNORE.forEach(k => { if (mineP[k] !== undefined) p[k] = mineP[k]; });
+  p.id = mineP.id; p.version = mineP.version || 1;
+  p.items = buildList('item', mineP.items, theirsP.items);
+  p.risks = buildList('risk', mineP.risks, theirsP.risks);
+  const md = new Map((mineP.diagrams || []).map(d => [String(d.id), d])), td = new Map((theirsP.diagrams || []).map(d => [String(d.id), d]));
+  p.diagrams = buildList('dia', mineP.diagrams, theirsP.diagrams, id => ({ nodes: buildList('node@' + id, (md.get(id) || {}).nodes, (td.get(id) || {}).nodes), edges: buildList('edge@' + id, (md.get(id) || {}).edges, (td.get(id) || {}).edges) }));
+  const cf = R.has('cost') ? objOf('cost') : {}, mc = mineP.cost || {}, tc = theirsP.cost || {};
+  const rates = {}; [...R.keys()].filter(k => k.startsWith('rate:')).forEach(k => rates[k.slice(5)] = objOf(k));
+  const scores = {}; [...R.keys()].filter(k => k.startsWith('score:')).forEach(k => scores[k.slice(6)] = objOf(k));
+  p.cost = { currency: cf.currency, hpd: cf.hpd, defRate: cf.defRate, ws: cf.ws, years: cf.years, rates,
+    people: buildList('cp', mc.people, tc.people), items: buildList('ci', mc.items, tc.items), benefits: buildList('cb', mc.benefits, tc.benefits),
+    nwa: { scale: cf.nwaScale, criteria: buildList('nc', mc.nwa && mc.nwa.criteria, tc.nwa && tc.nwa.criteria), options: buildList('no', mc.nwa && mc.nwa.options, tc.nwa && tc.nwa.options), scores } };
+  // Fingerabdrücke beider Seiten behalten, damit das nächste Zusammenführen die gemeinsame Basis findet
+  const bases = new Map(); [...mgExpand((theirsP.sync || {}).bases), ...mgExpand((mineP.sync || {}).bases)].forEach(b => bases.set(b.rev, b));
+  p.sync = { bases: mgPack([...bases.values()]) };
+  return p;
+}
+
+/* ---------- Anzeige ---------- */
+const MG_FIELD = { name: 'Bezeichnung', duration: 'Dauer', deps: 'Vorgänger', resp: 'Verantwortlich', work: 'Zuständig und Stunden', progress: 'Fortschritt', minStart: 'Fixtermin', pin: 'Fester Start', color: 'Farbe', note: 'Notiz', parent: 'Übergeordnet', _after: 'Reihenfolge',
+  cause: 'Ursache', cat: 'Kategorie', p: 'Wahrscheinlichkeit', i: 'Auswirkung', strategy: 'Strategie', measure: 'Maßnahme', owner: 'Verantwortlich', status: 'Status', task: 'Vorgang', p2: 'Rest-Wahrscheinlichkeit', i2: 'Rest-Auswirkung',
+  manager: 'Projektleitung', start: 'Projektstart', workdaysOnly: 'Nur Werktage', weekdays: 'Arbeitstage', workExtra: 'Extra-Arbeitstage', holidays: 'Freie Tage', unit: 'Zeitplan in', hpd: 'Stunden pro Tag', freeMove: 'Abhängigkeiten prüfen', currency: 'Währung', defRate: 'Standard-Stundensatz', ws: 'Arbeitsplatzkosten', years: 'Jahre', nwaScale: 'Skala',
+  amount: 'Betrag', rec: 'Wiederkehrend', hours: 'Stunden', rate: 'Stundensatz', kind: 'Art', weight: 'Gewichtung', type: 'Typ', text: 'Text', x: 'Position X', y: 'Position Y', w: 'Breite', h: 'Höhe', from: 'Von', to: 'Nach', label: 'Beschriftung' };
+function mgLabel(key, e, res) {
+  const o = (e && e.obj) || {}, nm = o.name || o.text || o.label || '', q = s => s ? ` „${s}“` : '';
+  const [lk] = key.split(':'), base = lk.split('@')[0], dia = lk.includes('@') ? lk.split('@')[1] : null;
+  const dname = dia ? ((res.M.get('dia:' + dia) || res.T.get('dia:' + dia) || {}).obj || {}).name : '';
+  if (key === 'proj') return tr('Projekt'); if (key === 'cost') return tr('Kosten-Einstellungen');
+  const code = base === 'item' && state.M && state.M.code.get(o.id);
+  return ({ item: tr('Vorgang') + (code ? ' ' + code : ''), risk: tr('Risiko'), dia: tr('Diagramm'), node: tr('Element'), edge: tr('Verbindung'), cp: tr('Person'), ci: tr('Kostenposition'), cb: tr('Nutzen'), nc: tr('Kriterium'), no: tr('Variante'), rate: tr('Stundensatz'), score: tr('Bewertung') }[base] || key) + q(nm || (base === 'rate' ? key.slice(5) : '')) + (dname ? ' · ' + tr('in') + q(dname) : '');
+}
+function mgShow(f, s, res) {
+  if (s === MG_NONE) return `<i>${tr('(leer)')}</i>`;
+  let v; try { v = JSON.parse(s); } catch (e) { v = s; }
+  const nameOf = id => { const e = res.M.get('item:' + id) || res.T.get('item:' + id); return e ? e.obj.name : id; };
+  if (f === '_after') return v ? tr('nach') + ` „${esc(nameOf(v) || v)}“` : tr('ganz oben');
+  if (f === 'parent') return v ? `„${esc(nameOf(v))}“` : tr('oberste Ebene');
+  if (f === 'deps' && Array.isArray(v)) return v.length ? v.map(d => esc(nameOf(d.id)) + (d.type && d.type !== 'EA' ? ' ' + d.type : '') + (d.lag ? (d.lag > 0 ? '+' : '') + d.lag : '')).join(', ') : `<i>${tr('keine')}</i>`;
+  if (f === 'work' && Array.isArray(v)) return v.length ? esc(v.map(w => w.h ? `${w.n} ${fmtH(w.h)}h` : w.n).join(', ')) : `<i>${tr('keine')}</i>`;
+  if (f === 'duration' && typeof v === 'number') return esc(fmtDur(v));
+  if (f === 'progress' && typeof v === 'number') return v + ' %';
+  if (typeof v === 'boolean') return tr(v ? 'Ja' : 'Nein');
+  if (v === '' || v == null) return `<i>${tr('(leer)')}</i>`;
+  if (typeof v === 'object') { const t = JSON.stringify(v); return `<code>${esc(t.length > 160 ? t.slice(0, 157) + '…' : t)}</code>`; }
+  return esc(String(v));
+}
+let MG = null; // laufendes Zusammenführen
+function mergeWithFile() {
+  let inp = $('#fileMerge'); if (!inp) { inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.id = 'fileMerge'; inp.hidden = true; document.body.appendChild(inp); }
+  inp.onchange = async () => { const f = inp.files[0]; inp.value = ''; if (!f) return; try { startMerge(JSON.parse(await f.text()), f.name); } catch (err) { toast(tr('Datei konnte nicht geladen werden: {0}', err.message), true); } };
+  inp.click();
+}
+function startMerge(d, fname) {
+  if (!d || !Array.isArray(d.items)) { toast(tr('Keine gültige Projektdatei'), true); return; }
+  flushSave();
+  const theirs = normalizeImport(d); sanitize(theirs); mgSanitizeSync(theirs);
+  const mine = JSON.parse(JSON.stringify(project)); mgSanitizeSync(mine);
+  const res = mgMerge(mine, theirs);
+  MG = { res, mine, theirs, fname: fname || tr('Datei') };
+  if (!$('#projModal').hidden) closeModal('projModal');
+  renderMerge(); openModal('mergeModal');
+}
+function renderMerge() {
+  const { res, fname } = MG, C = res.conflicts, open = C.filter(c => !c.choice).length;
+  const card = (c, n) => {
+    const lab = esc(mgLabel(c.key, c.e || res.M.get(c.key) || res.T.get(c.key), res));
+    if (c.kind === 'field') return `<div class="mgc${c.choice ? ' done' : ''}" data-ci="${n}"><div class="mgh"><b>${lab}</b><span>${esc(tr(MG_FIELD[c.f] || c.f))}</span></div><div class="mgopts">
+      <button class="mgo${c.choice === 'm' ? ' on' : ''}" data-ch="m"><small>${tr('Deine Version')}</small><span>${mgShow(c.f, c.mv, res)}</span></button>
+      <button class="mgo${c.choice === 't' ? ' on' : ''}" data-ch="t"><small>${tr('Aus der Datei')}</small><span>${mgShow(c.f, c.tv, res)}</span></button></div></div>`;
+    const delT = c.kind === 'delT';
+    return `<div class="mgc${c.choice ? ' done' : ''}" data-ci="${n}"><div class="mgh"><b>${lab}</b><span>${tr(delT ? 'In der Datei gelöscht, von dir geändert' : 'Von dir gelöscht, in der Datei geändert')}</span></div><div class="mgopts">
+      <button class="mgo${c.choice === 'm' ? ' on' : ''}" data-ch="m"><small>${tr('Deine Version')}</small><span>${tr(delT ? 'Behalten (mit deinen Änderungen)' : 'Gelöscht lassen')}</span></button>
+      <button class="mgo${c.choice === 't' ? ' on' : ''}" data-ch="t"><small>${tr('Aus der Datei')}</small><span>${tr(delT ? 'Löschen' : 'Wiederherstellen (mit Änderungen aus der Datei)')}</span></button></div></div>`;
+  };
+  const what = x => x.what === 'added' ? tr('neu') : x.what === 'deleted' ? tr('gelöscht') : tr('geändert') + (x.fields.length ? ': ' + x.fields.map(f => tr(MG_FIELD[f] || f)).join(', ') : ': ' + tr('Reihenfolge'));
+  let h = `<div class="mgsum"><div><b>${res.stats.theirs}</b><span>${tr('Änderungen aus der Datei')}</span></div><div><b>${res.stats.mine}</b><span>${tr('deine Änderungen')}</span></div><div class="${C.length ? 'warn' : ''}"><b>${C.length}</b><span>${tr('Konflikte')}</span></div></div>`;
+  h += res.base ? `<p class="note">${tr('Gemeinsamer Stand gefunden ({0}). Änderungen, die nur eine Seite gemacht hat, werden automatisch übernommen.', new Date(res.base.t).toLocaleString(LANG === 'en' ? 'en-GB' : 'de-DE'))}</p>`
+    : `<p class="note warn">${tr('Kein gemeinsamer Stand gefunden (die Datei wurde mit einer älteren Version gespeichert oder stammt aus einem anderen Projekt). Neue Einträge werden übernommen, bei allen Unterschieden entscheidest du. Ab jetzt merkt sich {0} beim Speichern als JSON den Stand.', APP_NAME)}</p>`;
+  if (C.length) h += `<div class="mgbar"><h3>${tr('Konflikte lösen')}${open ? ` <small>${tr('{0} offen', open)}</small>` : ''}</h3><div><button class="btn" data-all="m">${tr('Alle: deine Version')}</button><button class="btn" data-all="t">${tr('Alle: aus der Datei')}</button></div></div><div class="mglist">${C.map(card).join('')}</div>`;
+  if (res.fromThem.length) h += `<details class="mgfrom"${C.length ? '' : ' open'}><summary>${tr('Was aus der Datei übernommen wird ({0})', res.fromThem.length)}</summary><ul>${res.fromThem.slice(0, 300).map(x => `<li><b>${esc(mgLabel(x.key, x.e, res))}</b> · ${esc(what(x))}</li>`).join('')}${res.fromThem.length > 300 ? `<li>…</li>` : ''}</ul></details>`;
+  if (!C.length && !res.fromThem.length) h += `<p class="sempty">${tr('Die Datei enthält nichts Neues. Dein Projekt ist schon aktuell.')}</p>`;
+  $('#mergeTitle').textContent = tr('Zusammenführen mit „{0}“', fname);
+  $('#mergeBody').innerHTML = h;
+  $('#mergeFoot').innerHTML = `<button class="btn" data-close>${tr('Abbrechen')}</button><button class="btn primary" id="mergeGo"${open ? ' disabled' : ''}>${open ? tr('Noch {0} Konflikte offen', open) : tr('Zusammenführen')}</button>`;
+  $('#mergeGo').onclick = applyMerge;
+}
+function bindMerge() {
+  $('#mergeBody').addEventListener('click', e => {
+    if (!MG) return;
+    const all = e.target.closest('[data-all]'); if (all) { MG.res.conflicts.forEach(c => c.choice = all.dataset.all); return renderMerge(); }
+    const b = e.target.closest('[data-ch]'), card = e.target.closest('[data-ci]'); if (!b || !card) return;
+    MG.res.conflicts[+card.dataset.ci].choice = b.dataset.ch; const top = $('#mergeBody').scrollTop; renderMerge(); $('#mergeBody').scrollTop = top;
+  });
+}
+function applyMerge() {
+  if (!MG || MG.res.conflicts.some(c => !c.choice)) return;
+  const merged = mgBuild(MG.mine, MG.theirs, MG.res), n = MG.res.stats.theirs, k = MG.res.conflicts.length;
+  commit(() => { Object.keys(project).forEach(key => delete project[key]); Object.assign(project, merged); sanitize(project); });
+  MG = null; closeModal('mergeModal'); renderAll();
+  toast(tr('Zusammengeführt: {0} Änderungen aus der Datei übernommen, {1} Konflikte gelöst. Mit Strg+Z rückgängig.', n, k));
 }
 
 /* js/99-init.js */
@@ -7445,7 +8320,7 @@ function init() {
   $('#emptyCard').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; const a = b.dataset.e; if (a === 'first') createItem('child', null); else if (a === 'sample') openSample(); else if (a === 'risk') addRisk(3, 3); else if (a === 'uc') umlNewDiagram('usecase'); else if (a === 'act') umlNewDiagram('activity'); else openTemplates(); });
   $$('.nav-item[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
   $('#menuBtn').onclick = () => { if (innerWidth <= 900) $('#sidebar').classList.toggle('open'); else { settings.sideHidden = !settings.sideHidden; saveSettings(); applyLayout(); renderDiagram(); } };
-  $('#settingsBtn').onclick = openSettings; bindSettings(); $('#projBtn').onclick = openProjects; bindMenubar();
+  $('#settingsBtn').onclick = openSettings; bindSettings(); bindMerge(); bindWorkCal(); $('#projBtn').onclick = openProjects; bindMenubar();
   bindSideResize();
   bindProjects();
   $('#statusbar').addEventListener('click', e => { if (e.target.closest('#saveState')) openProjects(); });
