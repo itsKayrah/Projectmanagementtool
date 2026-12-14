@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  ProjectKit
+  Required Notice: Copyright (C) 2026 Kayrah (https://github.com/itskayrah/Projectmanagementtool)
+  Licensed under the PolyForm Noncommercial License 1.0.0: https://polyformproject.org/licenses/noncommercial/1.0.0
+  Kostenlos und nur für nicht-kommerzielle Zwecke.
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -552,6 +558,8 @@ body>.app{flex:1;min-height:0;height:auto}
 .popchk{display:flex;gap:.55rem;align-items:center;padding:.45rem .6rem;border-radius:5px;font-size:.85rem;cursor:pointer}
 .popchk:hover{background:var(--hover)}
 .popchk input{accent-color:var(--accent)}
+.pop-acts{display:flex;flex-direction:column;gap:.3rem;padding:.2rem .6rem}
+.pop-acts .btn{justify-content:flex-start}
 .search{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:var(--r);padding:0 .45rem;background:var(--panel)}
 .search:focus-within{border-color:var(--accent)}
 .search input{border:0;background:none;outline:none;width:8rem;padding:.33rem 0;font-size:.82rem}
@@ -1051,7 +1059,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 /* js/00-core.js */
 /* Name der App: steht in index.html (<title> und <meta name="application-name">) */
 const APP_NAME = document.querySelector('meta[name="application-name"]')?.content || 'ProjectKit';
-const APP_VERSION = '1.4.2';
+const APP_VERSION = '1.5.0';
+const APP_LICENSE = 'PolyForm-Noncommercial-1.0.0', APP_SOURCE = 'https://github.com/itskayrah/Projectmanagementtool';
 /* =====================================================================
    Grundlagen
    ===================================================================== */
@@ -1337,6 +1346,9 @@ const EN = {
   'Installieren geht, wenn die App über eine Webadresse geöffnet ist (z. B. GitHub Pages). Diese Datei funktioniert aber auch so offline.': 'Installing works when the app is opened from a web address (e.g. GitHub Pages). This file works offline as it is, too.',
   'Im Browsermenü „App installieren“ bzw. auf dem iPhone „Zum Home-Bildschirm“ wählen.': 'Choose "Install app" in the browser menu, or "Add to Home Screen" on iPhone.', '{0} ist installiert.': '{0} is installed.',
   // Einstellungen (VS-Code-Stil)
+  'Quellcode auf GitHub': 'Source code on GitHub', 'Quellcode': 'Source code', 'Version und Lizenz': 'Version and licence',
+  '{0} {1} · für immer kostenlos, nur für nicht-kommerzielle Zwecke (PolyForm Noncommercial 1.0.0).': '{0} {1} · free of charge forever, for noncommercial purposes only (PolyForm Noncommercial 1.0.0).',
+  '{0} ist kostenlos und darf nie kommerziell genutzt werden (PolyForm Noncommercial 1.0.0). Privat, in Schule, Ausbildung, Studium und gemeinnützigen Einrichtungen ist es frei nutzbar.': '{0} is free of charge and may never be used commercially (PolyForm Noncommercial 1.0.0). It is free to use privately, at school, in apprenticeships, at university and in nonprofit organisations.',
   'Version {0}': 'Version {0}', 'Version': 'Version',
   'Kalender öffnen': 'Open calendar',
   'Im Kalender markierst du einzelne Tage als Arbeitstag oder frei.': 'In the calendar you mark single days as working days or days off.',
@@ -1558,7 +1570,25 @@ const EN = {
   'Mit Maus, Finger oder Stift unterschreiben. Die Unterschrift wird in diesem Browser gespeichert und lässt sich danach überall platzieren.': 'Sign with mouse, finger or stylus. The signature is stored in this browser and can be placed anywhere afterwards.',
   'Leeren': 'Clear', 'Übernehmen': 'Apply', 'Bitte zuerst unterschreiben.': 'Please sign first.', 'Unterschrift gespeichert. Klicke auf die Seite, um sie einzufügen.': 'Signature saved. Click on the page to insert it.', 'Das Bild konnte nicht gelesen werden.': 'The image could not be read.',
   // Bericht
-  'Projektbericht': 'Project report', 'Projektleitung: {0}': 'Project manager: {0}', 'Stand {0}': 'As of {0}', 'Kritischer Pfad: {0}': 'Critical path: {0}', 'Vorgangsliste': 'Task list'
+  'Projektbericht': 'Project report', 'Projektleitung: {0}': 'Project manager: {0}', 'Stand {0}': 'As of {0}', 'Kritischer Pfad: {0}': 'Critical path: {0}', 'Vorgangsliste': 'Task list',
+  // Gantt-Reihenfolge und Startzeit
+  'Reihenfolge im Gantt': 'Order in the Gantt chart', 'Nach Start sortieren (Treppe)': 'Sort by start (staircase)', 'Wie im PSP': 'Same as WBS', 'PSP danach nummerieren': 'Renumber WBS to match',
+  'Jede Ebene nach Startdatum sortieren. Die PSP-Nummern bleiben gleich.': 'Sort every level by start date. WBS codes stay the same.',
+  'Wieder so sortieren wie im PSP': 'Sort like the WBS again', 'PSP-Nummern an die Gantt-Reihenfolge anpassen': 'Renumber the WBS to match the Gantt order',
+  'Zeilen im Gantt ziehen sortiert nur den Gantt um. Die PSP-Nummern ändern sich erst, wenn du einen Vorgang unter einen anderen Oberpunkt ziehst.': 'Dragging rows in the Gantt chart only re-sorts the Gantt. WBS codes only change when you drag a task under a different parent.',
+  'Nur im Gantt umsortiert, die PSP-Nummern bleiben gleich.': 'Re-sorted in the Gantt chart only, WBS codes stay the same.',
+  'Gantt nach Startdatum sortiert. Die PSP-Nummern bleiben gleich.': 'Gantt chart sorted by start date. WBS codes stay the same.',
+  'Der Gantt zeigt schon die Reihenfolge aus dem PSP.': 'The Gantt chart already uses the WBS order.', 'Gantt zeigt wieder die Reihenfolge aus dem PSP.': 'The Gantt chart uses the WBS order again.',
+  'PSP-Nummern an die Gantt-Reihenfolge angepasst.': 'WBS codes now match the Gantt order.', 'PSP umnummerieren': 'Renumber WBS', 'Umnummerieren': 'Renumber',
+  'Die PSP-Nummern werden an die Reihenfolge im Gantt angepasst. Das ändert die Nummern im PSP, Gantt und Netzplan.': 'The WBS codes will follow the Gantt order. This changes the codes in the WBS, Gantt chart and network diagram.',
+  'Start nach so vielen Stunden im Arbeitstag (0 = Tagesbeginn)': 'Start this many hours into the working day (0 = start of day)', 'Startzeit im Arbeitstag': 'Start time in the working day', 'h später': 'h later',
+  'Startzeit': 'Start time', 'Gantt-Reihenfolge': 'Gantt order',
+  'Mit PSP koppeln (Nummern ändern sich mit)': 'Link to WBS (codes change too)', 'Reihenfolge mit PSP koppeln': 'Link order to WBS',
+  'An: Umsortieren im Gantt ändert auch die Reihenfolge und die Nummern im PSP. Aus: Der Gantt hat eine eigene Reihenfolge (z. B. als Treppe nach Startdatum), die PSP-Nummern bleiben gleich.': 'On: re-sorting in the Gantt chart also changes the order and codes in the WBS. Off: the Gantt chart has its own order (e.g. a staircase by start date) and WBS codes stay the same.',
+  'Gekoppelt: Zeilen im Gantt ziehen ändert auch die Reihenfolge und Nummern im PSP.': 'Linked: dragging rows in the Gantt chart also changes the order and codes in the WBS.',
+  'Nach Startdatum sortiert. Gekoppelt: Die PSP-Nummern wurden angepasst.': 'Sorted by start date. Linked: the WBS codes were updated.',
+  'Gantt und PSP sind gekoppelt: Umsortieren im Gantt ändert die PSP-Nummern.': 'Gantt and WBS are linked: re-sorting in the Gantt chart changes the WBS codes.',
+  'Gantt und PSP sind getrennt: Umsortieren im Gantt lässt die PSP-Nummern in Ruhe.': 'Gantt and WBS are separate: re-sorting in the Gantt chart leaves the WBS codes alone.'
 };
 const tr = (s, ...a) => { let o = LANG === 'en' && EN[s] != null ? EN[s] : s; return a.length ? o.replace(/\{(\d+)\}/g, (_, i) => a[+i] ?? '') : o; };
 const DEP_EN = { EA: 'FS', AA: 'SS', EE: 'FF', AE: 'SF' };
@@ -1755,9 +1785,21 @@ function buildModel(p) {
     code.set(it.id, c); level.set(it.id, lv); flat.push(it); walk(it.id, c, lv + 1);
   });
   walk(null, '', 1);
+  // Eigene Reihenfolge im Gantt (z. B. als Treppe nach Startdatum). Ändert nur die Anzeige, nie die PSP-Codes.
+  const go = !p.ganttSync && Array.isArray(p.ganttOrder) && p.ganttOrder.length ? new Map(p.ganttOrder.map((id, i) => [id, i])) : null;
+  const gsort = list => {
+    if (!go) return list;
+    const out = list.filter(it => go.has(it.id)).sort((a, b) => go.get(a.id) - go.get(b.id));
+    // Neue Vorgänge ohne Platz in der Gantt-Reihenfolge landen hinter ihrem Vorgänger aus dem PSP
+    list.forEach((it, i) => { if (go.has(it.id)) return; const prev = i ? list[i - 1] : null; out.splice(prev ? out.indexOf(prev) + 1 : 0, 0, it); });
+    return out;
+  };
+  const gflat = [];
+  const gwalk = par => gsort(kids.get(par)).forEach(it => { gflat.push(it); gwalk(it.id); });
+  gwalk(null);
   const isLeaf = id => (kids.get(id) || []).length === 0;
   const byCode = new Map([...code].map(([id, c]) => [c, id]));
-  return { byId, kids, code, level, flat, isLeaf, byCode };
+  return { byId, kids, code, level, flat, gflat, isLeaf, byCode };
 }
 
 // Zuständige mit Stunden: "Lea K. 4h, Tim R. 6" -> [{n, h}]
@@ -1772,7 +1814,7 @@ const workStr = it => (it.work && it.work.length) ? it.work.map(w => w.h ? `${w.
 const workSum = it => (it.work || []).reduce((a, w) => a + (w.h || 0), 0);
 function sanitize(p) {
   const ids = new Set(p.items.map(i => i.id));
-  p.unit = p.unit === 'h' ? 'h' : 'd'; p.freeMove = !!p.freeMove;
+  p.unit = p.unit === 'h' ? 'h' : 'd'; p.freeMove = !!p.freeMove; if (p.ganttSync) { p.ganttSync = true; delete p.ganttOrder; } else delete p.ganttSync;
   // Arbeitstage: Wochentage (0 = So … 6 = Sa) plus einzeln als Arbeitstag markierte Tage; freie Tage stehen in holidays
   p.workExtra = [...new Set((Array.isArray(p.workExtra) ? p.workExtra : []).filter(x => typeof x === 'string' && Number.isFinite(toDay(x))))].sort();
   if (!Array.isArray(p.weekdays) || p.weekdays.length !== 7) p.weekdays = p.workdaysOnly === false ? [1, 1, 1, 1, 1, 1, 1] : [0, 1, 1, 1, 1, 1, 0];
@@ -1788,6 +1830,9 @@ function sanitize(p) {
     it.resp = String(it.resp ?? '');
     if (it.minStart) it.minStart = /^\d{4}-\d{2}-\d{2}/.test(it.minStart) ? String(it.minStart).slice(0, 10) : '';
     it.pin = !!(it.pin && it.minStart); // fester Start (ignoriert Vorgänger, nur bei ausgeschalteter Prüfung)
+    // Startzeit im Arbeitstag (Stunden ab Tagesbeginn, nur bei Stundenplanung)
+    const mo = Math.round((+it.minOff || 0) * 4) / 4;
+    if (it.minStart && p.unit === 'h' && mo > 0) it.minOff = Math.min(mo, p.hpd - .25); else delete it.minOff;
     it.work = Array.isArray(it.work) ? it.work.filter(w => w && typeof w === 'object' && String(w.n ?? '').trim()).map(w => ({ n: String(w.n).trim(), h: Math.max(0, Math.round((+w.h || 0) * 4) / 4) })) : [];
     if (it.work.length) it.resp = it.work.map(w => w.n).join(', ');
     if (!Array.isArray(it.deps)) it.deps = [];
@@ -1799,6 +1844,8 @@ function sanitize(p) {
     const seen = new Set([it.id]); let cur = it.parent;
     while (cur) { if (seen.has(cur)) { it.parent = null; break; } seen.add(cur); cur = byId.get(cur)?.parent; }
   }
+  if (Array.isArray(p.ganttOrder)) { const seen = new Set(); p.ganttOrder = p.ganttOrder.filter(id => typeof id === 'string' && ids.has(id) && !seen.has(id) && seen.add(id)); }
+  if (!Array.isArray(p.ganttOrder) || !p.ganttOrder.length) delete p.ganttOrder;
   const M = buildModel(p); let dropped = 0;
   for (const it of p.items) {
     const before = it.deps.length;
@@ -1899,7 +1946,8 @@ function makeCalendar(p) {
   const idxAt = (x, step = 1) => { const d = Math.floor(x + EPS); if (!isWork(d) || d < wdD(0)) return indexOfD(d) * U; return indexOfD(d) * U + clamp(Math.round((x - d) * U / step) * step, 0, U); };
   const fromStr = str => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(str || '')); return m ? indexOf(toDay(m[1])) : 0; };
   const toStr = i => toISO(wd(i));
-  return { isWork, wd, dayEnd, hol, start, indexOf, U, pos, endAt, idxAt, fromStr, toStr };
+  const offOf = i => U > 1 ? Math.max(0, Math.round((i - Math.floor(Math.max(0, i) / U + EPS) * U) * 4) / 4) : 0; // Stunden ab Tagesbeginn
+  return { isWork, wd, dayEnd, hol, start, indexOf, U, pos, endAt, idxAt, fromStr, toStr, offOf };
 }
 
 function schedule(p, M, cal) {
@@ -1921,7 +1969,7 @@ function schedule(p, M, cal) {
     const s = S.get(id); let f = 0, drv = null;
     preds.get(id).forEach(e => { if (S.get(e.from).FEZ === undefined) return; const v = implied(e); if (v > f) { f = v; drv = e.from; } else if (v === f && v > 0 && !drv) drv = e.from; });
     s.FAZdep = f; s.driver = drv;
-    const it = M.byId.get(id); const mi = it.minStart ? cal.fromStr(it.minStart) : 0;
+    const it = M.byId.get(id); const mi = it.minStart ? cal.fromStr(it.minStart) + (cal.U > 1 ? Math.min(+it.minOff || 0, cal.U - .25) : 0) : 0;
     if (p.freeMove && it.pin && it.minStart) { s.pinned = true; s.conflict = mi < f; s.constrained = mi > f; f = mi; }
     else { s.constrained = mi > f; if (mi > f) f = mi; }
     s.FAZ = f; s.FEZ = f + s.D;
@@ -1961,11 +2009,16 @@ function recompute() {
 }
 function isHidden(id) { const M = state.M; let p = M.byId.get(id)?.parent; while (p) { const it = M.byId.get(p); if (!it) break; if (it.collapsed) return true; p = it.parent; } return false; }
 function visibleFlat() { return state.M.flat.filter(it => !isHidden(it.id)); }
+function visibleGanttFlat() { return state.M.gflat.filter(it => !isHidden(it.id)); }
+// Reihenfolge der Zeilen in der aktuellen Ansicht (Gantt kann eine eigene haben)
+function viewFlat() { return settings.view === 'gantt' ? visibleGanttFlat() : visibleFlat(); }
 function descCount(id) { let n = 0; (state.M.kids.get(id) || []).forEach(k => { n += 1 + descCount(k.id); }); return n; }
 const itemById = id => state.M.byId.get(id);
 const unit = () => project.unit === 'h' ? 'h' : LANG === 'en' ? (project.workdaysOnly ? 'WD' : 'd') : (project.workdaysOnly ? 'AT' : 'T');
 const fmtN = v => project.unit === 'h' ? fmtH(+v || 0) : String(v);
 const fmtDur = d => fmtN(d) + ' ' + unit();
+// Start mit Uhrzeit-Versatz im Arbeitstag, z. B. „Mo 16.11. · +3 h“
+const fmtStartAt = i => { const c = state.cal, o = c.offOf(i); return fmtDateWd(c.wd(i)) + (o > 0 ? ' · +' + fmtH(o) + ' h' : ''); };
 function info(id) {
   const { M, SC, cal } = state;
   let s, leaf = false, it = null;
@@ -2375,7 +2428,7 @@ const ganttPPD = mode => mode === 'hour' ? 34 * dayHours() : PPD[mode] || PPD.da
 function ganttLayout(f, showResp, compact, interactive, colSet) {
   const { M } = state; const small = f * .9, indent = 14, nameMax = 300;
   const rows = [Object.assign(info('__root'), { lv: 0, code: '0', name: project.name, resp: project.manager || '', hasKids: false })];
-  (interactive ? visibleFlat() : M.flat).forEach(it => rows.push(Object.assign(info(it.id), { lv: M.level.get(it.id), code: M.code.get(it.id), name: it.name, resp: workStr(it), hasKids: (M.kids.get(it.id) || []).length > 0, collapsed: !!it.collapsed })));
+  (interactive ? visibleGanttFlat() : M.gflat).forEach(it => rows.push(Object.assign(info(it.id), { lv: M.level.get(it.id), code: M.code.get(it.id), name: it.name, resp: workStr(it), hasKids: (M.kids.get(it.id) || []).length > 0, collapsed: !!it.collapsed })));
   rows.forEach(r => {
     r.wt = r.sum ? 600 : 400;
     r.lines = wrap(r.name || tr('Ohne Bezeichnung'), nameMax - r.lv * indent, f, r.wt);
@@ -4744,10 +4797,12 @@ function renderToolbar() {
 function openViewPop(btn) {
   const p = $('#viewPop'), v = settings.view;
   if (!p.hidden) { p.hidden = true; return; }
-  p.innerHTML = `<div class="pop-h">Im Diagramm anzeigen</div>` + VIEW_OPTS[v].map(([k, l]) => `<label class="popchk"><input type="checkbox" data-opt="${v}.${k}"${settings[v][k] ? ' checked' : ''}>${l}</label>`).join('');
+  p.innerHTML = `<div class="pop-h">Im Diagramm anzeigen</div>` + VIEW_OPTS[v].map(([k, l]) => `<label class="popchk"><input type="checkbox" data-opt="${v}.${k}"${settings[v][k] ? ' checked' : ''}>${l}</label>`).join('')
+    + (v === 'gantt' ? `<div class="pop-h" style="margin-top:.5rem">${tr('Reihenfolge im Gantt')}</div><label class="popchk"><input type="checkbox" data-gsync${project.ganttSync ? ' checked' : ''}>${tr('Mit PSP koppeln (Nummern ändern sich mit)')}</label><div class="pop-acts"><button class="btn" data-gord="sort" title="${tr('Jede Ebene nach Startdatum sortieren. Die PSP-Nummern bleiben gleich.')}">${tr('Nach Start sortieren (Treppe)')}</button><button class="btn" data-gord="reset"${project.ganttOrder && !project.ganttSync ? '' : ' disabled'} title="${tr('Wieder so sortieren wie im PSP')}">${tr('Wie im PSP')}</button><button class="btn" data-gord="psp"${project.ganttOrder && !project.ganttSync ? '' : ' disabled'} title="${tr('PSP-Nummern an die Gantt-Reihenfolge anpassen')}">${tr('PSP danach nummerieren')}</button></div><small class="hint" style="display:block;max-width:260px;padding:.3rem .6rem .4rem">${tr(project.ganttSync ? 'Gekoppelt: Zeilen im Gantt ziehen ändert auch die Reihenfolge und Nummern im PSP.' : 'Zeilen im Gantt ziehen sortiert nur den Gantt um. Die PSP-Nummern ändern sich erst, wenn du einen Vorgang unter einen anderen Oberpunkt ziehst.')}</small>` : '');
   const r = btn.getBoundingClientRect(); p.hidden = false;
   p.style.left = clamp(r.left, 8, innerWidth - p.offsetWidth - 8) + 'px'; p.style.top = (r.bottom + 6) + 'px';
-  $$('input', p).forEach(i => i.onchange = () => { const [o, k] = i.dataset.opt.split('.'); settings[o][k] = i.checked; saveSettings(); renderDiagram(); });
+  $$('input', p).forEach(i => i.onchange = () => { if (i.hasAttribute('data-gsync')) { p.hidden = true; setGanttSync(i.checked); return; } const [o, k] = i.dataset.opt.split('.'); settings[o][k] = i.checked; saveSettings(); renderDiagram(); });
+  $$('[data-gord]', p).forEach(b => b.onclick = () => { p.hidden = true; const a = b.dataset.gord; if (a === 'sort') ganttSortByStart(); else if (a === 'reset') ganttResetOrder(); else ask(tr('Die PSP-Nummern werden an die Reihenfolge im Gantt angepasst. Das ändert die Nummern im PSP, Gantt und Netzplan.'), [['Abbrechen'], ['Umnummerieren', 'primary', ganttOrderToPsp]], tr('PSP umnummerieren')); });
 }
 function scrollToToday() {
   const g = state.gv; if (!g) return; const t = today(); const c = $('#canvas');
@@ -4769,7 +4824,7 @@ function renderTable() {
   let h = `<table class="grid"><thead><tr><th>PSP-Code</th><th>Bezeichnung</th><th>${tr('Dauer')}${project.unit === 'h' ? ' (h)' : ''}</th><th><span class="hint" title="z. B. 1.2 · mehrere mit Komma · Typen: EA (Normalfolge), AA, EE, AE · Zeitabstand: 1.2+2">Vorgänger</span></th><th><span class="hint" title="${tr('Mit Stunden: Lea K. 4h, Tim R. 6h')}">${tr(project.unit === 'h' ? 'Zuständig (Stunden)' : 'Verantwortlich')}</span></th><th>%</th><th>Anfang</th><th>Ende</th><th title="Gesamtpuffer">GP</th></tr></thead><tbody>`;
   const ri = info('__root');
   h += `<tr class="root sum${state.sel === '__root' ? ' sel' : ''}" data-id="__root"><td class="c-code"><span class="grip-sp"></span>0</td><td><input class="in name w-name" data-f="pname" value="${esc(project.name)}" aria-label="Projektname"></td><td><span class="calc" data-c="dur">${fmtDur(ri.s.D)}</span></td><td><span class="calc">–</span></td><td><input class="in w-resp" data-f="pmanager" value="${esc(project.manager || '')}" placeholder="Projektleitung"></td><td><span class="calc" data-c="pct">${ri.progress}</span></td><td><span class="calc" data-c="start">${ri.t0}</span></td><td><span class="calc" data-c="end">${ri.t1}</span></td><td></td></tr>`;
-  visibleFlat().forEach(it => {
+  viewFlat().forEach(it => {
     const inf = info(it.id), lv = M.level.get(it.id), leaf = inf.leaf;
     const tg = leaf ? '<span class="tg"></span>' : `<button class="tg" data-tg="${it.id}" title="${it.collapsed ? 'Ausklappen' : 'Einklappen'}">${it.collapsed ? '▸' : '▾'}</button>`;
     h += `<tr class="${leaf ? '' : 'sum'}${state.sel === it.id ? ' sel' : ''}" data-id="${it.id}">`;
@@ -4845,7 +4900,7 @@ function deleteItem(id) {
   if (!id || id === '__root') return; const M = state.M; const it = itemById(id); if (!it) return;
   const del = new Set(); const coll = x => { del.add(x); (M.kids.get(x) || []).forEach(k => coll(k.id)); }; coll(id);
   const go = () => {
-    const flat = visibleFlat(); const idx = flat.findIndex(x => x.id === id);
+    const flat = viewFlat(); const idx = flat.findIndex(x => x.id === id);
     const next = flat.slice(0, idx).reverse().find(x => !del.has(x.id)) || flat.find(x => !del.has(x.id));
     state.sel = next ? next.id : '__root'; state.selEdge = null;
     commit(() => { project.items = project.items.filter(i => !del.has(i.id)); project.items.forEach(i => i.deps = i.deps.filter(d => !del.has(d.id))); });
@@ -4884,6 +4939,61 @@ function moveItem(id, tid, zone) {
   if (dropped) toast(tr('{0} Verknüpfung(en) entfernt, weil daraus eine Teilaufgabe wurde.', dropped));
   requestAnimationFrame(revealSelected);
 }
+/* ---------- Eigene Reihenfolge im Gantt (PSP-Codes bleiben gleich) ---------- */
+// Ziehen im Gantt bzw. in der Tabelle neben dem Gantt: innerhalb derselben Ebene nur die Anzeige umsortieren,
+// sonst (anderer Oberpunkt oder „unter“) ganz normal im PSP verschieben.
+function dropItem(id, tid, zone) {
+  const it = itemById(id), tg = tid === '__root' ? null : itemById(tid);
+  if (settings.view === 'gantt' && !project.ganttSync && it && tg && zone !== 'child' && (it.parent || null) === (tg.parent || null)) return ganttReorder(id, tid, zone);
+  moveItem(id, tid, zone);
+}
+function ganttReorder(id, tid, zone) {
+  if (id === tid) { renderDiagram(); return; }
+  const order = state.M.gflat.map(i => i.id).filter(x => x !== id);
+  const ti = order.indexOf(tid); if (ti < 0) { renderDiagram(); return; }
+  order.splice(zone === 'before' ? ti : ti + 1, 0, id);
+  state.sel = id;
+  commit(() => project.ganttOrder = order);
+  if (!state.ganttHint) { state.ganttHint = true; toast('Nur im Gantt umsortiert, die PSP-Nummern bleiben gleich.'); }
+  requestAnimationFrame(revealSelected);
+}
+function ganttShift(id, dir) {
+  const it = itemById(id); if (!it) return;
+  if (project.ganttSync) { const sibs = state.M.kids.get(it.parent || null), i = sibs.indexOf(it), other = sibs[i + dir]; if (other) { const items = project.items; commit(() => { const a = items.indexOf(it), b = items.indexOf(other); items[a] = other; items[b] = it; }); requestAnimationFrame(revealSelected); } return; }
+  const sibs = state.M.gflat.filter(x => (x.parent || null) === (it.parent || null)); const i = sibs.indexOf(it), other = sibs[i + dir];
+  if (!other) return;
+  ganttReorder(id, other.id, dir < 0 ? 'before' : 'after');
+}
+// Treppe: Vorgänge jeder Ebene nach Start (dann Ende) sortieren
+function ganttSortByStart() {
+  const M = state.M, pspIdx = new Map(M.flat.map((x, i) => [x.id, i]));
+  const key = id => { const s = M.isLeaf(id) ? state.SC.S.get(id) : state.SC.sum.get(id); return s ? [s.FAZ, s.FEZ] : [0, 0]; };
+  const out = [];
+  const walk = par => [...M.kids.get(par)].sort((a, b) => { const ka = key(a.id), kb = key(b.id); return ka[0] - kb[0] || ka[1] - kb[1] || pspIdx.get(a.id) - pspIdx.get(b.id); }).forEach(x => { out.push(x.id); walk(x.id); });
+  walk(null);
+  if (project.ganttSync) { const pos = new Map(out.map((x, i) => [x, i])); commit(() => project.items.sort((a, b) => pos.get(a.id) - pos.get(b.id))); toast('Nach Startdatum sortiert. Gekoppelt: Die PSP-Nummern wurden angepasst.'); return; }
+  commit(() => project.ganttOrder = out);
+  toast('Gantt nach Startdatum sortiert. Die PSP-Nummern bleiben gleich.');
+}
+// Kopplung an/aus: An übernimmt die aktuelle Gantt-Reihenfolge in den PSP (Nummern ändern sich ab dann mit)
+function setGanttSync(on) {
+  on = !!on; if (on === !!project.ganttSync) return;
+  const pos = new Map(state.M.gflat.map((x, i) => [x.id, i]));
+  commit(() => { if (on) { if (project.ganttOrder) project.items.sort((a, b) => pos.get(a.id) - pos.get(b.id)); project.ganttSync = true; delete project.ganttOrder; } else delete project.ganttSync; });
+  toast(on ? 'Gantt und PSP sind gekoppelt: Umsortieren im Gantt ändert die PSP-Nummern.' : 'Gantt und PSP sind getrennt: Umsortieren im Gantt lässt die PSP-Nummern in Ruhe.');
+}
+function ganttResetOrder() {
+  if (!project.ganttOrder) { toast('Der Gantt zeigt schon die Reihenfolge aus dem PSP.'); return; }
+  commit(() => { delete project.ganttOrder; });
+  toast('Gantt zeigt wieder die Reihenfolge aus dem PSP.');
+}
+// PSP so umnummerieren, wie der Gantt gerade sortiert ist (bewusst, auf Wunsch)
+function ganttOrderToPsp() {
+  if (!project.ganttOrder) { toast('Der Gantt zeigt schon die Reihenfolge aus dem PSP.'); return; }
+  const pos = new Map(state.M.gflat.map((x, i) => [x.id, i]));
+  commit(() => { project.items.sort((a, b) => pos.get(a.id) - pos.get(b.id)); delete project.ganttOrder; });
+  toast('PSP-Nummern an die Gantt-Reihenfolge angepasst.');
+}
 function toggleCollapse(id, val) {
   const it = itemById(id); if (!it || state.M.isLeaf(id)) return;
   it.collapsed = val ?? !it.collapsed; saveProject();
@@ -4915,8 +5025,10 @@ function applyMove(id, nf) {
   const it = itemById(id); if (!it) return; const inf = info(id), s = inf.s, cal = state.cal;
   const days = nf - s.FAZ;
   // Prüfung aus: Vorgang landet genau dort, wo er hingezogen wurde (auch vor seinen Vorgängern)
+  const off = cal.offOf(nf);
+  const setStart = () => { it.minStart = cal.toStr(nf); if (off > 0) it.minOff = off; else delete it.minOff; };
   if (project.freeMove) {
-    commit(() => { it.minStart = cal.toStr(nf); it.pin = true; });
+    commit(() => { setStart(); it.pin = true; });
     const s2 = state.SC.S.get(id);
     if (s2 && s2.conflict) toast(tr('Startet vor dem Ende eines Vorgängers. Die Verknüpfung ist rot gestrichelt markiert.'));
     return;
@@ -4924,11 +5036,11 @@ function applyMove(id, nf) {
   if (nf <= s.FAZdep) {
     if (nf < s.FAZdep && days < 0) { const dr = s.driver ? itemById(s.driver) : null; toast(dr ? tr('Früher geht nicht: Erst muss „{0}“ fertig sein. Ändere dafür die Vorgänger.', state.M.code.get(s.driver) + ' ' + dr.name) : 'Früher geht nicht: Der Vorgang beginnt schon zum Projektstart.'); }
     if (!it.minStart) { renderDiagram(); return; }
-    commit(() => it.minStart = '');
+    commit(() => { it.minStart = ''; delete it.minOff; });
     return;
   }
-  commit(() => { it.minStart = cal.toStr(nf); it.pin = false; });
-  toast(tr('Frühester Start: {0}. Rechtsklick → „Fixtermin entfernen“ setzt ihn zurück.', fmtDateWd(cal.wd(nf))));
+  commit(() => { setStart(); it.pin = false; });
+  toast(tr('Frühester Start: {0}. Rechtsklick → „Fixtermin entfernen“ setzt ihn zurück.', fmtStartAt(nf)));
 }
 function applyResize(id, D) {
   const it = itemById(id); if (!it) return;
@@ -5068,7 +5180,7 @@ function nodeMenu(id, x, y) {
   L.push({ label: 'Einfügen', kbd: 'Strg+V', disabled: !state.clip, fn: () => pasteItems(root ? null : id, state.clip) });
   if (!root && !leaf) L.push({ label: it.collapsed ? 'Ausklappen' : 'Einklappen', kbd: 'Leertaste', fn: () => toggleCollapse(id) });
   if (leaf) L.push({ label: +it.duration === 0 ? 'In Arbeitspaket umwandeln' : 'In Meilenstein umwandeln', fn: () => commit(() => it.duration = +it.duration === 0 ? 1 : 0) });
-  if (leaf && it.minStart) L.push({ label: 'Fixtermin entfernen', fn: () => commit(() => it.minStart = '') });
+  if (leaf && it.minStart) L.push({ label: 'Fixtermin entfernen', fn: () => commit(() => { it.minStart = ''; delete it.minOff; }) });
   if (!root) L.push({ html: '<small>Farbe</small>' + colorRow(it.color), bind: m => $$('[data-col]', m).forEach(b => b.onclick = () => { m.hidden = true; commit(() => it.color = b.dataset.col); }) });
   if (!root) { L.push('-'); L.push({ label: 'Löschen', kbd: 'Entf', danger: true, fn: () => deleteItem(id) }); }
   showMenu(x, y, L);
@@ -5164,11 +5276,14 @@ function moveDrag(d, e) {
   if (d.kind === 'bar' || d.kind === 'resize') {
     const g = state.gv, cal = state.cal, inf = info(d.id), hm = cal.U > 1, dx = x - d.x0;
     if (d.kind === 'bar') {
-      // Verschieben setzt einen Fixtermin auf einen Tag (bei Stundenplanung: Tagesanfang)
-      const nf = cal.idxAt(g.posAt(g.X(inf.p0) + dx), inf.ms && !hm ? 1 : cal.U); d.days = nf - inf.s.FAZ; d.nf = nf;
+      // Verschieben setzt einen Fixtermin. Bei Stundenplanung im Raster von ¼, ½ oder 1 Stunde, je nachdem,
+      // wie breit eine Stunde gerade ist; Umschalt hält beim ganzen Tag, Alt erlaubt immer ¼ Stunde.
+      const pxH = hm ? g.ppd / cal.U * (state.zoom.gantt || 1) : 0;
+      const step = !hm ? 1 : e.shiftKey ? cal.U : e.altKey ? .25 : ([.25, .5, 1].find(s => s * pxH >= 4) || cal.U);
+      const nf = cal.idxAt(g.posAt(g.X(inf.p0) + dx), inf.ms && !hm ? 1 : step); d.days = nf - inf.s.FAZ; d.nf = nf;
       const np = inf.ms ? cal.endAt(nf) : cal.pos(nf);
       if (d.g) d.g.setAttribute('transform', `translate(${g.X(np) - g.X(inf.p0)},0)`);
-      showTip(e.clientX, e.clientY, `<b>${esc(inf.it.name)}</b><div class="tt-s">${tr(inf.ms ? 'Termin' : 'Start')}: ${fmtDateWd(inf.ms ? cal.dayEnd(nf) : cal.wd(nf))}</div>`);
+      showTip(e.clientX, e.clientY, `<b>${esc(inf.it.name)}</b><div class="tt-s">${tr(inf.ms ? 'Termin' : 'Start')}: ${inf.ms ? fmtDateWd(cal.dayEnd(nf)) : fmtStartAt(nf)}</div>`);
     } else {
       // Dauer ändern: bei Stundenplanung in halben Stunden
       const hz = settings.gantt.zoom === 'hour';
@@ -5204,7 +5319,7 @@ function endDrag(d) {
   else if (d.kind === 'resize') { if (!d.days) renderDiagram(); else if (d.H != null) setHours(d.id, d.H); else applyResize(d.id, d.D); }
   else if (d.kind === 'netrow') applyNetRow(d.id, d.dy || 0);
   else if (d.kind === 'link') { d.line.remove(); if (d.target) addDep(d.id, d.target); else renderDiagram(); }
-  else if (d.kind === 'struct') { const dr = d.drop; if (dr && !dr.invalid) moveItem(d.id, dr.tid, dr.zone); else renderDiagram(); }
+  else if (d.kind === 'struct') { const dr = d.drop; if (dr && !dr.invalid) dropItem(d.id, dr.tid, dr.zone); else renderDiagram(); }
   placeQbar();
 }
 function bindCanvas() {
@@ -5333,13 +5448,13 @@ function canvasKeys(e) {
   if (ctrl && k.toLowerCase() === 'x') { if (id !== '__root') { e.preventDefault(); copyItem(id); deleteItem(id); } return true; }
   if (ctrl && k.toLowerCase() === 'v') { e.preventDefault(); pasteItems(id === '__root' ? null : id, state.clip); return true; }
   if (ctrl) return false;
-  if (e.altKey && k.startsWith('Arrow')) { e.preventDefault(); if (id !== '__root') op({ ArrowLeft: 'outdent', ArrowRight: 'indent', ArrowUp: 'up', ArrowDown: 'down' }[k]); return true; }
+  if (e.altKey && k.startsWith('Arrow')) { e.preventDefault(); if (id !== '__root' && settings.view === 'gantt' && (k === 'ArrowUp' || k === 'ArrowDown')) ganttShift(id, k === 'ArrowUp' ? -1 : 1); else if (id !== '__root') op({ ArrowLeft: 'outdent', ArrowRight: 'indent', ArrowUp: 'up', ArrowDown: 'down' }[k]); return true; }
   if (k === 'F2') { e.preventDefault(); startRename(id); return true; }
   if (k === 'Enter' || k === 'Insert') { e.preventDefault(); if (id === '__root') createItem('child', null); else createItem('after', id); return true; }
   if (k === 'Tab') { e.preventDefault(); if (e.shiftKey) { if (id !== '__root') op('outdent'); } else createItem('child', id === '__root' ? null : id); return true; }
   if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); deleteItem(id); return true; }
   if (k === ' ') { e.preventDefault(); if (id !== '__root') toggleCollapse(id); return true; }
-  if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const L = ['__root', ...visibleFlat().map(i => i.id)]; const i = L.indexOf(id); selectId(L[clamp(i + (k === 'ArrowDown' ? 1 : -1), 0, L.length - 1)]); revealSelected(); return true; }
+  if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const L = ['__root', ...viewFlat().map(i => i.id)]; const i = L.indexOf(id); selectId(L[clamp(i + (k === 'ArrowDown' ? 1 : -1), 0, L.length - 1)]); revealSelected(); return true; }
   if (k === 'ArrowLeft') { e.preventDefault(); const it = itemById(id); if (it && !M.isLeaf(id) && !it.collapsed) toggleCollapse(id, true); else { selectId(it?.parent || '__root'); revealSelected(); } return true; }
   if (k === 'ArrowRight') { e.preventDefault(); const it = itemById(id); const kids = M.kids.get(id === '__root' ? null : id) || []; if (it && it.collapsed) toggleCollapse(id, false); else if (kids[0]) { selectId(kids[0].id); revealSelected(); } return true; }
   if (k.length === 1 && !e.altKey) { e.preventDefault(); startRename(id, k); return true; }
@@ -5366,6 +5481,7 @@ function op(kind) {
     if (!it.parent) { toast('Der Vorgang liegt schon auf der obersten Ebene.'); return; }
     const pa = M.byId.get(it.parent);
     commit(() => { items.splice(idx, 1); it.parent = pa.parent || null; const pi = items.indexOf(pa); items.splice(pi + 1, 0, it); });
+  } else if ((kind === 'up' || kind === 'down') && settings.view === 'gantt') { ganttShift(id, kind === 'up' ? -1 : 1); return;
   } else if (kind === 'up' || kind === 'down') {
     const other = sibs[si + (kind === 'up' ? -1 : 1)]; if (!other) return;
     commit(() => { const a = items.indexOf(it), b = items.indexOf(other); items[a] = other; items[b] = it; });
@@ -5442,7 +5558,7 @@ function bindTable() {
     showDropInd(td.drop, td.name);
     const wr = wrap.getBoundingClientRect(); if (e.clientY < wr.top + 40) wrap.scrollTop -= 8; else if (e.clientY > wr.bottom - 30) wrap.scrollTop += 8;
   });
-  const endT = () => { if (!td) return; const d = td.drop, id = td.id; td = null; document.body.classList.remove('dragging'); $('#ghost').hidden = true; $('#dropInd').hidden = true; if (d && !d.invalid) moveItem(id, d.tid, d.zone); };
+  const endT = () => { if (!td) return; const d = td.drop, id = td.id; td = null; document.body.classList.remove('dragging'); $('#ghost').hidden = true; $('#dropInd').hidden = true; if (d && !d.invalid) dropItem(id, d.tid, d.zone); };
   wrap.addEventListener('pointerup', endT); wrap.addEventListener('pointercancel', endT);
   $$('.panel-head [data-op]').forEach(b => b.onclick = () => op(b.dataset.op));
 }
@@ -5488,7 +5604,7 @@ function inspItem(id) {
     const auto = project.unit === 'h' && (it.work || []).some(w => w.h > 0);
     h += ifield('Dauer', `<div class="stepper"><button data-ia="dur-" aria-label="Kürzer"${auto ? ' disabled' : ''}>−</button><input type="text" data-k="duration" value="${fmtN(it.duration)}" inputmode="decimal" aria-label="Dauer"${auto ? ' disabled' : ''}><button data-ia="dur+" aria-label="Länger"${auto ? ' disabled' : ''}>+</button><span class="unit-l">${tr(durUnitLabel())}</span></div><small class="hint">${tr(auto ? 'Ergibt sich aus den Stunden pro Person.' : project.unit === 'h' ? '0 = Meilenstein · 4,5 = 4,5 Stunden · „2d“ = 2 Tage' : '0 = Meilenstein · „2w“ = 2 Wochen · „3h“ = 3 Stunden')}</small>`);
     const drv = s.driver ? M.code.get(s.driver) : null;
-    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div>${project.freeMove && it.minStart ? `<label class="chip" style="justify-self:start;margin-top:.35rem"><input type="checkbox" data-k="pin"${it.pin ? ' checked' : ''}>${tr('Fester Start (Vorgänger ignorieren)')}</label>` : ''}<small class="hint">${s.pinned ? tr(s.conflict ? 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.' : 'Fester Start: Vorgänger werden ignoriert.') : tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
+    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${project.unit === 'h' && it.minStart ? `<input type="number" data-k="minOff" min="0" max="${project.hpd - .25}" step="0.25" value="${+it.minOff || 0}" style="width:4.2rem" title="${tr('Start nach so vielen Stunden im Arbeitstag (0 = Tagesbeginn)')}" aria-label="${tr('Startzeit im Arbeitstag')}"><span class="unit-l">h</span>` : ''}${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div>${project.freeMove && it.minStart ? `<label class="chip" style="justify-self:start;margin-top:.35rem"><input type="checkbox" data-k="pin"${it.pin ? ' checked' : ''}>${tr('Fester Start (Vorgänger ignorieren)')}</label>` : ''}<small class="hint">${s.pinned ? tr(s.conflict ? 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.' : 'Fester Start: Vorgänger werden ignoriert.') : tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
     let dl = it.deps.map(d => { const c = M.code.get(d.id); const nm = M.byId.get(d.id)?.name || ''; return `<div class="dep" data-dep="${d.id}"><span class="badge">${c}</span><span class="nm" title="${esc(nm)}">${esc(nm)}</span><select data-dk="type" title="Art der Verknüpfung">${DEP_TYPES.map(([t, l]) => `<option value="${t}"${d.type === t ? ' selected' : ''} title="${tr(l)}">${depCode(t)}</option>`).join('')}</select><input type="number" step="${project.unit === 'h' ? .25 : 1}" data-dk="lag" value="${d.lag}" title="${tr(project.unit === 'h' ? 'Zeitabstand in Stunden' : 'Zeitabstand in Tagen')}" aria-label="Zeitabstand"><button class="btn icon ghost" data-ia="rmdep" title="Verknüpfung entfernen">${ICON.x}</button></div>`; }).join('');
     const cand = SC.leaves.filter(x => x.id !== id && !it.deps.some(d => d.id === x.id));
     dl += `<select data-ia="adddep" aria-label="Vorgänger hinzufügen"><option value="">+ Vorgänger hinzufügen …</option>${cand.map(x => `<option value="${x.id}">${M.code.get(x.id)}  ${esc(x.name)}</option>`).join('')}</select>`;
@@ -5559,6 +5675,7 @@ function bindInspector() {
     if (k === 'duration' && it) { const hv = hoursInput(t.value); if (hv != null) return void setHours(it.id, hv); const D = parseDur(t.value); if (D == null) { toast('Bitte eine Zahl eingeben, z. B. 3 oder 2w.', true); t.value = it.duration; return; } commit(() => it.duration = D); }
     else if (k === 'minStart' && it) commit(() => { it.minStart = Number.isFinite(toDay(t.value)) ? t.value : ''; if (project.freeMove && it.minStart) it.pin = true; });
     else if (k === 'pin' && it) commit(() => it.pin = t.checked);
+    else if (k === 'minOff' && it) commit(() => { it.minOff = Math.max(0, +String(t.value).replace(',', '.') || 0); });
     else if (k === 'hpd') { const v = clamp(Math.round(+t.value || 8), 1, 24); commit(() => project.hpd = v); }
     else if (t.dataset.wk && it) { const w = readWork(t.closest('.work')); setTimeout(() => commit(() => { it.work = w.filter(x => x.n); it.resp = it.work.map(x => x.n).join(', '); }), 0); }
     else if (k === 'pstart') { if (Number.isFinite(toDay(t.value))) commit(() => project.start = t.value); }
@@ -5576,7 +5693,7 @@ function bindInspector() {
     const a = b.dataset.ia;
     if (a === 'close') { settings.inspector = false; saveSettings(); renderInspector(); renderToolbar(); toast('Eigenschaften ausgeblendet. Über das Symbol oben rechts holst du sie zurück.'); }
     else if ((a === 'dur-' || a === 'dur+') && it) commit(() => it.duration = Math.max(0, (+it.duration || 0) + (a === 'dur+' ? 1 : -1)));
-    else if (a === 'clearMin' && it) commit(() => it.minStart = '');
+    else if (a === 'clearMin' && it) commit(() => { it.minStart = ''; delete it.minOff; });
     else if (a === 'unit:d' || a === 'unit:h') setUnit(a.slice(5));
     else if (a === 'calendar') openWorkCal();
     else if (a === 'addwork' && it) { const box = b.closest('.work'), w = readWork(box); if (w.some(x => !x.n)) { $('.wrow:last-of-type [data-wk="n"]', box)?.focus(); return; } const row = document.createElement('div'); row.className = 'wrow'; row.innerHTML = `<input type="text" data-wk="n" list="respList" placeholder="${tr('Name')}" aria-label="${tr('Name')}"><input type="text" inputmode="decimal" data-wk="h" placeholder="0" aria-label="${tr('Stunden')}"><span class="wu">h</span><button class="btn icon ghost" data-ia="rmwork" title="${tr('Person entfernen')}">${ICON.x}</button>`; box.insertBefore(row, b); row.querySelector('input').focus(); }
@@ -5792,8 +5909,9 @@ function menuItems(key) {
     { label: chk(!!settings.inspector, 'Eigenschaften'), disabled: !plan || v === 'cost', fn: () => setLayout('inspector', !settings.inspector) }];
   if (key === 'help') return [
     { label: tr('Kurzanleitung und Tastenkürzel'), kbd: '?', fn: () => openModal('helpModal') },
+    { label: tr('Quellcode auf GitHub'), fn: () => window.open(APP_SOURCE, '_blank', 'noopener') },
     { label: tr('Hinweise wieder anzeigen'), fn: () => { settings.hints = {}; saveSettings(); renderEmpty(); renderHint(); toast(tr('Die Hinweise werden wieder angezeigt.')); } }, '-',
-    { label: tr('Über {0}', APP_NAME), kbd: 'v' + APP_VERSION, fn: () => ask(tr('Version {0}', APP_VERSION) + '\n\n' + tr('{0} ist ein Projektplanungs-Tool, das komplett im Browser läuft. Alles wird nur in diesem Browser gespeichert und nirgends hochgeladen. Es funktioniert offline und lässt sich als App installieren.', APP_NAME), [['OK', 'primary']], tr('Über {0}', APP_NAME)) }];
+    { label: tr('Über {0}', APP_NAME), kbd: 'v' + APP_VERSION, fn: () => ask(tr('Version {0}', APP_VERSION) + '\n\n' + tr('{0} ist ein Projektplanungs-Tool, das komplett im Browser läuft. Alles wird nur in diesem Browser gespeichert und nirgends hochgeladen. Es funktioniert offline und lässt sich als App installieren.', APP_NAME) + '\n\n' + tr('{0} ist kostenlos und darf nie kommerziell genutzt werden (PolyForm Noncommercial 1.0.0). Privat, in Schule, Ausbildung, Studium und gemeinnützigen Einrichtungen ist es frei nutzbar.', APP_NAME) + '\n' + APP_SOURCE, [['Quellcode', '', () => window.open(APP_SOURCE, '_blank', 'noopener')], ['OK', 'primary']], tr('Über {0}', APP_NAME)) }];
   return [];
 }
 function openMenubar(btn) {
@@ -5913,7 +6031,7 @@ function settingDefs() {
     { sec: 'general', k: 'general.lang', t: 'Sprache / Language', d: 'Sprache der Oberfläche und der Beispieltexte.', type: 'enum', opts: [['de', 'Deutsch'], ['en', 'English']], get: () => s.lang, set: v => setLang(v) },
     { sec: 'general', k: 'general.hints', t: 'Hinweise', d: tr('Tipps, die du geschlossen hast, wieder anzeigen. Gerade geschlossen: {0}.', Object.keys(s.hints || {}).length), type: 'button', label: 'Hinweise wieder anzeigen', disabled: !Object.keys(s.hints || {}).length, run: () => { s.hints = {}; saveSettings(); renderHint(); renderEmpty(); toast(tr('Die Hinweise werden wieder angezeigt.')); } },
     { sec: 'general', k: 'general.backup', t: 'Sicherung', d: 'Alle Projekte in einer Datei sichern, z. B. um sie auf ein anderes Gerät mitzunehmen.', type: 'button', label: 'Alle Projekte als Datei sichern', run: backupAll },
-    { sec: 'general', k: 'general.version', t: 'Version', d: tr('{0} {1}', APP_NAME, APP_VERSION), type: 'html', html: () => '' },
+    { sec: 'general', k: 'general.version', t: 'Version und Lizenz', d: tr('{0} {1} · für immer kostenlos, nur für nicht-kommerzielle Zwecke (PolyForm Noncommercial 1.0.0).', APP_NAME, APP_VERSION), type: 'html', html: () => `<a class="btn" href="${APP_SOURCE}" target="_blank" rel="noopener">${tr('Quellcode auf GitHub')}</a>` },
     { sec: 'general', k: 'general.install', t: 'Als App installieren', d: 'Danach startet die App wie ein Programm und funktioniert offline.', type: 'html', html: installHtml },
     // Darstellung
     { sec: 'look', k: 'look.theme', t: 'Farbschema', d: 'Hell, dunkel oder automatisch wie das Betriebssystem.', type: 'enum', opts: [['light', 'Hell'], ['dark', 'Dunkel'], ['system', 'Wie System']], get: () => s.theme, def: DEFAULTS.theme, set: v => { s.theme = v; saveSettings(); applyTheme(); renderDiagram(); } },
@@ -5936,6 +6054,7 @@ function settingDefs() {
     sOpt('psp', 'psp.mode', 'Darstellung', 'Mischform spart Platz, Baum zeigt die klassische Struktur.', 'enum', { opts: [['mixed', 'Mischform'], ['tree', 'Baum']] }),
     sOpt('gantt', 'gantt.zoom', 'Zeitskala', 'Wie fein die Zeitachse ist. „Stunde“ zeigt jede Arbeitsstunde als eigene Spalte.', 'enum', { opts: [['hour', 'Stunde'], ['day', 'Tag'], ['week', 'Woche'], ['month', 'Monat']] }),
     { sec: 'gantt', k: 'gantt.validate', t: 'Abhängigkeiten prüfen', d: 'Beim Verschieben darauf achten, dass ein Vorgang erst nach seinen Vorgängern startet. Ausgeschaltet schiebst du Vorgänge frei dorthin, wo du willst; verletzte Verknüpfungen werden rot gestrichelt angezeigt.', type: 'bool', get: () => !p.freeMove, def: true, set: v => commit(() => p.freeMove = !v), project: true },
+    { sec: 'gantt', k: 'gantt.sync', t: 'Reihenfolge mit PSP koppeln', d: 'An: Umsortieren im Gantt ändert auch die Reihenfolge und die Nummern im PSP. Aus: Der Gantt hat eine eigene Reihenfolge (z. B. als Treppe nach Startdatum), die PSP-Nummern bleiben gleich.', type: 'bool', get: () => !!p.ganttSync, def: false, set: v => setGanttSync(v), project: true },
     sOpt('cost', 'cost.currency', 'Währung', 'Währung für alle Beträge.', 'enum', { opts: Object.keys(CCUR).map(c => [c, `${c} (${CCUR[c]})`]), get: () => C.currency || 'EUR', def: 'EUR', set: v => commit(() => p.cost.currency = v), project: true }),
     sOpt('cost', 'cost.defRate', 'Standard-Stundensatz', 'Gilt für alle Personen ohne eigenen Stundensatz.', 'number', { min: 0, get: () => C.defRate ?? 50, def: 50, set: v => commit(() => p.cost.defRate = Math.max(0, +v || 0)), project: true }),
     sOpt('cost', 'cost.hpd', 'Stunden pro Tag (Kosten)', 'Rechnet Tage in Stunden um, wenn bei einem Arbeitspaket keine Stunden eingetragen sind.', 'number', { min: 1, max: 24, get: () => C.hpd ?? 8, def: 8, set: v => commit(() => p.cost.hpd = clamp(Math.round(+v || 8), 1, 24)), project: true, disabled: hm }),
@@ -7966,7 +8085,7 @@ function importData(d) {
   if (!$('#projModal').hidden) renderProjects();
 }
 function normalizeImport(d) {
-  return { version: 1, id: d.id || uid(), name: d.name || 'Projekt', manager: d.manager || '', start: Number.isFinite(toDay(d.start)) ? d.start : nextMondayISO(), workdaysOnly: d.workdaysOnly !== false, freeMove: !!d.freeMove, unit: d.unit, hpd: d.hpd, dayStart: d.dayStart, holidays: Array.isArray(d.holidays) ? d.holidays : [], items: d.items, risks: Array.isArray(d.risks) ? d.risks : [], diagrams: Array.isArray(d.diagrams) ? d.diagrams : [], sync: d.sync, cost: d.cost && typeof d.cost === 'object' ? d.cost : undefined, activeDiagram: d.activeDiagram || '', updated: d.updated };
+  return { version: 1, id: d.id || uid(), name: d.name || 'Projekt', manager: d.manager || '', start: Number.isFinite(toDay(d.start)) ? d.start : nextMondayISO(), workdaysOnly: d.workdaysOnly !== false, freeMove: !!d.freeMove, unit: d.unit, hpd: d.hpd, dayStart: d.dayStart, holidays: Array.isArray(d.holidays) ? d.holidays : [], weekdays: d.weekdays, workExtra: d.workExtra, ganttOrder: d.ganttOrder, ganttSync: d.ganttSync, items: d.items, risks: Array.isArray(d.risks) ? d.risks : [], diagrams: Array.isArray(d.diagrams) ? d.diagrams : [], sync: d.sync, cost: d.cost && typeof d.cost === 'object' ? d.cost : undefined, activeDiagram: d.activeDiagram || '', updated: d.updated };
 }
 async function syncFromIdb() {
   // localStorage wurde geleert: Einstellungen und geschlossene Hinweise aus IndexedDB zurückholen
@@ -8198,7 +8317,7 @@ function mgBuild(mineP, theirsP, res) {
 }
 
 /* ---------- Anzeige ---------- */
-const MG_FIELD = { name: 'Bezeichnung', duration: 'Dauer', deps: 'Vorgänger', resp: 'Verantwortlich', work: 'Zuständig und Stunden', progress: 'Fortschritt', minStart: 'Fixtermin', pin: 'Fester Start', color: 'Farbe', note: 'Notiz', parent: 'Übergeordnet', _after: 'Reihenfolge',
+const MG_FIELD = { name: 'Bezeichnung', duration: 'Dauer', deps: 'Vorgänger', resp: 'Verantwortlich', work: 'Zuständig und Stunden', progress: 'Fortschritt', minStart: 'Fixtermin', minOff: 'Startzeit', ganttOrder: 'Gantt-Reihenfolge', ganttSync: 'Reihenfolge mit PSP koppeln', pin: 'Fester Start', color: 'Farbe', note: 'Notiz', parent: 'Übergeordnet', _after: 'Reihenfolge',
   cause: 'Ursache', cat: 'Kategorie', p: 'Wahrscheinlichkeit', i: 'Auswirkung', strategy: 'Strategie', measure: 'Maßnahme', owner: 'Verantwortlich', status: 'Status', task: 'Vorgang', p2: 'Rest-Wahrscheinlichkeit', i2: 'Rest-Auswirkung',
   manager: 'Projektleitung', start: 'Projektstart', workdaysOnly: 'Nur Werktage', weekdays: 'Arbeitstage', workExtra: 'Extra-Arbeitstage', holidays: 'Freie Tage', unit: 'Zeitplan in', hpd: 'Stunden pro Tag', freeMove: 'Abhängigkeiten prüfen', currency: 'Währung', defRate: 'Standard-Stundensatz', ws: 'Arbeitsplatzkosten', years: 'Jahre', nwaScale: 'Skala',
   amount: 'Betrag', rec: 'Wiederkehrend', hours: 'Stunden', rate: 'Stundensatz', kind: 'Art', weight: 'Gewichtung', type: 'Typ', text: 'Text', x: 'Position X', y: 'Position Y', w: 'Breite', h: 'Höhe', from: 'Von', to: 'Nach', label: 'Beschriftung' };
