@@ -1,6 +1,6 @@
 # ProjectKit
 
-Version 1.5.0 · [PolyForm Noncommercial 1.0.0](LICENSE) · free forever, never commercial
+Version 1.5.1 · [PolyForm Noncommercial 1.0.0](LICENSE) · free forever, never commercial
 
 **English** · [Deutsch](#deutsch)
 

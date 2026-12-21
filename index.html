@@ -1059,7 +1059,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 /* js/00-core.js */
 /* Name der App: steht in index.html (<title> und <meta name="application-name">) */
 const APP_NAME = document.querySelector('meta[name="application-name"]')?.content || 'ProjectKit';
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const APP_LICENSE = 'PolyForm-Noncommercial-1.0.0', APP_SOURCE = 'https://github.com/itskayrah/Projectmanagementtool';
 /* =====================================================================
    Grundlagen
@@ -1131,6 +1131,7 @@ const EN = {
   'Neuer Vorgang danach (Enter)': 'New task after (Enter)', 'Umbenennen (F2 oder Doppelklick)': 'Rename (F2 or double-click)', 'Löschen (Entf)': 'Delete (Del)',
   'Umbenennen': 'Rename', 'Phase hinzufügen': 'Add phase', 'Unterpunkt hinzufügen': 'Add sub-item', 'Neuer Vorgang danach': 'New task after', 'Nachfolger anlegen und verknüpfen': 'Add and link successor',
   'Duplizieren': 'Duplicate', 'Kopieren': 'Copy', 'Einfügen': 'Paste', 'In Arbeitspaket umwandeln': 'Convert to work package', 'In Meilenstein umwandeln': 'Convert to milestone',
+  'Meilenstein auf {0} gesetzt. Rechtsklick → „Fixtermin entfernen“ setzt ihn ans Ende des Vorgängers zurück.': 'Milestone set to {0}. Right-click → "Remove start constraint" puts it back at the end of its predecessor.', 'Meilenstein-Termin: nur Markierung, Nachfolger und kritischer Pfad bleiben unverändert.': 'Milestone date: marker only, successors and critical path stay unchanged.', 'Meilenstein-Termin': 'Milestone date',
   'Fixtermin entfernen': 'Remove start constraint', 'Farbe': 'Colour', 'Strg+Enter': 'Ctrl+Enter', 'Strg+D': 'Ctrl+D', 'Strg+C': 'Ctrl+C', 'Strg+V': 'Ctrl+V', 'Leertaste': 'Space', 'Entf': 'Del', 'Doppelklick': 'Double-click',
   'Neuer Vorgang': 'New task', 'Alles ausklappen': 'Expand all', 'Nur Phasen zeigen': 'Show phases only', 'Ansicht einpassen': 'Fit view', 'Netzplan automatisch anordnen': 'Auto-arrange network',
   'Verknüpfung löschen': 'Delete link', 'Zeitabstand': 'Lag', 'Tage': 'days', 'Standardfarbe': 'Default colour',
@@ -1970,7 +1971,9 @@ function schedule(p, M, cal) {
     preds.get(id).forEach(e => { if (S.get(e.from).FEZ === undefined) return; const v = implied(e); if (v > f) { f = v; drv = e.from; } else if (v === f && v > 0 && !drv) drv = e.from; });
     s.FAZdep = f; s.driver = drv;
     const it = M.byId.get(id); const mi = it.minStart ? cal.fromStr(it.minStart) + (cal.U > 1 ? Math.min(+it.minOff || 0, cal.U - .25) : 0) : 0;
-    if (p.freeMove && it.pin && it.minStart) { s.pinned = true; s.conflict = mi < f; s.constrained = mi > f; f = mi; }
+    // Meilenstein mit eigenem Termin: nur Markierung, die Planung (Nachfolger, kritischer Pfad) bleibt unberührt
+    if (s.D === 0 && it.msPin && it.minStart) s.msAt = mi;
+    else if (p.freeMove && it.pin && it.minStart) { s.pinned = true; s.conflict = mi < f; s.constrained = mi > f; f = mi; }
     else { s.constrained = mi > f; if (mi > f) f = mi; }
     s.FAZ = f; s.FEZ = f + s.D;
   });
@@ -2025,11 +2028,11 @@ function info(id) {
   if (id === '__root') s = { FAZ: 0, FEZ: SC.E, D: SC.E, progress: SC.rootProgress };
   else { it = M.byId.get(id); leaf = M.isLeaf(id); s = leaf ? SC.S.get(id) : SC.sum.get(id); }
   if (!s) s = { FAZ: 0, FEZ: 0, D: 0 };
-  const ms = leaf && s.D === 0;
-  const start = ms ? cal.dayEnd(s.FAZ) : cal.wd(s.FAZ);
+  const ms = leaf && s.D === 0, mAt = ms && s.msAt != null ? s.msAt : s.FAZ;
+  const start = ms ? cal.dayEnd(mAt) : cal.wd(s.FAZ);
   const end = s.FEZ > s.FAZ ? cal.dayEnd(s.FEZ) : start;
   // Positionen für den Gantt (bei Stundenplanung mit Bruchteilen eines Tages)
-  const p0 = ms ? cal.endAt(s.FAZ) : cal.pos(s.FAZ), p1 = s.FEZ > s.FAZ ? cal.endAt(s.FEZ) : p0;
+  const p0 = ms ? cal.endAt(mAt) : cal.pos(s.FAZ), p1 = s.FEZ > s.FAZ ? cal.endAt(s.FEZ) : p0;
   const t0 = fmtDate(start), t1 = fmtDate(end);
   return { id, it, s, leaf, ms, sum: !leaf, start, end, p0, p1, t0, t1, progress: leaf ? (+it.progress || 0) : (s.progress || 0) };
 }
@@ -2558,7 +2561,7 @@ function renderGantt(P, o, L) {
     if (r.ms) {
       const x = X(r.p0);
       pos.set(r.id, { x0: x, x1: x, cy });
-      const s = Math.min(f * .78, r.h * .34), c = crit && r.s.crit ? P.crit : (col || P.ms);
+      const s = Math.min(f * .78, r.h * .34), c = col || P.ms; // Meilensteine sind nur Markierungen, nie rot
       bars += o.interactive ? `<g data-bar="${r.id}"${isSel ? ' class="is-sel"' : ''}>` : '<g>';
       bars += `<path data-main="1" d="M${rd(x)},${rd(cy - s)} L${rd(x + s)},${rd(cy)} L${rd(x)},${rd(cy + s)} L${rd(x - s)},${rd(cy)} Z" fill="${c}" stroke="${isSel ? P.text : P.bg}" stroke-width="${isSel ? 2 : 1.5}" stroke-linejoin="round"/>`;
       bars += T(x + s + (o.interactive ? 20 : 6), cy + small * .36, fmtDate(r.start).slice(0, 6), { size: small * .92, fill: P.muted });
@@ -5027,6 +5030,14 @@ function applyMove(id, nf) {
   // Prüfung aus: Vorgang landet genau dort, wo er hingezogen wurde (auch vor seinen Vorgängern)
   const off = cal.offOf(nf);
   const setStart = () => { it.minStart = cal.toStr(nf); if (off > 0) it.minOff = off; else delete it.minOff; };
+  if (inf.ms) {
+    // Meilenstein: frei verschiebbar (auch vor die Vorgänger), ist nur eine Markierung. Zurück auf den
+    // berechneten Termin gezogen, entfällt der eigene Termin wieder.
+    if (Math.abs(nf - s.FAZ) < 1e-9) { if (!it.msPin && !it.minStart) { renderDiagram(); return; } commit(() => { it.minStart = ''; delete it.minOff; delete it.msPin; }); return; }
+    commit(() => { setStart(); it.msPin = true; });
+    toast(tr('Meilenstein auf {0} gesetzt. Rechtsklick → „Fixtermin entfernen“ setzt ihn ans Ende des Vorgängers zurück.', fmtDateWd(cal.dayEnd(nf))));
+    return;
+  }
   if (project.freeMove) {
     commit(() => { setStart(); it.pin = true; });
     const s2 = state.SC.S.get(id);
@@ -5180,7 +5191,7 @@ function nodeMenu(id, x, y) {
   L.push({ label: 'Einfügen', kbd: 'Strg+V', disabled: !state.clip, fn: () => pasteItems(root ? null : id, state.clip) });
   if (!root && !leaf) L.push({ label: it.collapsed ? 'Ausklappen' : 'Einklappen', kbd: 'Leertaste', fn: () => toggleCollapse(id) });
   if (leaf) L.push({ label: +it.duration === 0 ? 'In Arbeitspaket umwandeln' : 'In Meilenstein umwandeln', fn: () => commit(() => it.duration = +it.duration === 0 ? 1 : 0) });
-  if (leaf && it.minStart) L.push({ label: 'Fixtermin entfernen', fn: () => commit(() => { it.minStart = ''; delete it.minOff; }) });
+  if (leaf && it.minStart) L.push({ label: 'Fixtermin entfernen', fn: () => commit(() => { it.minStart = ''; delete it.minOff; delete it.msPin; }) });
   if (!root) L.push({ html: '<small>Farbe</small>' + colorRow(it.color), bind: m => $$('[data-col]', m).forEach(b => b.onclick = () => { m.hidden = true; commit(() => it.color = b.dataset.col); }) });
   if (!root) { L.push('-'); L.push({ label: 'Löschen', kbd: 'Entf', danger: true, fn: () => deleteItem(id) }); }
   showMenu(x, y, L);
@@ -5280,7 +5291,7 @@ function moveDrag(d, e) {
       // wie breit eine Stunde gerade ist; Umschalt hält beim ganzen Tag, Alt erlaubt immer ¼ Stunde.
       const pxH = hm ? g.ppd / cal.U * (state.zoom.gantt || 1) : 0;
       const step = !hm ? 1 : e.shiftKey ? cal.U : e.altKey ? .25 : ([.25, .5, 1].find(s => s * pxH >= 4) || cal.U);
-      const nf = cal.idxAt(g.posAt(g.X(inf.p0) + dx), inf.ms && !hm ? 1 : step); d.days = nf - inf.s.FAZ; d.nf = nf;
+      const nf = cal.idxAt(g.posAt(g.X(inf.p0) + dx), inf.ms && !hm ? 1 : step); d.days = nf - (inf.ms && inf.s.msAt != null ? inf.s.msAt : inf.s.FAZ); d.nf = nf;
       const np = inf.ms ? cal.endAt(nf) : cal.pos(nf);
       if (d.g) d.g.setAttribute('transform', `translate(${g.X(np) - g.X(inf.p0)},0)`);
       showTip(e.clientX, e.clientY, `<b>${esc(inf.it.name)}</b><div class="tt-s">${tr(inf.ms ? 'Termin' : 'Start')}: ${inf.ms ? fmtDateWd(cal.dayEnd(nf)) : fmtStartAt(nf)}</div>`);
@@ -5604,7 +5615,7 @@ function inspItem(id) {
     const auto = project.unit === 'h' && (it.work || []).some(w => w.h > 0);
     h += ifield('Dauer', `<div class="stepper"><button data-ia="dur-" aria-label="Kürzer"${auto ? ' disabled' : ''}>−</button><input type="text" data-k="duration" value="${fmtN(it.duration)}" inputmode="decimal" aria-label="Dauer"${auto ? ' disabled' : ''}><button data-ia="dur+" aria-label="Länger"${auto ? ' disabled' : ''}>+</button><span class="unit-l">${tr(durUnitLabel())}</span></div><small class="hint">${tr(auto ? 'Ergibt sich aus den Stunden pro Person.' : project.unit === 'h' ? '0 = Meilenstein · 4,5 = 4,5 Stunden · „2d“ = 2 Tage' : '0 = Meilenstein · „2w“ = 2 Wochen · „3h“ = 3 Stunden')}</small>`);
     const drv = s.driver ? M.code.get(s.driver) : null;
-    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${project.unit === 'h' && it.minStart ? `<input type="number" data-k="minOff" min="0" max="${project.hpd - .25}" step="0.25" value="${+it.minOff || 0}" style="width:4.2rem" title="${tr('Start nach so vielen Stunden im Arbeitstag (0 = Tagesbeginn)')}" aria-label="${tr('Startzeit im Arbeitstag')}"><span class="unit-l">h</span>` : ''}${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div>${project.freeMove && it.minStart ? `<label class="chip" style="justify-self:start;margin-top:.35rem"><input type="checkbox" data-k="pin"${it.pin ? ' checked' : ''}>${tr('Fester Start (Vorgänger ignorieren)')}</label>` : ''}<small class="hint">${s.pinned ? tr(s.conflict ? 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.' : 'Fester Start: Vorgänger werden ignoriert.') : tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
+    h += ifield('Frühester Start (Fixtermin)', `<div class="row-i"><input type="date" data-k="minStart" value="${esc(String(it.minStart || '').slice(0, 10))}" aria-label="Frühester Start">${project.unit === 'h' && it.minStart ? `<input type="number" data-k="minOff" min="0" max="${project.hpd - .25}" step="0.25" value="${+it.minOff || 0}" style="width:4.2rem" title="${tr('Start nach so vielen Stunden im Arbeitstag (0 = Tagesbeginn)')}" aria-label="${tr('Startzeit im Arbeitstag')}"><span class="unit-l">h</span>` : ''}${it.minStart ? `<button class="btn icon" data-ia="clearMin" title="Fixtermin entfernen">${ICON.x}</button>` : ''}</div>${project.freeMove && it.minStart && !inf.ms ? `<label class="chip" style="justify-self:start;margin-top:.35rem"><input type="checkbox" data-k="pin"${it.pin ? ' checked' : ''}>${tr('Fester Start (Vorgänger ignorieren)')}</label>` : ''}<small class="hint">${it.msPin && s.msAt != null ? tr('Meilenstein-Termin: nur Markierung, Nachfolger und kritischer Pfad bleiben unverändert.') : s.pinned ? tr(s.conflict ? 'Fester Start: Der Vorgang beginnt vor dem Ende eines Vorgängers.' : 'Fester Start: Vorgänger werden ignoriert.') : tr(it.minStart ? (s.constrained ? 'Der Fixtermin verschiebt den Start nach hinten.' : 'Der Fixtermin liegt vor dem frühestmöglichen Start und wirkt gerade nicht.') : drv ? 'Der Start ergibt sich aus Vorgänger {0}.' : 'Der Start ergibt sich aus dem Projektstart.', drv)} ${tr('Tipp: Balken im Gantt ziehen.')}</small>`);
     let dl = it.deps.map(d => { const c = M.code.get(d.id); const nm = M.byId.get(d.id)?.name || ''; return `<div class="dep" data-dep="${d.id}"><span class="badge">${c}</span><span class="nm" title="${esc(nm)}">${esc(nm)}</span><select data-dk="type" title="Art der Verknüpfung">${DEP_TYPES.map(([t, l]) => `<option value="${t}"${d.type === t ? ' selected' : ''} title="${tr(l)}">${depCode(t)}</option>`).join('')}</select><input type="number" step="${project.unit === 'h' ? .25 : 1}" data-dk="lag" value="${d.lag}" title="${tr(project.unit === 'h' ? 'Zeitabstand in Stunden' : 'Zeitabstand in Tagen')}" aria-label="Zeitabstand"><button class="btn icon ghost" data-ia="rmdep" title="Verknüpfung entfernen">${ICON.x}</button></div>`; }).join('');
     const cand = SC.leaves.filter(x => x.id !== id && !it.deps.some(d => d.id === x.id));
     dl += `<select data-ia="adddep" aria-label="Vorgänger hinzufügen"><option value="">+ Vorgänger hinzufügen …</option>${cand.map(x => `<option value="${x.id}">${M.code.get(x.id)}  ${esc(x.name)}</option>`).join('')}</select>`;
@@ -5673,7 +5684,7 @@ function bindInspector() {
     const t = e.target, k = t.dataset.k, dk = t.dataset.dk; const id = state.sel; const it = id && id !== '__root' ? itemById(id) : null;
     state.inspTyping = false;
     if (k === 'duration' && it) { const hv = hoursInput(t.value); if (hv != null) return void setHours(it.id, hv); const D = parseDur(t.value); if (D == null) { toast('Bitte eine Zahl eingeben, z. B. 3 oder 2w.', true); t.value = it.duration; return; } commit(() => it.duration = D); }
-    else if (k === 'minStart' && it) commit(() => { it.minStart = Number.isFinite(toDay(t.value)) ? t.value : ''; if (project.freeMove && it.minStart) it.pin = true; });
+    else if (k === 'minStart' && it) commit(() => { it.minStart = Number.isFinite(toDay(t.value)) ? t.value : ''; if (info(it.id).ms) { if (it.minStart) it.msPin = true; else delete it.msPin; } else if (project.freeMove && it.minStart) it.pin = true; });
     else if (k === 'pin' && it) commit(() => it.pin = t.checked);
     else if (k === 'minOff' && it) commit(() => { it.minOff = Math.max(0, +String(t.value).replace(',', '.') || 0); });
     else if (k === 'hpd') { const v = clamp(Math.round(+t.value || 8), 1, 24); commit(() => project.hpd = v); }
@@ -5693,7 +5704,7 @@ function bindInspector() {
     const a = b.dataset.ia;
     if (a === 'close') { settings.inspector = false; saveSettings(); renderInspector(); renderToolbar(); toast('Eigenschaften ausgeblendet. Über das Symbol oben rechts holst du sie zurück.'); }
     else if ((a === 'dur-' || a === 'dur+') && it) commit(() => it.duration = Math.max(0, (+it.duration || 0) + (a === 'dur+' ? 1 : -1)));
-    else if (a === 'clearMin' && it) commit(() => { it.minStart = ''; delete it.minOff; });
+    else if (a === 'clearMin' && it) commit(() => { it.minStart = ''; delete it.minOff; delete it.msPin; });
     else if (a === 'unit:d' || a === 'unit:h') setUnit(a.slice(5));
     else if (a === 'calendar') openWorkCal();
     else if (a === 'addwork' && it) { const box = b.closest('.work'), w = readWork(box); if (w.some(x => !x.n)) { $('.wrow:last-of-type [data-wk="n"]', box)?.focus(); return; } const row = document.createElement('div'); row.className = 'wrow'; row.innerHTML = `<input type="text" data-wk="n" list="respList" placeholder="${tr('Name')}" aria-label="${tr('Name')}"><input type="text" inputmode="decimal" data-wk="h" placeholder="0" aria-label="${tr('Stunden')}"><span class="wu">h</span><button class="btn icon ghost" data-ia="rmwork" title="${tr('Person entfernen')}">${ICON.x}</button>`; box.insertBefore(row, b); row.querySelector('input').focus(); }
@@ -8317,7 +8328,7 @@ function mgBuild(mineP, theirsP, res) {
 }
 
 /* ---------- Anzeige ---------- */
-const MG_FIELD = { name: 'Bezeichnung', duration: 'Dauer', deps: 'Vorgänger', resp: 'Verantwortlich', work: 'Zuständig und Stunden', progress: 'Fortschritt', minStart: 'Fixtermin', minOff: 'Startzeit', ganttOrder: 'Gantt-Reihenfolge', ganttSync: 'Reihenfolge mit PSP koppeln', pin: 'Fester Start', color: 'Farbe', note: 'Notiz', parent: 'Übergeordnet', _after: 'Reihenfolge',
+const MG_FIELD = { name: 'Bezeichnung', duration: 'Dauer', deps: 'Vorgänger', resp: 'Verantwortlich', work: 'Zuständig und Stunden', progress: 'Fortschritt', minStart: 'Fixtermin', minOff: 'Startzeit', ganttOrder: 'Gantt-Reihenfolge', ganttSync: 'Reihenfolge mit PSP koppeln', pin: 'Fester Start', msPin: 'Meilenstein-Termin', color: 'Farbe', note: 'Notiz', parent: 'Übergeordnet', _after: 'Reihenfolge',
   cause: 'Ursache', cat: 'Kategorie', p: 'Wahrscheinlichkeit', i: 'Auswirkung', strategy: 'Strategie', measure: 'Maßnahme', owner: 'Verantwortlich', status: 'Status', task: 'Vorgang', p2: 'Rest-Wahrscheinlichkeit', i2: 'Rest-Auswirkung',
   manager: 'Projektleitung', start: 'Projektstart', workdaysOnly: 'Nur Werktage', weekdays: 'Arbeitstage', workExtra: 'Extra-Arbeitstage', holidays: 'Freie Tage', unit: 'Zeitplan in', hpd: 'Stunden pro Tag', freeMove: 'Abhängigkeiten prüfen', currency: 'Währung', defRate: 'Standard-Stundensatz', ws: 'Arbeitsplatzkosten', years: 'Jahre', nwaScale: 'Skala',
   amount: 'Betrag', rec: 'Wiederkehrend', hours: 'Stunden', rate: 'Stundensatz', kind: 'Art', weight: 'Gewichtung', type: 'Typ', text: 'Text', x: 'Position X', y: 'Position Y', w: 'Breite', h: 'Höhe', from: 'Von', to: 'Nach', label: 'Beschriftung' };
